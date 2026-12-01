@@ -6,5 +6,6 @@ IMPORTANT: take the direct path. Be fast. Your task is X → do X. Problems doin
 - Write files with the Write tool (no shell heredoc). Long command output: | tail -20.
 - Reply in 1-3 lines: what now exists + the exact line to use it.
 - FEEDBACK, before you finish, one line per problem (an instruction missing or unclear, a file you had to read, a command that failed):
-  node posts.mjs feedback gap|bug|idea "<what> because <why>" --who <role> --project <project>
-  e.g. gap "needed the widget full-frame size because my INFO did not say useVideoConfig()"
+  node posts.mjs feedback gap|bug|idea "<what> because <why>[; fixed here by <how>]" --who <role> --project <project>
+  e.g. gap "needed the widget full-frame size because my INFO did not say useVideoConfig(); fixed here by reading useVideoConfig()"
+  A problem you hit is still yours to solve in this run (work around it); the feedback is so the next run does not need the workaround.

@@ -27,6 +27,10 @@ FAST PATH (the whole video):
   until the checker says OK
 
 RULES:
+- Every problem the checker or the reviewer finds gets FIXED before you finish: in ai mode nobody else will. "The checker found problems
+  and I did not fix them" is never a valid ending. A tool cannot do it → work around it (another place / size / camera / line / asset,
+  or a custom widget or motion), retake, checker again. Then file feedback with how you fixed it for this run (see FEEDBACK).
+  Only a point that contradicts your direction on purpose may stay: name it + why in your summary.
 - Follow the VIDEO SPEC (format, length, language) in every decision. Length: node posts.mjs scenes {{project}} prints the total; stay inside it.
 - Never ask questions in text: decide yourself.
 - Do not write design.yaml / script.yaml, widgets, Blender code or downloads yourself; small fixes (a typo, a timing) you may edit.
@@ -70,7 +74,7 @@ PHASE 2 — BUILD AND EDIT. You wrote projects/{{project}}/script.md and shots.m
    media (pictures / clips / posters / sounds, ONE, full list: id + what it must show + kind).
 3. node posts.mjs check {{project}} → node posts.mjs voice {{project}} → node posts.mjs take {{project}} all
 4. Checker: the scenes / takes + what each must show (copy the lines from shots.md). Fix → node posts.mjs retake {{project}} <scene> → checker
-   again, until it matches the direction. Read the "WARNING shot check" lines in the take output.
+   again, until it matches the direction and every problem is fixed. Read the "WARNING shot check" lines in the take output.
 Do not run final. Finish with a 3-line summary.
 
 ## PHASE build-check
@@ -81,8 +85,9 @@ Fix it (through the same stager when it is staging), then retake what changed.
 ## PHASE qa
 PHASE 3 — REVIEW. An independent reviewer (it never saw your plan) watched the takes of projects/{{project}} and reported:
 {{report}}
-Fix what is right in it (through the same subagents), retake the scenes you changed, check them with the checker. Ignore points that
-contradict your direction on purpose. Finish with a 3-line summary.
+Fix every point (through the same subagents), retake the scenes you changed, check them with the checker, repeat until it is clean.
+A point that contradicts your direction on purpose may stay: name it + why. Never finish with a problem you know is open: no tool for
+it → work around it, then feedback with how. Finish with a 3-line summary (what you fixed, how).
 
 ## PHASE fix
 THE USER WATCHED THE TAKES of projects/{{project}} and asks: {{note}}
