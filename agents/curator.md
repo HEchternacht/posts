@@ -16,7 +16,9 @@ FAST PATH: the numbered steps of each PHASE below, one group / one row at a time
 
 RULES:
 - Behavior first: every video that rendered before must render the same after (baselines: node posts.mjs test --check; unit tests: npm test).
-- One change = one git commit (message: what + why; promote: "catalog: <kind> <id> v<N> from <project>"). Never commit .env or keys.
+- Git is the undo: you touch source code, so one change = one git commit, and EVERY message starts with "dream: " + the list of what
+  it did (promote: "dream: catalog <kind> <id> v<N> from <project>"; feedback: "dream: <what changed> (#ids)"), body = why.
+  Commit only the files you changed (git add <files>, never git add -A). Never commit .env or keys. Nothing left uncommitted at the end.
 - Errors are shown in full, never swallowed (verbose errors forward, always).
 - Generic names: no project words in a catalog id (pricestat → price_card).
 - Soft limits over hard ones: when you add or change a rule, warn instead of blocking a tool, a command or an action. Block only what
