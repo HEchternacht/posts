@@ -6,6 +6,7 @@ import { projectDir, existingProject, PROJECTS, rel } from "../core/paths.mjs";
 import { report } from "../core/logs.mjs";
 import { editYaml } from "../core/yamldoc.mjs";
 import { spec, setSpec, specBlock, SPEC_KEYS, mode } from "../pipeline/spec.mjs";
+import { enhance } from "../pipeline/enhance.mjs";
 import { readState, running, PHASES, nextPhase } from "../pipeline/state.mjs";
 
 /** room around a single target: "45" means ~45, so 38–52 is just as good (no cut words, no filler to hit a number) */
@@ -66,6 +67,13 @@ export const commands = {
     projectArg: "new",
     help: `new <p> --theme "…" [--mode ai|human] [--format portrait|landscape|square] [--seconds 45 (= 38-52) | 60-90] [--lang pt] [--languages en,es] [--style story|lesson|mix] [--tone "…"] [--audience "…"]`,
     run(pos, f) { const d = newProject(pos[0], f); console.log(`created ${rel(d)}\n\n${specBlock(pos[0])}\n\nnext: node posts.mjs run ${pos[0]}`); },
+  },
+  enhance: {
+    help: `enhance "<theme + instructions>" [--lang pt] [--seconds 45] [--format …] [--style …] [--tone "…"] [--audience "…"]   the AI expands your brief (keeps all you wrote) → use it as --theme`,
+    async run(pos, f) {
+      if (!pos.length) throw new Error(`usage: node posts.mjs ${commands.enhance.help}`);
+      console.log(await enhance({ theme: pos.join(" "), lang: f.lang, seconds: f.seconds, format: f.format, style: f.style, tone: f.tone, audience: f.audience }));
+    },
   },
   status: {
     projectArg: true,

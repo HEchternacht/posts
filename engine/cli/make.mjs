@@ -161,6 +161,23 @@ export const commands = {
       await stageVoice(p);
     },
   },
+  reword: {
+    projectArg: true,
+    help: `reword <p> <line n> "new words"   change what line n says in script.yaml (only those words), voice again; that scene's takes are outdated`,
+    async run(pos, f) {
+      const p = target(pos, f), [nn, ...rest] = words(pos, f), n = Number(nn), text = rest.join(" ").trim(), says = sayLines(p);
+      if (!(n >= 1 && n <= says.length) || !text) throw new ScriptError(`usage: node posts.mjs reword ${p.name} <line 1..${says.length}> "new words"`);
+      // a text edit, not a YAML rewrite: script.yaml keeps its comments and LaTeX (the YAML parser rejects "\text" escapes)
+      const old = says[n - 1], raw = fs.readFileSync(p.file, "utf8");
+      const hit = [JSON.stringify(old), `'${old.replace(/'/g, "''")}'`, old].map((q) => [q, raw.split(q).length - 1]).find(([, c]) => c > 0);
+      if (!hit) throw new ScriptError(`reword: line ${n} ("${old}") is not written that way in ${rel(p.file)} — edit it there`);
+      if (hit[1] > 1) throw new ScriptError(`reword: line ${n} ("${old}") is written ${hit[1]} times in ${rel(p.file)} — edit the right one there`);
+      fs.writeFileSync(p.file, raw.replace(hit[0], () => JSON.stringify(text)));
+      try { loadScript(p.file); } catch (e) { fs.writeFileSync(p.file, raw); throw e; }
+      console.log(`line ${n}: "${old}" → "${text}"`);
+      await stageVoice(p);
+    },
+  },
   take: {
     projectArg: true,
     help: "take <p> <scene|all> [--full] [--voice] [--again]   render scene takes (drafts unless --full); all = only what changed",

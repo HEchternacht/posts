@@ -258,7 +258,7 @@ const ACTIONS = {
   still: (p, a) => ["still", p, ...(a.scene ? ["--scene", a.scene] : []), ...(a.beat ? ["--beat", String(a.beat)] : [])],
   voice: (p) => ["voice", p],
   revoice: (p, a) => ["revoice", p, String(a.n), ...(a.again ? ["--again"] : []), ...(typeof a.as === "string" ? ["--as", a.as] : []), ...(a.reset ? ["--reset"] : [])],
-  say: (p, a) => { if (!String(a.text ?? "").trim()) throw err(400, "say: the new words"); return ["say", p, String(a.n), String(a.text)]; },
+  reword: (p, a) => { if (!String(a.text ?? "").trim()) throw err(400, "reword: the new words"); return ["reword", p, String(a.n), String(a.text)]; },
   pronounce: (p, a) => { if (!a.word) throw err(400, "pronounce: word"); return ["pronounce", p, String(a.word), ...(a.as ? [String(a.as)] : [])]; },
   check: (p) => ["check", p],
   qa: (p) => ["qa", p],

@@ -177,7 +177,10 @@ function newForm(el) {
   const S = window.META.specSchema;
   const opt = (k) => S[k]?.options?.map((o) => `<option ${o === S[k].default ? "selected" : ""}>${o}</option>`).join("");
   el.innerHTML = `<div class="card col"><h3>New video</h3>
-    <div class="row"><label>name<input id="n-name" placeholder="ceu-azul"></label><label style="flex:1">theme (what it is about)<input id="n-theme" placeholder="por que o céu é azul"></label></div>
+    <div class="row"><label>name<input id="n-name" placeholder="ceu-azul"></label></div>
+    <label>theme + instructions (what it is about, what you want: characters, scenes, jokes, must-haves)<textarea id="n-theme" rows="4" placeholder="por que o céu é azul — 2 atores, uma piada no final, foto real do céu"></textarea></label>
+    <div class="row"><button id="n-enh" title="the AI expands what you wrote (keeps every idea, number and line you gave); set language / seconds / tone first">✨ enhance</button>
+      <button id="n-undo" hidden>undo enhance</button><span class="small dim" id="n-enhs"></span></div>
     <div class="row"><label>mode<select id="n-mode"><option value="ai">ai — the AI decides, you approve the pre-final</option><option value="human">human — you approve every step</option></select></label>
       <label>format<select id="n-format">${opt("format")}</select></label><label>seconds<input id="n-seconds" placeholder="60-90" size="7"></label>
       <label>language<select id="n-lang">${opt("language")}</select></label><label>style<select id="n-style">${opt("style")}</select></label>
@@ -186,6 +189,18 @@ function newForm(el) {
       <label title="ui = headless, follow it here · cli = a Claude Code window opens for every AI call · both = the window + this page">watch the AI<select id="n-view"><option value="">settings default</option>${VIEW_OPTS()}</select></label>
       <label class="row" style="flex-direction:row;align-items:center"><input type="checkbox" id="n-start" checked> start now</label>
       <button class="primary" id="n-go">Create</button></div></div>`;
+  let before = null;
+  $("#n-enh").onclick = guard(async () => {
+    const v = (id) => $(`#n-${id}`).value.trim(), t = $("#n-theme");
+    if (!t.value.trim()) return toast("write the theme first — enhance expands it");
+    $("#n-enh").disabled = true; $("#n-enhs").textContent = "the AI is expanding your brief…";
+    try {
+      const r = await api("/api/enhance", { json: { theme: t.value, lang: v("lang"), seconds: v("seconds"), format: v("format"), style: v("style"), tone: v("tone") } });
+      before = t.value; t.value = r.text; t.rows = Math.min(16, r.text.split("\n").length + 1);
+      $("#n-undo").hidden = false; $("#n-enhs").textContent = "expanded — edit it freely, enhance again, or undo";
+    } finally { $("#n-enh").disabled = false; if ($("#n-enhs").textContent.endsWith("…")) $("#n-enhs").textContent = ""; }
+  });
+  $("#n-undo").onclick = () => { if (before != null) { $("#n-theme").value = before; before = null; } $("#n-undo").hidden = true; $("#n-enhs").textContent = ""; };
   $("#n-go").onclick = guard(async () => {
     const v = (id) => $(`#n-${id}`).value.trim();
     const p = await api("/api/projects", { json: { name: v("name"), theme: v("theme"), mode: v("mode"), format: v("format"), seconds: v("seconds"), lang: v("lang"), style: v("style"), tone: v("tone"), model: v("model"), effort: v("effort"), view: v("view"), start: $("#n-start").checked } });
@@ -235,7 +250,7 @@ async function viewApprovals() {
 }
 
 // ------------------------------------------------------------------ project page
-const TABS = ["run", "story", "crew", "takes", "qa", "final", "report", "custom", "approvals", "feedback", "files"];
+const TABS = ["run", "story", "crew", "lines", "takes", "qa", "final", "report", "custom", "approvals", "feedback", "files"];
 
 // report tab: time, tokens, cost, every agent + subagent (errors, retries, rework), feedback — partial while running
 const kTok = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(2)}M` : `${Math.round(n / 1e3)}k`);
@@ -345,6 +360,24 @@ async function viewProject(name, tab = "run") {
       toast(`${id} saved — re-voice / retake to hear and see it`);
     });
     $("#b-sheet").onclick = act("sheet");
+  } else if (tab === "lines") {
+    const L = d.lines, n = L.lines.length;
+    T.innerHTML = `<div class="row between"><h2>Lines <span class="dim small">listen before the takes: wording, voice, pronunciation</span></h2><button class="primary" id="l-voice">${n ? "Voice all again" : "Voice the lines"}</button></div>
+      ${L.stale && n ? `<div class="card warn small">script.yaml changed since the last voicing: Voice all again to hear the current lines.</div>` : ""}
+      ${n ? L.lines.map((l) => `<div class="card col mt">
+        <div class="row between"><b>${l.n}. ${esc(l.who)}</b><span class="dim small">${esc(l.scene)} · ${esc(l.voice ?? "default voice")}${l.duration ? ` · ${l.duration.toFixed(1)} s` : ""}${l.redo ? ` · take ${l.redo + 1}` : ""}</span></div>
+        ${l.audio ? `<audio src="${l.audio}" controls preload="none"></audio>` : `<span class="dim small">not voiced yet</span>`}
+        <div class="row"><input data-text="${l.n}" value="${esc(l.text)}" style="flex:1"><button data-reword="${l.n}" title="change the words in script.yaml (subtitles too); that scene needs a retake">Save wording</button></div>
+        <div class="row"><input data-as="${l.n}" value="${esc(l.as ?? "")}" placeholder="say it as… (audio only; subtitles keep the words)" style="flex:1"><button data-revoice="${l.n}">Revoice</button><button data-again="${l.n}" title="another performance of the same words">Another take</button></div>
+      </div>`).join("") : `<div class="dim mt">No lines yet: they appear once script.yaml has them. Then press Voice the lines.</div>`}
+      <div class="card col mt"><h3>Pronunciation (every line)</h3><div class="row"><input id="l-word" placeholder="word"><input id="l-like" placeholder="sounds like (empty = remove)" style="flex:1"><button id="l-pron">Save</button></div></div>
+      <div class="small dim mt">Voice per character: crew tab. Each button runs a job; this tab refreshes when it ends.</div>`;
+    const job = (action, extra) => guard(async () => { await api(`/api/projects/${name}/action`, { json: { action, ...extra() } }); toast(`${action}: started`); });
+    $("#l-voice").onclick = job("voice", () => ({}));
+    for (const b of $$("[data-reword]", T)) b.onclick = job("reword", () => ({ n: b.dataset.reword, text: $(`[data-text="${b.dataset.reword}"]`, T).value.trim() }));
+    for (const b of $$("[data-revoice]", T)) b.onclick = job("revoice", () => ({ n: b.dataset.revoice, as: $(`[data-as="${b.dataset.revoice}"]`, T).value.trim() }));
+    for (const b of $$("[data-again]", T)) b.onclick = job("revoice", () => ({ n: b.dataset.again, again: true }));
+    $("#l-pron").onclick = job("pronounce", () => ({ word: $("#l-word").value.trim(), as: $("#l-like").value.trim() }));
   } else if (tab === "takes") {
     T.innerHTML = d.takes.length ? d.takes.map((s) => `<div class="card mt"><div class="row between"><h3>${esc(s.scene)}</h3><span class="row"><button data-retake="${esc(s.scene)}">Retake</button></span></div>
       <div class="grid small mt">${s.takes.map((t) => `<div class="col"><video class="v" src="${t.url ?? ""}" controls preload="none"></video>
@@ -386,7 +419,7 @@ async function viewProject(name, tab = "run") {
   every(5000, guard(async () => {
     const c = await api(`/api/projects/${name}`), changed = sig(c) !== sig(d);
     d = c; bar();
-    if (changed && ["run", "final", "approvals"].includes(tab)) route();
+    if (changed && ["run", "final", "approvals", "lines"].includes(tab)) route();
     else if (tab === "report" && (c.running || c.job || changed)) await renderReport(T, name);
   }));
 }
