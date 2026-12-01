@@ -1,0 +1,15 @@
+node_modules/
+config/.env
+.env
+data/feedback.db*
+projects/*/build/
+projects/*/takes/
+projects/*/out/
+projects/*/qa/
+projects/*/lang/*/build/
+projects/*/lang/*/takes/
+projects/*/lang/*/out/
+*.blend1
+*.bak*
+data/logs/
+projects/*/logs/

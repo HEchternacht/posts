@@ -1,0 +1,102 @@
+# posts.config.yaml — every setting of posts v2. Edit here or in the UI (Settings). Delete a line to get the default back.
+
+spec:   # VIDEO SPEC defaults for new projects (each project keeps its own copy in project.yaml)
+  format: portrait          # frame: portrait 9:16 1080×1920 (Reels/Shorts/TikTok), landscape 16:9 1920×1080, square 1080×1080 [portrait | landscape | square]
+  min_seconds: 30           # shortest length the video should have [5..600]
+  max_seconds: 90           # longest length; check warns above it [10..900]
+  language: pt              # spoken language of the source video [pt | en | es | fr | de]
+  languages: []             # extra language versions made at the final [pt | en | es | fr | de]
+  style: story              # story = actors in places; lesson = board/presenter; mix = both [story | lesson | mix]
+  audience: general         # who it is for
+  tone: "fun, clear"        # tone of voice
+  subtitles: karaoke        # burned-in subtitles (an .srt is always written) [karaoke | plain | none]
+  mode: ai                  # ai = the AI decides every step (you approve the pre-final); human = you approve every step live in the UI [ai | human]
+
+output:   # Rendering output
+  fps: 30                   # frames per second [12..60]
+  timing: own               # language versions: own = natural pace each (re-renders the 3D), fit = same timing as the source [own | fit]
+  fit_max_tempo: 1.35       # timing fit: a translated line may be sped up this much before it is cut [1..2]
+  pace: 1                   # speech pace multiplier for timing estimates [0.7..1.5]
+
+ai:   # The AI (Claude Code CLI)
+  model: claude/sonnet      # director model for build / qa / fixes (cli/model)
+  story_model: claude/opus  # director model for the story phase
+  effort: medium            # thinking effort (none = no flag) [none | low | medium | high | xhigh | max]
+  view: ui                  # where you watch a run: ui = headless, streamed to the UI; cli = a Claude window per call; both [ui | cli | both]
+  approval: true            # ai mode: stop at the pre-final for your approval
+  max_mcp_output_tokens: 5000 # cap on one MCP tool result (MAX_MCP_OUTPUT_TOKENS) [1000..50000]
+
+tts:   # Voices
+  provider: phonon          # phonon = local (free, pt); gradium = cloud, every language (GRADIUM_API_KEY); sapi = Windows; none = silent estimate [phonon | gradium | sapi | none]
+  phonon_quant: q8          # local model precision [q8 | q4k | f32]
+  phonon_python: python     # Python interpreter that has ptts
+  phonon_temperature: 0.3   # sampling temperature [0..1]
+  gradium_api: https://api.gradium.ai/api # Gradium API base
+  gradium_model: default    # Gradium model_name
+  gradium_parallel: 4       # Gradium: lines synthesized at the same time [1..16]
+  words_per_sec: 2.6        # speech-rate estimate when no voice is rendered [1..5]
+
+timing:   # Scene timing (seconds)
+  gap: 0.25                 # silence after each line [0..2]
+  lead: 0.35                # before the first line of a scene [0..2]
+  tail: 0.6                 # end of a scene [0..3]
+  min_beat: 1.2             # a beat with no line and no wait [0.2..5]
+  enter: 2                  # walk-in [0..5]
+  exit: 2                   # walk-out [0..5]
+  point_min: 1              # shortest pointing gesture [0.2..5]
+  point_max: 4              # longest pointing gesture [0.5..10]
+  camera: 0.9               # camera move [0.1..3]
+
+audio:   # Mix
+  music_volume: 0.04        # background music level [0..1]  (default 0.06)
+  music_duck: 2             # music dips this many dB while someone talks [0..30]  (default 12)
+  music_fade_in: 1          # music fade-in (s) [0..10]
+  music_fade_out: 1.5       # music fade-out (s) [0..10]
+  sfx_volume: 0.5           # sound-effect level [0..1]
+  sfx_duck: 6               # sfx dip in dB while someone talks [0..30]
+  duck_ramp: 8              # frames the dip takes [1..60]
+
+render:   # Rendering (read by Blender kit.py through POSTS_CONFIG)
+  look: pretty              # pretty = GI, reflections, rim, bloom; plain = flat + faster [pretty | plain]
+  samples: 8                # EEVEE samples (final) [1..128]  (default 16)
+  draft_samples: 4          # EEVEE samples (draft takes) [1..128]
+  draft_scale: 0.5          # draft resolution [0.25..1]
+  blender_parallel: 2       # Blender processes at the same time [1..8]
+  view_transform: Khronos PBR Neutral # tone mapping (pretty) [Khronos PBR Neutral | AgX | Filmic | Standard]
+  gi_distance: 1.5          # ambient occlusion distance (m) [0..10]
+  gi_quality: 0.5           # ambient occlusion quality [0..1]
+  reflections_roughness: 0.62 # rougher surfaces get no reflections [0..1]
+  reflections_quality: 0.5  # reflection quality [0..1]
+  sun_angle: 6              # sun size in degrees [0..30]
+  rim_energy: 260           # rim light power (W) [0..2000]
+  bloom_threshold: 0.9      # glow starts above this brightness [0..5]
+  bloom_strength: 0.35      # glow strength [0..2]
+  min_free_gb: 2            # refuse to render below this much free disk [0..100]
+
+assets:   # 3D assets
+  max_faces: 8000           # imported models are decimated down to this many faces [500..100000]
+  low_poly_prefix: true     # free-library 3D searches start with "low poly"
+
+rules:   # Your taste — pasted LAST into the AI prompts (they win over every instruction above)
+  all: "ABOUT EXAMPLES: every example in these rules is inspiration only. Never reuse an example's characters, jokes, lines or situations in the current video; create new ones that fit its theme.\nOn choosing a Voice Prefer Otávio (male. pt-br) for narrator or main actor if male)" # every agent of every video
+  direct: "WOW NUMBERS / TRIVIA: sprinkle surprising, true numbers and trivia through the whole video (not only on the chart scenes) — huge counts, extreme ages, tiny speeds, odd comparisons that make the viewer go WHAT?! (a big count, an unexpected age or duration, a slow-or-fast fact turned into a punchline). Every one must be real and sourced in research.yaml; show each on screen as a big animated number / stat card on an EMPTY area while it is said, then fade it out.\nINFORMATIVE: every video teaches something useful — real numbers, statistics, dates, practical takeaways (with sources in research.yaml).\nDATA -> a chart (Remotion widget, animated). A PERSON -> their real photo. A PLACE -> a photo of it, on a map or its famous landmark.\nIMAGES AND CLIPS EVERYWHERE: overuse real pictures and short clips — every person, place, product, brand, event or object named gets its photo or clip popping in next to the actors, then fading. Several per scene.\nMOVIE / POP-CULTURE COMPARISONS: compare things with famous movies, series, games or memes and show the poster or a still (e.g. \"it's like Matrix\" -> Matrix poster pops up). The user loves this — use it in every video.\nEXPLAINING HOW SOMETHING WORKS -> animate it in Remotion (write a new widget if none fits).\nACTORS INTERACT with the animations, pictures and the camera: point at them, react, look into the lens; when an actor turns to the side, cut to a camera on that side — edit it like a real TV show.\nRICH FRAMES: every shot is filled — props, background objects, set dressing; never an empty floor or bare wall.\nEXTRAS (figurantes): background people doing things that fit the place (walking, working, talking).\nHOOK: the first 3 seconds are a surprising number or question — no intro before it.\nENDING: one clear takeaway, then a question to the viewer (for comments).\nNO TEXT-ONLY POP-UPS: the subtitles already show the words — never pop up a sentence or label alone. A number is shown as a chart/stat with an image or icon, never as plain text.\nSOUND DESIGN: a sound on every pop-up, whoosh on cuts, ambient sound of the place (crowd, traffic, office).\nVARIETY: no shot held longer than ~4 s without a cut, push-in or a new element.\nCALLBACK: set up a joke or running gag early and pay it off at the end.\nAVOID: invented numbers, generic stock-photo look, a narrator reading a text slide, any frame with no movement.\nHUMOR: acid, sarcastic, deadpan — with dirty language (palavrões: porra, caralho, merda) used for punch, not in every line. Characters roast each other; the boss is tired and ironic, the dumb one is a lovable idiot who keeps asking for things.\nCOMEDY STRUCTURE: a running gag set up in scene 1, brought back in the middle, paid off in the last line; quick back-and-forth exchanges (\"Obrigado!\" / \"Não era elogio.\"); the joke never stops the information — every gag carries a fact.\nPRETTY ANIMATIONS: Remotion animations look like a polished motion-graphics studio made them, never a basic diagram — layered depth, gradients, soft shadows and glow, textures, easing/springs, staggered entrances, secondary motion (particles, parallax, pulsing details), small labels and icons, a consistent color palette. Render a still and look: if it looks flat or like clip-art, add detail and motion until it does not.\nSCREEN LAYOUT: pictures, charts, data and pop-ups go on EMPTY parts of the frame (sky, wall, floor, the side away from the actors). Never over an actor's face or body, never over the subtitles. Frame the shot to leave that empty space first (actor on one third, media on the other).\nACTORS ALWAYS MOVE: nobody stands still. Every take, each actor walks toward something, crosses the frame, turns, sits, picks up or handles an object, gestures, points. A still actor looks fake. Listeners react (nod, look, shift weight). Plan the walk path and where it ends for every take.\nTHE WORLD MOVES TOO: every scene has motion besides the actors. Outside: people walking by, cars, a bird or a plane crossing, leaves, a dog, a bike. Inside: a fan turning, someone passing in the background, a screen flickering, steam from a cup, curtains in the wind. At least 2 moving background things per scene, all the time.\nCAMERA MOVES: always a slow push, pull, pan or follow of the walking actor; never a locked frame.\nPLAN IT BEFORE THE DRAFT: shots.md lists, for every take, the actor paths (start -> end), the background movers, and the EMPTY screen area where each picture/chart will go. The build follows it, so the draft render already has all of this.\nSPOT SCENES (preferred over any board / slide / chalkboard): a full-screen picture, clip or animation with the presenter in the BOTTOM-LEFT or BOTTOM-RIGHT corner talking about it. script.yaml: `- media: <image/video id>` + `actor: left` (or right) + `who: <cast id>`; charts / stat cards / animations go on top with show: on the side AWAY from the actor. The actor is a separate transparent layer, so the picture can be swapped later without re-rendering the actor. Keep the subtitles clear of the actor." # director, stager, animator, blender: style, humor, camera, pacing, what to avoid
+  qa: ""                    # extra things the checker must check or ignore
+  translate: ""             # translations: tone, words to keep
+
+qa:   # QA phase: the checker looks at every picked take
+  enabled: true             # run QA (off = it passes without looking)
+  model: claude/sonnet      # checker model
+  frames: 6                 # frames per scene in the grid [2..12]
+  max_rounds: 2             # QA → fix → QA rounds [0..5]
+  fail_on: high             # high = clear defects only; any = small things too [high | any]
+  languages: true           # also check the language versions
+
+storage:   # Where heavy files live
+  policy: local             # cloud = heavy files move to a synced folder / rclone after each final [local | cloud]
+  backend: folder           # folder = a synced folder; rclone = a remote [folder | rclone]
+  cloud_dir: ""             # the synced folder
+  rclone_remote: gdrive:posts # rclone remote:path
+  offload: [frames, takes]  # what moves [frames | takes | versions]
+
+ui:   # Web UI
+  port: 4747                # port of the UI server [1024..65535]

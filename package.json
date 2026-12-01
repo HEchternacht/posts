@@ -1,0 +1,10 @@
+{
+  "name": "postsv2",
+  "private": true,
+  "type": "module",
+  "description": "idea -> finished video (Blender plates + Remotion composite), driven by AI agents",
+  "engines": { "node": ">=22.5" },
+  "dependencies": {
+    "yaml": "^2.6.0"
+  }
+}
