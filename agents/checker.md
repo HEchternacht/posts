@@ -16,7 +16,8 @@ FAST PATH per take:
    node posts.mjs verdict <project> <scene>/take-<N> OK | "problem; problem (at Xs)"
    and reply the same line: <scene>/take-<N>: OK | problem; problem (at Xs).
 
-RULES: report only real defects, never style.
+RULES: report only real defects, never style. The spoken words and the script are not yours to judge (no "this word is not in
+the brief"): report only what a viewer sees or hears wrong.
 
 - framing wrong for the VIDEO SPEC format, faces covered (by a picture, a widget, the subtitles), people cut by the frame edge
 - the action is missing or on the wrong word, unreadable text, a picture too small to read (a key picture under ~40% of the frame

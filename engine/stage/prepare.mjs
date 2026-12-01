@@ -98,6 +98,25 @@ export const unusedNote = (p, ids) => `downloaded but not shown: ${ids.join(", "
 
 /** what a viewer may miss, and the VIDEO SPEC length: reminders (check prints them, never fails on them — the director decides). */
 export const BLANK_MAX_S = 3;
+const norm = (s) => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+/** spoken lines that are not the story's words (script.md / shots.md): they were cut or rewritten after the story — warn, never fail */
+export function lineNotes(p, lines) {
+  const story = ["script.md", "shots.md"].map((f) => path.join(p.dir, f)).filter((f) => fs.existsSync(f)).map((f) => fs.readFileSync(f, "utf8")).join("\n");
+  if (!story) return [];
+  const all = ` ${norm(story)} `, quoted = [...story.matchAll(/["“]([^"”\n]{3,})["”]/g)].map((m) => m[1]), qn = new Set(quoted.map(norm));
+  const words = (s) => new Set(norm(s).split(" "));
+  const texts = lines.map((l) => l.text), out = [];
+  texts.forEach((t, i) => {
+    const n = norm(t);
+    if (!n || qn.has(n)) return;     // the story's line, word for word
+    if ([[texts[i - 1], t], [t, texts[i + 1]], [texts[i - 1], t, texts[i + 1]]].some((g) => g.every(Boolean) && qn.has(norm(g.join(" "))))) return;     // one story line split over beats
+    const w = words(t), [near, share] = quoted.map((q) => [q, [...words(q)].filter((x) => w.has(x)).length / Math.max(w.size, words(q).size)]).sort((a, b) => b[1] - a[1])[0] ?? [];
+    if (!(share >= 0.5) && all.includes(` ${n} `)) return;     // said in the story's prose, not a cut quote
+    out.push(`line "${t}" is not the story's words${share >= 0.5 ? ` (script.md / shots.md: "${near}")` : ""} — keep the story's lines word for word; to fit the length change pauses (gap:), walk-ins or a whole beat, never the words. Fine only if the human asked for this wording.`);
+  });
+  return [...new Set(out)];
+}
+
 export function screenNotes(p, tl) {
   const out = [];
   for (const s of tl.scenes.filter((x) => x.kind === "set")) {   // a 3D place with no picture / fact / chart on screen = an empty wall

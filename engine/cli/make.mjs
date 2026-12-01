@@ -5,7 +5,7 @@ import path from "node:path";
 import { cfg } from "../core/config.mjs";
 import { ROOT, existingProject, rel } from "../core/paths.mjs";
 import { ScriptError, loadScript } from "../stage/script.mjs";
-import { handle, loadVoiceFix, prepare, printTimeline, saveVoiceFix, screenNotes, unusedMedia, unusedNote } from "../stage/prepare.mjs";
+import { handle, lineNotes, loadVoiceFix, prepare, printTimeline, saveVoiceFix, screenNotes, unusedMedia, unusedNote } from "../stage/prepare.mjs";
 import { providers, spoken, voiceLines } from "../voice/index.mjs";
 import { PHONON_VOICES, customVoices } from "../voice/phonon.mjs";
 import { VOICES } from "../stage/langs.mjs";
@@ -34,7 +34,7 @@ export async function check(p, { log = console.log } = {}) {
   const c = await prepare(p);
   printTimeline(c.timeline, log);
   const unused = unusedMedia(p);
-  for (const n of [...(unused.length ? [unusedNote(p, unused)] : []), ...screenNotes(p, c.timeline)]) log(`note: ${n}`);
+  for (const n of [...(unused.length ? [unusedNote(p, unused)] : []), ...screenNotes(p, c.timeline), ...lineNotes(p, c.lines)]) log(`note: ${n}`);
   return c;
 }
 

@@ -33,6 +33,8 @@ RULES:
   Only a point that contradicts your direction on purpose may stay: name it + why in your summary, and record it yourself:
   node posts.mjs verdict {{project}} <scene>/take-<N> "OK — kept on purpose: <why>". The engine does not go on while a picked
   take has no OK verdict (node posts.mjs verdict {{project}} --open lists them; node posts.mjs takes shows ✓/✗).
+- Spoken lines are the story's (script.md): build, fix and QA never change their words to fit the length or anyone's taste (a
+  dropped "senão" kills a punchline). Length → pauses (gap:), walk-ins, a whole beat or scene. Words change only when the human asks.
 - Follow the VIDEO SPEC (format, length, language) in every decision. Length: node posts.mjs scenes {{project}} prints the total; stay inside it.
 - Never ask questions in text: decide yourself.
 - idea.md is this video's own ask: where it conflicts with the general preferences (e.g. "exactly 2 characters" vs extras), the idea

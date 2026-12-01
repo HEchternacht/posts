@@ -25,7 +25,8 @@ RULES:
   - a picture that only illustrates a word (a face, a logo, a poster) → show: { id, image: <id>, place: [x, y, w, h] } (fractions of the FRAME
     in set/media scenes, key picture ~40-60% of it) on the empty side of the shot, 2-4 s
   - posters / photos: fit: contain (nothing cut); a detail of an article: zoom: in on the media scene
-- The first shot shows the actor and the props. Spoken lines exactly as in shots.md.
+- The first shot shows the actor and the props. Spoken lines exactly as in shots.md, word for word, also when the length
+  is off (check notes it): fix the length with pauses (gap:), walk-ins or whole beats, never by cutting words.
 - Something script.yaml cannot express: one line in your reply (never drop it silently).
 - NEEDS: a widget or motion that does not exist yet → do NOT write it into script.yaml (check fails). List it:
   NEEDS: widget <name> (what it shows) / motion <name> (scene, what moves) + the exact line to add once it exists.

@@ -4,6 +4,7 @@ import { test, after } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import os from "node:os";
 import { cli, tempProject, cleanup } from "./helpers.mjs";
 import { PROJECTS, ROOT } from "../../engine/core/paths.mjs";
 import { setProject } from "../../engine/catalog/catalog.mjs";
@@ -181,4 +182,16 @@ test("props color: repaints the prop's main colour (v1 only swapped #c0392b)", a
   const crate = recolorMain(loadAsset("prop", "crate").y, "#2e86de");
   assert.ok(crate && Object.keys(crate)[0] !== "#c0392b", JSON.stringify(crate));
   assert.equal(recolorMain({ parts: [] }, "#fff"), null);
+});
+
+test("lineNotes: a story line cut or rewritten after the story is noted; word for word, split over beats or prose is fine", async () => {
+  const { lineNotes } = await import("../../engine/stage/prepare.mjs");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "lines-"));
+  fs.writeFileSync(path.join(dir, "script.md"), 'ZECA: "Fala baixo, senão todo mundo vai querer!"\nMARCOS: "Garçom! Tem uma mosca na minha sopa!"\nhe sighs: ok then\n');
+  const L = (...t) => t.map((text) => ({ text }));
+  assert.deepEqual(lineNotes({ dir }, L("Fala baixo, senão todo mundo vai querer!", "Garçom!", "Tem uma mosca na minha sopa!", "ok then")), []);
+  const n = lineNotes({ dir }, L("Fala baixo, todo mundo vai querer!"));
+  assert.equal(n.length, 1);
+  assert.match(n[0], /not the story's words \(script\.md \/ shots\.md: "Fala baixo, senão todo mundo vai querer!"\)/);
+  assert.deepEqual(lineNotes({ dir: os.tmpdir() + "/none-" + process.pid }, L("anything")), []);
 });
