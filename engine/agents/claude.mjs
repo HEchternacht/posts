@@ -56,7 +56,7 @@ export function showEvent(e, log) {
     log(`  [${t}] ${sub}${c.is_error ? "✗" : "←"} ${indent(clip(txt, 900), "     ").trimStart()}\n`);
   }
   if (e.type === "result") {
-    log(`  [${t}] AI finished: ${e.num_turns} turns, ${Math.round((e.duration_ms ?? 0) / 1000)} s${e.total_cost_usd ? `, $${e.total_cost_usd.toFixed(3)}` : ""}${e.is_error ? ` (error: ${e.subtype})` : ""}\n`);
+    log(`  [${t}] AI finished: ${e.num_turns} turns, ${Math.round((e.duration_ms ?? 0) / 1000)} s${e.total_cost_usd ? `, session total $${e.total_cost_usd.toFixed(3)}` : ""}${e.is_error ? ` (error: ${e.subtype})` : ""}\n`);
     return e;
   }
   return null;

@@ -1,7 +1,8 @@
 // cli/catalog.mjs — lib, asset, catalog commands.
 import fs from "node:fs";
 import path from "node:path";
-import { rel } from "../core/paths.mjs";
+import { PROJECTS, rel } from "../core/paths.mjs";
+import { searchMedia } from "../media/research.mjs";
 import { KINDS, setProject, upgrade, readLock, resolve, currentProject } from "../catalog/catalog.mjs";
 import { search, buildIndex } from "../catalog/index.mjs";
 import { newAsset, buildAsset, loadAsset, listAssets, TYPES3D } from "../catalog/library.mjs";
@@ -9,10 +10,12 @@ import { promote } from "../catalog/dream.mjs";
 
 export const commands = {
   lib: {
-    help: "lib [words] [--type kind] [--project p]   search people, props, places, widgets, motions, sfx, music, voices",
+    help: "lib [words] [--type kind] [--project p]   search people, props, places, widgets, motions, sfx, music, voices + the pictures/clips other projects already have",
     run(pos, f) {
-      const r = search(pos.join(" "), f.type ?? null);
-      if (!r.length) return console.log(`nothing for "${pos.join(" ")}"${f.type ? ` (${f.type})` : ""}. Kinds: ${Object.keys(KINDS).join(", ")}`);
+      const q = pos.join(" "), r = search(q, f.type ?? null);
+      const media = q && (!f.type || f.type === "media") ? searchMedia(PROJECTS, q).filter((m) => !m.ref.startsWith(`${currentProject()}:`)) : [];
+      for (const m of media.slice(0, 10)) console.log(`${"media".padEnd(9)} ${m.ref}  ${m.kind}: ${m.note || m.id}  [${m.credit || "no credit"}]  → node posts.mjs media reuse <p> ${m.ref}`);
+      if (!r.length) return media.length ? undefined : console.log(`nothing for "${q}"${f.type ? ` (${f.type})` : ""}. Kinds: ${Object.keys(KINDS).join(", ")}`);
       for (const i of r.slice(0, Number(f.max ?? 40)))
         console.log(`${i.kind.padEnd(9)} ${i.id}${i.source === "custom" ? " (project)" : ` v${i.version}`}  ${i.description}${i.spots?.length ? `  · spots: ${i.spots.join(", ")}` : ""}${i.props?.length ? `  · props: ${i.props.join(", ")}` : ""}${i.args?.length ? `  · args: ${i.args.join(", ")}` : ""}`);
       if (r.length > 40) console.log(`… ${r.length - 40} more (--max N)`);
