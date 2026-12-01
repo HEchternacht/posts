@@ -117,6 +117,26 @@ ${SCRIPT()}`);
   await assert.rejects(prepare(handle(dir), { quiet: true }), /gap: seconds of silence after each line, 0..2/);
 });
 
+test("set scenes: point: <prop | mark | cast | [x, y, z]> — the beat's who points (#57)", async () => {
+  const set = (pt) => `  - set: cafe
+    cast: [ana]
+    beats:
+      - say: "Olha ali."
+        who: ana
+        point: ${pt}
+`;
+  write("script.yaml", SCRIPT(set("[1, 2, 1.2]")));
+  const c = await prepare(handle(dir), { quiet: true });
+  const plan = Object.values(c.plans).find((x) => x.kind === "set");
+  const g = plan.gestures.find((x) => x.type === "point");
+  assert.deepEqual([g.who, g.at], ["ana", [1, 2, 1.2]]);
+  assert.ok(g.hold > 0);
+  write("script.yaml", SCRIPT(set("nowhere")));
+  await assert.rejects(prepare(handle(dir), { quiet: true }), /point at "nowhere" — in a set scene point at a prop, a mark\/item of the set/);
+  write("script.yaml", SCRIPT(set("ana").replace("point:", "tap:")));
+  await assert.rejects(prepare(handle(dir), { quiet: true }), /in a set scene use point:/);
+});
+
 test("sfx come from the catalog (pinned)", async () => {
   write("script.yaml", SCRIPT().replace("        who: ana\n", "        who: ana\n        sfx: boom\n"));
   const { timeline } = await prepare(handle(dir), { quiet: true });

@@ -39,7 +39,7 @@ script.yaml scenes (play in order, hard cuts):
 beats: - "Olá" = - say: "Olá". A beat lasts its line + 0.25 s; actions fire at its start or at the word in when:.
 - say: one sentence (digits for numbers, no "..."). who: the speaker (carries over; cast not in the scene = voice-over). caption: subtitle text override. wait: 1.5
 - show: an item or a list · change: { id: m, <prop>: .. } (numbers animate) · hide: x | [x, y] | all (runs before show)
-- do: wave|nod|shake|shrug · point: x / tap: x · walk: <mark|item|prop|cast|[x, y]> or walk: {beto: right}
+- do: wave|nod|shake|shrug · point: x (board/presenter: an item; set: the beat's who points at a prop | mark | cast id | [x, y, z]) · tap: x (board) · walk: <mark|item|prop|cast|[x, y]> or walk: {beto: right}
 - hold: cup / hold: {cup: ana} (the actor walks to it) · drop: cup (falls to the floor)
 - move: { car: [x, y] } or { car: { to: [x, y], in: 1.5 } } · explode: car | [x, y] · clock: "12:00"
 - fx: sparks|flash|smoke|dust|glow|confetti|explosion or { sparks: car } or { kind: glow, at: ana, color: "#hex", sound: false }

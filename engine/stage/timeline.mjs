@@ -170,7 +170,11 @@ export function compile(script, speech) {
       if (b.shot) shots.push({ frame: act, ...b.shot });
       if (b.sfx) tl.sfx.push({ src: asset(b.sfx.src), from: g + act, volume: b.sfx.volume });
 
-      // ---- pointing
+      // ---- pointing. Set scenes: an actor points at a prop / mark / cast (Blender, resolved with the plan below)
+      if (b.aim && isSet) {
+        end = Math.max(end, act + F(1.2));
+        gestures.push({ frame: act + 1, type: "point", who: b.aim.who, at: b.aim.at, hold: Math.min(F(T.pointMax), Math.max(F(T.pointMin), end - act - F(0.6))) });
+      }
       let target = null, tap = false;
       if (b.tap) { target = b.tap; tap = true; }
       else if (b.point && b.point !== "false") target = b.point;
@@ -285,6 +289,15 @@ export function compile(script, speech) {
         for (const m of moves.filter((x) => x.id === pid && x.frame <= f)) p = m.to.slice(0, 2);
         return p;
       };
+      // where a set-scene point: aims — [x, y, z] in the world, or { cast: id } (Blender aims at that actor's head)
+      const aimAt = (m, f) => {
+        if (Array.isArray(m)) return [Number(m[0]), Number(m[1]), Number(m[2] ?? 1)];
+        if (sc.props[m]) return [...propAt(m, f).map(Number), 0.9];
+        const it = sc.set.items.find((x) => x.id === m);
+        if (it) return [Number(it.at[0]), Number(it.at[1]), 1];
+        if (sc.set.marks[m]) return [...sc.set.marks[m].slice(0, 2).map(Number), 1];
+        return { cast: m };
+      };
       const cy = sc.cast.length ? sc.cast.reduce((a, c, i) => a + markPos(c.mark, i)[1], 0) / sc.cast.length : 1.5;
       const tr = sc.traffic;
       plans[sc.id] = {
@@ -299,7 +312,8 @@ export function compile(script, speech) {
         kind: "set", custom: sc.custom, motion_files: sc.motionFiles, fps, width: script.width, height: script.height, frames, seed: sc.seed,
         set: withScreens(resolveSet(sc.set.id), sc.screen), lighting: sc.set.lighting, render: script.render, enterFrames: enterF,
         cast: sc.cast.map((c, i) => ({ id: c.id, ...charFiles(c.character), at: markPos(c.mark, i), enter: c.enter })),
-        talk, mouth, gestures, shots,
+        talk, mouth, shots,
+        gestures: gestures.map((e) => (e.type === "point" ? { ...e, at: aimAt(e.at, e.frame) } : e)),
         walks: walks.map((w) => ({ ...w, to: markPos(w.to, sc.cast.findIndex((c) => c.id === w.who)) })),
       };
       out.set = { lighting: sc.set.lighting };

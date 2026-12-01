@@ -480,9 +480,19 @@ export function normalize(raw, dir, design = null, spec = null) {
         return true;
       });
       b.hide = asList(b.hide).map(String);
+      // set scenes: point: <prop | set mark/item | cast id | [x, y, z]> — the beat's who points at it (arm + head)
+      if (isSet && b.point != null && b.point !== false) {
+        const t = Array.isArray(b.point) ? b.point.map(Number) : String(b.point);
+        if (!sceneCast.some((c) => c.id === b.who)) err(bw, `point: who points? "${b.who ?? "nobody"}" is not in this scene's cast — give the beat a who: from the cast`);
+        if (typeof t === "string" && !spots.has(t) && !sceneProps[t] && !sceneCast.some((c) => c.id === t))
+          err(bw, `point at "${t}" — in a set scene point at a prop, a mark/item of the set (${[...spots].join(", ")}), a cast id, or [x, y, z]${suggest(t, [...spots, ...Object.keys(sceneProps), ...sceneCast.map((c) => c.id)])}`);
+        if (t === b.who) err(bw, `point: "${t}" points at themselves — point at a prop, a mark or another actor`);
+        b.aim = { who: b.who, at: t };
+        delete b.point;
+      }
       for (const k of ["point", "tap"]) {
         if (b[k] == null || b[k] === false) continue;
-        if (!teacher) err(bw, `"${k}" needs the teacher at a board/card (board/presenter scene)`);
+        if (!teacher) err(bw, isSet ? `"tap" needs the teacher at a board/card — in a set scene use point: <prop | mark | cast>` : `"${k}" needs the teacher at a board/card (board/presenter scene)`);
         b[k] = String(b[k]);
       }
       if (b.camera != null) b.camera = String(b.camera);

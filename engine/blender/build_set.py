@@ -5,7 +5,7 @@
 #
 # plan = {kind: "set", fps, width, height, frames, seed, set (resolved spec), lighting, enterFrames,
 #         cast: [{id, blend, collection, at: [x, y], enter}], talk: [{who, s, e}], mouth: [{who, start, values}],
-#         gestures: [{who, frame, type}], walks: [{who, frame, to: [x, y]}], shots: [{frame, shot, who}]}
+#         gestures: [{who, frame, type (+ point: at [x, y, z] | {cast}, hold)}], walks: [{who, frame, to: [x, y]}], shots: [{frame, shot, who}]}
 # Shots: wide | two | medium <who> | close <who> | over <who> (who seen over the other's shoulder) | push | pullback.
 # Clock: clock {time: "11:58", events: [{frame, time}]} sets every clock prop (ticking; jumps at the events).
 # Insert shot: shots [{shot: insert, who: <set item / prop id>}] = a big close-up of that object (slow push).
@@ -345,7 +345,13 @@ for m in P.get("mouth", []):
         ta.mouth(rig, max(1, m["start"]), m["values"][: max(0, N - m["start"])], scale=rig.get("jaw_scale", 1.35))
 GEST = {"wave": ta.wave, "nod": ta.nod, "shake": ta.shake, "shrug": ta.shrug}
 for g in P.get("gestures", []):
-    if g.get("who") in rigs:
+    if g.get("who") not in rigs:
+        continue
+    if g["type"] == "point":                     # point: <prop | mark | cast> — turn to it, arm + head aim at it
+        at = g["at"]
+        tgt = head(at["cast"], g["frame"]) if isinstance(at, dict) else Vector(at)
+        ta.point_at(rigs[g["who"]], tuple(tgt), start=max(1, g["frame"]), duration=max(16, g.get("hold", 30)), face=True)
+    else:
         GEST[g["type"]](rigs[g["who"]], start=max(1, g["frame"]))
 # hold / drop: a prop follows an actor's left hand (Child Of on hand.L, keyed influence), and stays where it is dropped
 def _radius(ob):
