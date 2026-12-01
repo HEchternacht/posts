@@ -126,3 +126,11 @@ test("a child claude gets none of the parent Claude Code session vars (else: no 
   for (const k of ["CLAUDECODE", "CLAUDE_CODE_CHILD_SESSION", "CLAUDE_CODE_CHILD_NOTES_DIR", "CLAUDE_CODE_SESSION_ID", "CLAUDE_CODE_MESSAGING_TOKEN", "CLAUDE_CODE_BRIDGE_SESSION_ID", "CLAUDE_PID", "AI_AGENT"]) assert.ok(PARENT_VARS.test(k), k);
   for (const k of ["CLAUDE_CODE_ALWAYS_SHOW_THINKING", "PATH", "GRADIUM_API_KEY"]) assert.ok(!PARENT_VARS.test(k), k);
 });
+
+test("--seconds: one number gets ±15% room (no cut words, no filler); a range stays as given", async () => {
+  const { seconds } = await import("../../engine/cli/project.mjs");
+  assert.deepEqual(seconds("45"), [38, 52]);
+  assert.deepEqual(seconds("10"), [9, 12]);
+  assert.deepEqual(seconds("60-90"), [60, 90]);
+  assert.throws(() => seconds("abc"), /"60-90" or "45"/);
+});

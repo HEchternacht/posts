@@ -50,7 +50,8 @@ PHASE 1 — STORY. Read projects/{{project}}/idea.md. Follow the pattern and the
 1. Dispatch the researcher with every question at once: topic, language {{language}}, write projects/{{project}}/research.yaml. Then read that file.
 2. Think of 3 different visual ideas / metaphors for the video; pick the strongest (funny, surprising, filmable) and note why.
 3. WRITER: projects/{{project}}/script.md — a free-text screenplay: scenes, places, what people do and say, what happens around them,
-   sounds, jokes, absurd visuals. Spoken lines in {{language}}. Target length {{min_seconds}}-{{max_seconds}} s (~2.6 words per second of speech).
+   sounds, jokes, absurd visuals. Spoken lines in {{language}}. Target length {{min_seconds}}-{{max_seconds}} s (~2.6 words per second of speech); anywhere in the range is fine: write
+   for the middle and let the story decide, never cut words or pad with filler to hit a number.
 4. DIRECTOR: projects/{{project}}/shots.md — take by take, as detailed as possible.
    GLOBAL block first: cast (look, age, clothes, personality), places (inside/outside, time of day, light, background objects, extras),
    props, sounds, media/data, mood. For each: exists (catalog id) / make / download / adapt.

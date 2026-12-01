@@ -154,7 +154,7 @@ test("check: length outside the spec, and media shown through any key counts as 
   const p = handle(dir);
   setSpec(P, { min_seconds: 60, max_seconds: 90 });
   const { timeline } = await prepare(handle(dir), { quiet: true });
-  assert.match(screenNotes(handle(dir), timeline).join("\n"), /outside the VIDEO SPEC 60–90 s — aim for the range: add beats/);
+  assert.match(screenNotes(handle(dir), timeline).join("\n"), /outside the VIDEO SPEC 60–90 s — anywhere inside is fine: add a real beat/);
   setSpec(P, { min_seconds: 5, max_seconds: 90 });
   fs.mkdirSync(path.join(dir, "media"), { recursive: true });
   fs.copyFileSync(path.join(ROOT, "tests", "baselines", "_baseline_media", "media", fs.readdirSync(path.join(ROOT, "tests/baselines/_baseline_media/media")).find((f) => /\.(png|jpe?g)$/i.test(f))), path.join(dir, "media", "foto.jpg"));

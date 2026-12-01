@@ -108,7 +108,7 @@ export function screenNotes(p, tl) {
     if (len > BLANK_MAX_S) out.push(`scene "${s.id}": ${len.toFixed(1)} s (from ${(gap[0] / tl.fps).toFixed(1)} s) with nothing on screen but the set — fine if the moment is meant to breathe; otherwise show something there (a research image, a fact or number card, a chart: show: in a beat)`);
   }
   const secs = tl.frames / tl.fps, { min_seconds: lo, max_seconds: hi } = p.spec;
-  if (secs < lo || secs > hi) out.push(`length ${secs.toFixed(1)} s is outside the VIDEO SPEC ${lo}–${hi} s — aim for the range: ${secs < lo ? "add beats / scenes" : "cut lines or scenes"} (node posts.mjs scenes <project> shows each scene's seconds)`);
+  if (secs < lo || secs > hi) out.push(`length ${secs.toFixed(1)} s is outside the VIDEO SPEC ${lo}–${hi} s — anywhere inside is fine: ${secs < lo ? "add a real beat or scene (a gag, a reaction, a picture moment), never filler" : "shorten pauses (gap:) or drop a whole beat/scene, never cut words mid-line"} (node posts.mjs scenes <project> shows each scene's seconds)`);
   return out;
 }
 

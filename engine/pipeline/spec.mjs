@@ -54,7 +54,7 @@ export function specBlock(p) {
   return [
     "VIDEO SPEC (fixed for this project — follow it in every decision):",
     `- format: ${s.format} ${s.aspect}, ${s.width}×${s.height} px (place things as fractions of this frame)`,
-    `- length: ${s.min_seconds}–${s.max_seconds} s in total`,
+    `- length: ${s.min_seconds}–${s.max_seconds} s in total — anywhere inside is fine; never cut words or add filler to hit an exact number`,
     `- language: ${s.language}${s.languages.length ? ` (versions later: ${s.languages.join(", ")})` : ""} — every spoken line in ${s.language}`,
     `- style: ${s.style} · audience: ${s.audience} · tone: ${s.tone} · subtitles: ${s.subtitles}`,
     `- mode: ${mode(p)}`,

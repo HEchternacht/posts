@@ -8,11 +8,14 @@ import { editYaml } from "../core/yamldoc.mjs";
 import { spec, setSpec, specBlock, SPEC_KEYS, mode } from "../pipeline/spec.mjs";
 import { readState, running, PHASES, nextPhase } from "../pipeline/state.mjs";
 
-/** "60-90" → [60, 90]; "90" → [config min (capped), 90] */
+/** room around a single target: "45" means ~45, so 38–52 is just as good (no cut words, no filler to hit a number) */
+export const LENGTH_ROOM = 0.15;
+/** "60-90" → [60, 90]; "45" → [38, 52] (±LENGTH_ROOM) */
 export function seconds(v) {
   const m = String(v).match(/^(\d+)\s*(?:-\s*(\d+))?$/);
-  if (!m) throw new Error(`--seconds: "60-90" or "90", got "${v}"`);
-  return m[2] ? [Number(m[1]), Number(m[2])] : [Math.min(config().spec.min_seconds, Number(m[1])), Number(m[1])];
+  if (!m) throw new Error(`--seconds: "60-90" or "45" (= 38-52, ±15%), got "${v}"`);
+  const n = Number(m[1]);
+  return m[2] ? [n, Number(m[2])] : [Math.max(1, Math.round(n * (1 - LENGTH_ROOM))), Math.round(n * (1 + LENGTH_ROOM))];
 }
 /** key=value pairs; values parsed as JSON when possible, "a,b" → list */
 export function pairs(list) {
@@ -61,7 +64,7 @@ export function listProjects() {
 export const commands = {
   new: {
     projectArg: "new",
-    help: `new <p> --theme "…" [--mode ai|human] [--format portrait|landscape|square] [--seconds 60-90] [--lang pt] [--languages en,es] [--style story|lesson|mix] [--tone "…"] [--audience "…"]`,
+    help: `new <p> --theme "…" [--mode ai|human] [--format portrait|landscape|square] [--seconds 45 (= 38-52) | 60-90] [--lang pt] [--languages en,es] [--style story|lesson|mix] [--tone "…"] [--audience "…"]`,
     run(pos, f) { const d = newProject(pos[0], f); console.log(`created ${rel(d)}\n\n${specBlock(pos[0])}\n\nnext: node posts.mjs run ${pos[0]}`); },
   },
   status: {
