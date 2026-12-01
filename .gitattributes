@@ -1,0 +1,14 @@
+# store text as LF whatever the editor writes (Windows tools write CRLF: whole-file diffs, broken blame)
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.mp4 binary
+*.wav binary
+*.mp3 binary
+*.blend binary
+*.glb binary
+*.ttf binary
+*.woff2 binary
