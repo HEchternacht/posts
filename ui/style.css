@@ -83,3 +83,10 @@ th { color: var(--dim); font-weight: 600; }
 .mt { margin-top: 10px; }
 details > summary { cursor: pointer; color: var(--dim); }
 .swatch { width: 18px; height: 18px; border-radius: 4px; display: inline-block; vertical-align: middle; border: 1px solid var(--line); }
+/* report tab */
+.warnc { color: var(--warn); }
+.kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
+.kpi { gap: 2px; padding: 10px 12px; } .kpi b { font-size: 1.25em; }
+.kpi.bad { border-color: var(--bad); } .kpi.warn { border-color: var(--warn); }
+tr.sub td:first-child { padding-left: 18px; }
+details ul { margin: 6px 0 0; padding-left: 18px; } details li { margin-bottom: 4px; } details code { word-break: break-all; }

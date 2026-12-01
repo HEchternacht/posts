@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import { add, list, setHandled, counts, fmt, KINDS, open, quietSqliteWarning } from "../feedback/store.mjs";
 import { stats } from "../feedback/sessions.mjs";
+import { report, reportText } from "../feedback/report.mjs";
 
 const HELP = `feedback "<what> because <why>" [gap|bug|idea] [--who role] [--project p] | list [--project p] [--who r] [--kind k] [--all] [--limit n]
           | done <ids> [--as info:<role>|fix:<sha>|wontfix] | undone <ids> | counts | stats [--project p] [--days n] | import-v1 <feedback.db>`;
@@ -49,6 +50,14 @@ export const commands = {
       if (KINDS.includes(pos[0]) && pos.length > 1) { kind = pos[0]; words = pos.slice(1); }
       const id = add({ text: words.join(" "), kind, who: f.who ?? process.env.POSTS_ROLE ?? null, project: f.project ?? process.env.POSTS_PROJECT ?? null, run: process.env.POSTS_RUN ?? null });
       console.log(`ok #${id}`);
+    },
+  },
+  report: {
+    help: "report <p> [--json]   time, tokens, cost, agents + subagents (errors, retries, rework), feedback; partial while running",
+    run(pos, f) {
+      if (!pos[0]) throw new Error("report <project> [--json]");
+      const r = report(pos[0]);
+      console.log(f.json ? JSON.stringify(r, null, 1) : reportText(r));
     },
   },
 };

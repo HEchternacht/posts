@@ -235,7 +235,35 @@ async function viewApprovals() {
 }
 
 // ------------------------------------------------------------------ project page
-const TABS = ["run", "story", "crew", "takes", "qa", "final", "custom", "approvals", "feedback", "files"];
+const TABS = ["run", "story", "crew", "takes", "qa", "final", "report", "custom", "approvals", "feedback", "files"];
+
+// report tab: time, tokens, cost, every agent + subagent (errors, retries, rework), feedback — partial while running
+const kTok = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(2)}M` : `${Math.round(n / 1e3)}k`);
+const mmss = (s) => (s >= 60 ? `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, "0")}s` : `${s}s`);
+async function renderReport(T, name) {
+  const open = new Set([...T.querySelectorAll("details[open]")].map((x) => x.dataset.k));
+  const r = await api(`/api/projects/${name}/report`), t = r.totals;
+  const kpi = (label, value, cls = "") => `<div class="card col kpi ${cls}"><span class="small dim">${label}</span><b>${value}</b></div>`;
+  const tools = (o) => Object.entries(o ?? {}).map(([x, n]) => `${esc(x)} ${n}`).join(" · ");
+  T.innerHTML = `${t.running ? `<div class="card warn small">Running — partial numbers, refreshing.</div>` : ""}
+    <div class="kpis mt">${kpi("time (wall)", mmss(t.wallSecs))}${kpi("in AI calls", mmss(t.aiSecs))}${kpi("cost", t.cost != null ? `$${t.cost.toFixed(2)}` : "—")}
+      ${kpi("tokens in", `${kTok(t.tokens.in)} <span class="small dim">fresh ${kTok(t.tokens.fresh)}</span>`)}${kpi("tokens out", kTok(t.tokens.out))}
+      ${kpi("subagent runs", t.subagents)}${kpi("tool calls", t.toolCalls)}${kpi("errors", t.errors, t.errors ? "bad" : "")}${kpi("retries", t.retries, t.retries ? "warn" : "")}
+      ${kpi("rework", t.rework, t.rework ? "warn" : "")}${kpi("check runs", t.checks)}${kpi("feedback", `${t.feedback} <span class="small dim">${t.feedbackOpen} open</span>`)}</div>
+    <div class="small dim mt">rework = an agent worked around its manual: read engine/ or catalog code to learn args, asked --help, misused a command. Cache reads are the repeated prompt; "fresh" is new input.</div>
+    <h2>AI calls</h2><table><tr><th>task</th><th>model</th><th>time</th><th>cost</th><th>turns</th><th>state</th></tr>${r.calls.map((c) => `<tr><td>${esc(c.task)}</td><td>${esc(c.model)}</td><td>${mmss(c.secs)}</td><td>${c.cost != null ? `$${c.cost.toFixed(2)}` : "—"}</td><td>${c.turns ?? "—"}</td>
+      <td>${c.ok ? `<span class="okc">ok</span>` : `<span class="badc" title="${esc(c.error ?? "")}">failed</span>`}</td></tr>`).join("") || `<tr><td colspan="6" class="dim">none finished yet</td></tr>`}</table>
+    <h2>Agents and subagents</h2><table><tr><th>agent</th><th>model</th><th>time</th><th>tools</th><th>tokens in / out</th><th>errors</th><th>retries</th><th>rework</th></tr>
+    ${r.agents.map((a, i) => { const k = `${a.session}:${a.role}:${a.from}`, more = a.errors.length + a.rework.length;
+      return `<tr class="${a.role === "director" ? "" : "sub"}"><td>${a.role === "director" ? `<b>director</b> <span class="dim small">${esc(a.task ?? a.session.slice(0, 8))}</span>` : `└ <b>${esc(a.role)}</b> <span class="dim small">${esc(a.description)}</span>`}${a.live ? ` <span class="tag">running</span>` : ""}</td>
+        <td class="small">${esc((a.model ?? "?").replace(/^claude-/, ""))}</td><td>${mmss(a.secs)}</td><td class="small">${a.calls} <span class="dim">(${tools(a.tools)})</span></td><td>${kTok(a.tokens.in)} / ${kTok(a.tokens.out)}</td>
+        <td class="${a.errors.length ? "badc" : ""}">${a.errors.length}</td><td>${a.retries}</td><td class="${a.rework.length ? "warnc" : ""}">${a.rework.length}</td></tr>
+        ${more ? `<tr><td colspan="8"><details data-k="${esc(k)}" ${open.has(k) ? "open" : ""}><summary class="small">${a.errors.length} error(s), ${a.rework.length} rework</summary><ul class="small">
+          ${a.errors.map((e) => `<li><span class="badc">✖</span> ${esc(e.tool)} <code>${esc(e.what)}</code><br><span class="dim">→ ${esc(e.out)}</span></li>`).join("")}
+          ${a.rework.map((w) => `<li><span class="warnc">↻</span> ${esc(w.why)}: ${esc(w.tool)} <code>${esc(w.what)}</code></li>`).join("")}</ul></details></td></tr>` : ""}`; }).join("") || `<tr><td colspan="8" class="dim">no transcripts yet</td></tr>`}</table>
+    <h2>Feedback</h2><table><tr><th>#</th><th>kind</th><th>who</th><th>text</th><th>state</th></tr>${r.feedback.map(fbRow).join("") || `<tr><td colspan="5" class="dim">none</td></tr>`}</table>`;
+  return r;
+}
 async function viewProject(name, tab = "run") {
   let d = await api(`/api/projects/${name}`);
   main.innerHTML = `<h1>${esc(name)} <span class="tag ${d.mode === "human" ? "human" : ""}">${esc(d.mode)}</span> <span class="dim small">${esc(d.theme)}</span></h1>
@@ -336,6 +364,8 @@ async function viewProject(name, tab = "run") {
         <td>${Object.entries(v.langs).map(([l, x]) => (x.video ? `<a href="${x.video}" target="_blank">${l}</a>` : l)).join(" ")}</td><td>${esc(v.note ?? "")}</td></tr>`).join("")}</table>`;
     wireApprovals(T, route);
     $("#b-draft").onclick = act("final", { draft: true });
+  } else if (tab === "report") {
+    await renderReport(T, name);
   } else if (tab === "custom") {
     T.innerHTML = `<div class="dim small">What this project made for itself (projects/${esc(name)}/custom). Dream promotes them to the common catalog.</div>
       <div class="grid small mt">${d.custom.map((c) => `<div class="card col">${c.thumb ? `<img class="thumb" src="${c.thumb}">` : ""}<b>${esc(c.kind)} ${esc(c.id)}</b><span class="small dim">${esc(c.description)}</span>
@@ -357,6 +387,7 @@ async function viewProject(name, tab = "run") {
     const c = await api(`/api/projects/${name}`), changed = sig(c) !== sig(d);
     d = c; bar();
     if (changed && ["run", "final", "approvals"].includes(tab)) route();
+    else if (tab === "report" && (c.running || c.job || changed)) await renderReport(T, name);
   }));
 }
 function wireSave(name, root) {

@@ -14,6 +14,7 @@ import { spec, setSpec, mode, SPEC_KEYS } from "../pipeline/spec.mjs";
 import { readState, updateState, running, PHASES, nextPhase } from "../pipeline/state.mjs";
 import * as approvals from "../agents/approvals.mjs";
 import * as fb from "../feedback/store.mjs";
+import { report } from "../feedback/report.mjs";
 import { items as catalogItems } from "../catalog/index.mjs";
 import { setProject, readLock, KINDS } from "../catalog/catalog.mjs";
 import { candidates, feedbackDigest } from "../catalog/dream.mjs";
@@ -310,6 +311,7 @@ async function handle(req, res) {
         if (!mk) throw err(400, `actions: ${Object.keys(ACTIONS).join(", ")}, stop`);
         return send(res, 200, runJob(a, mk(a, d)));
       }
+      if (b === "report" && M === "GET") return send(res, 200, report(a));     // time, tokens, agents, rework, feedback (partial while running)
       if (b === "log" && M === "GET") {     // the pipeline run log (logs/run.log), else the project's last UI job
         const f = path.join(PROJECTS, a, "logs", "run.log"), from = Number(url.searchParams.get("from") ?? 0);
         const r = running(a), j = jobOf(a);

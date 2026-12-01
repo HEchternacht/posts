@@ -24,6 +24,7 @@ node posts.mjs still <p> --scene s [--beat n]   # one frame, seconds
 node posts.mjs take <p> all|<scene> · retake · pick · final [--draft] · lang <p> · qa <p> · storage <p>
 node posts.mjs lib <words> · media find|grab|fetch|reuse|list|add · sfx · fx
 node posts.mjs feedback list|done|stats         # what the agents and you reported
+node posts.mjs report <p> [--json]              # time, tokens, cost, agents + subagents (errors, retries, rework), feedback; UI tab "report"
 node posts.mjs dream promote|feedback|both [--dry]   # an opus session: promote custom items to the catalog / fix the feedback
 node posts.mjs test [--check]                   # the baselines (tests/baselines) · npm test = unit tests
 ```
