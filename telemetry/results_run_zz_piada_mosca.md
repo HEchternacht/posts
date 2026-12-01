@@ -31,3 +31,17 @@ ecddbe4 still per scene/beat files (#63) · bbd3035 subtitles never faint (#66) 
 ## Telemetry so far (`node posts.mjs report zz_piada_mosca`)
 time 14m47s wall · 13m42s in AI calls · tokens in 2.15M (fresh 270k) out 50k · 6 subagent runs · 152 tool calls · 0 errors ·
 0 retries · 3 rework · check x13 · feedback 21
+
+## Dream feedback — done
+21 open rows → 12 commits (dd9fd65..3d0d5b8), npm test 51/51, baselines check OK. Extra commits after it:
+0e4d2b4 point: in set scenes (#57 #53) · 66823d2 blender manual scenes/props (#61) · 108e232 director: still+checker before take,
+named sounds downloaded not swapped (#67 #68) · 8ed19a9 researcher sourcing (#50 #51 #54) · 3d0d5b8 idea.md wins over prefs (#55).
+My changes after it: 9085c43 .gitattributes eol=lf + renormalize · 8af438a dream JOB line per scope + classify each feedback row
+(instructions | engine | both | one-off) · 8e19694 length room (--seconds 45 = 38–52, never cut words / add filler).
+
+## fix step (director-fix, sonnet, window session ced39f9a)
+Note: sounds named by the story (fly buzz, rimshot/laugh), BIG items in % of frame, 8–12 s, fix every QA/checker point.
+Observations while babysitting:
+- director ran media find itself (3 finds chained) instead of the media subagent; first grab used the wrong list and a junk id "x",
+  then it guessed `media drop` and cleaned research.yaml by hand → rework.
+- animator filed feedback in the new format: "…; fixed here by sizing text with useVideoConfig().height" ✔ (new manual rule works).
