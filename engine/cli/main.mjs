@@ -46,6 +46,7 @@ try {
   ensureConfig();
   if (!cmd || cmd === "help" || cmd === "--help") console.log(help());
   else if (!c) throw new Error(`unknown command "${cmd}"\n\n${help()}`);
+  else if (flags.help) console.log(`  ${c.help}`);   // <command> --help: that command's usage, no run
   else {
     if (project && c.projectArg !== "new") { existingProject(project); setProject(project); }
     await c.run(pos, flags);
