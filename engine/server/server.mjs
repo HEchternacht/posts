@@ -120,7 +120,7 @@ export function card(p) {
   try { sp = spec(p); } catch (e) { specError = e.message; }
   const j = jobOf(p);
   return { name: p, theme: y.theme ?? "", mode: y.mode ?? "ai", spec: sp, specError, done: s.done, next: nextPhase(s), approved: s.approved ?? null,
-    running: r, job: j && !j.done ? { id: j.id, args: j.args } : null, last: s.last ?? null, model: s.model ?? null, effort: s.effort ?? null,
+    running: r, job: j && !j.done ? { id: j.id, args: j.args } : null, last: s.last ?? null, model: s.model ?? null, effort: s.effort ?? null, view: s.view ?? null,
     pending: approvals.list(p, { status: "pending" }).length, feedback: fb.list({ project: p, limit: 1000 }).length,
     disk: du(path.join(dir, "build")) + du(path.join(dir, "takes")) + du(path.join(dir, "out")), lastRun: lastRun(p),
     poster: maybe(path.join(dir, "out", `${p}.still.png`)) ?? maybe(path.join(dir, "out", `${p}.sheet.png`)), final: maybe(path.join(dir, "out", `${p}.mp4`)) };
@@ -259,7 +259,7 @@ async function handle(req, res) {
     const [, what, a, b, c] = parts;
 
     if (what === "health" && M === "GET") return send(res, 200, health());
-    if (what === "meta" && M === "GET") return send(res, 200, { phases: PHASES, specKeys: SPEC_KEYS, specSchema: SCHEMA.spec, kinds: Object.keys(KINDS), editable: EDITABLE, actions: Object.keys(ACTIONS), effort: SCHEMA.ai.effort });
+    if (what === "meta" && M === "GET") return send(res, 200, { phases: PHASES, specKeys: SPEC_KEYS, specSchema: SCHEMA.spec, kinds: Object.keys(KINDS), editable: EDITABLE, actions: Object.keys(ACTIONS), effort: SCHEMA.ai.effort, view: SCHEMA.ai.view });
     if (what === "projects" && !a && M === "GET") return send(res, 200, listProjects().map(card));
     if (what === "projects" && !a && M === "POST") {
       const d = await json(req);
@@ -268,7 +268,8 @@ async function handle(req, res) {
       for (const k of ["mode", "format", "seconds", "lang", "style", "tone", "audience"]) if (d[k]) args.push(`--${k}`, String(d[k]));
       const r = spawnSync(process.execPath, [CLI, ...args], { cwd: ROOT, encoding: "utf8" });
       if (r.status !== 0) throw err(400, (r.stderr || r.stdout).trim());
-      if (d.model || d.effort) updateState(d.name, (s) => { if (d.model) s.model = d.model; if (d.effort) s.effort = d.effort; });
+      if (d.view && !SCHEMA.ai.view.options.includes(d.view)) throw err(400, `view: ${SCHEMA.ai.view.options.join(" | ")}`);
+      if (d.model || d.effort || d.view) updateState(d.name, (s) => { for (const k of ["model", "effort", "view"]) if (d[k]) s[k] = String(d[k]); });
       if (d.start) runJob(d.name, ["run", d.name]);
       return send(res, 200, card(d.name));
     }
@@ -281,10 +282,11 @@ async function handle(req, res) {
         return send(res, 200, { ok: true });
       }
       if (b === "spec" && M === "POST") return send(res, 200, setSpec(a, await json(req)));
-      if (b === "settings" && M === "POST") {     // model / effort (re-read by the run at each phase) and mode
+      if (b === "settings" && M === "POST") {     // model / effort (re-read at each phase), view (at each AI call) and mode
         const d = await json(req);
+        if (d.view && !SCHEMA.ai.view.options.includes(d.view)) throw err(400, `view: ${SCHEMA.ai.view.options.join(" | ")}`);
         if (d.mode !== undefined) { if (!["ai", "human"].includes(d.mode)) throw err(400, "mode: ai | human"); editYaml(path.join(PROJECTS, a, "project.yaml"), (doc) => doc.set("mode", d.mode)); }
-        updateState(a, (s) => { for (const k of ["model", "effort"]) if (d[k] !== undefined) { if (d[k]) s[k] = String(d[k]); else delete s[k]; } });
+        updateState(a, (s) => { for (const k of ["model", "effort", "view"]) if (d[k] !== undefined) { if (d[k]) s[k] = String(d[k]); else delete s[k]; } });
         return send(res, 200, card(a));
       }
       if (b === "cast" && M === "POST") {     // voice / subtitle colour of one cast member, comments kept

@@ -11,12 +11,16 @@ function done(p, r) {
   if (!r.ok) { process.exitCode = 1; console.error(`\n✗ run stopped: ${r.error}\n  log: projects/${p}/logs/run.log`); return; }
   console.log(r.video ? `\n★ done: ${rel(r.video)}` : r.review === "approval" ? `\nwaiting for your approval — node posts.mjs approve ${p}` : `\nstopped (${r.done.join(", ") || "nothing new"}). Continue: node posts.mjs run ${p}`);
 }
-const job = (f) => ({ until: f.until, model: f.model, effort: f.effort, note: typeof f.note === "string" ? f.note : undefined, approval: f["no-approval"] ? false : undefined });
+const VIEWS = ["ui", "cli", "both"];
+const job = (f) => {
+  if (f.view !== undefined && !VIEWS.includes(f.view)) throw new Error(`--view ${f.view}: ui (headless, watch in the studio) | cli (a Claude Code window per AI call) | both`);
+  return { until: f.until, model: f.model, effort: f.effort, view: f.view, note: typeof f.note === "string" ? f.note : undefined, approval: f["no-approval"] ? false : undefined };
+};
 
 export const commands = {
   run: {
     projectArg: true,
-    help: `run <p> [--until ${PHASES.join("|")}] [--model claude/opus] [--effort low] [--note "wishes"] [--no-approval]   make the video (continues where it stopped)`,
+    help: `run <p> [--until ${PHASES.join("|")}] [--model claude/opus] [--effort low] [--view ui|cli|both] [--note "wishes"] [--no-approval]   make the video (continues where it stopped)`,
     async run(pos, f) { const p = pos[0]; if (!p) throw new Error(`usage: ${commands.run.help}`); done(p, await runPipeline(p, job(f))); },
   },
   approve: {

@@ -32,8 +32,50 @@ function preview(u, name = "") {
   if (isImg(u)) return `<a href="${u}" target="_blank"><img src="${u}" loading="lazy"></a>`;
   if (isVid(u)) return `<video src="${u}" controls preload="metadata"></video>`;
   if (isAud(u)) return `<audio src="${u}" controls></audio>`;
+  if (isText(u)) return `<details class="textprev" open><summary>${esc(name || u)} <a href="${u}" target="_blank" class="small">raw</a></summary><div data-text="${u}" class="dim small">loading…</div></details>`;
   return `<a href="${u}" target="_blank">${esc(name || u)}</a>`;
 }
+
+// ------------------------------------------------------------------ text files shown inline (markdown rendered, yaml/json as code)
+const isText = (f) => /\.(md|ya?ml|json|txt|srt)(\?|$)/i.test(f);
+function inlineMd(s) {
+  return s.replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/(^|[\s(])[*_]([^*_\s][^*_]*?)[*_](?=[\s).,!?:;]|$)/g, "$1<i>$2</i>")
+    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank">$1</a>');
+}
+/** a small markdown renderer: headings, lists, quotes, rules, paragraphs; screenplay speakers (CARLA: / BETO (20s):) in bold */
+function md(src) {
+  const out = []; let list = null, para = [];
+  const flush = () => { if (para.length) { out.push(`<p>${para.join("<br>")}</p>`); para = []; } if (list) { out.push(`</${list}>`); list = null; } };
+  for (const raw of String(src).replace(/\r/g, "").split("\n")) {
+    const l = esc(raw), t = l.trim();
+    let m;
+    if (!t) { flush(); continue; }
+    if ((m = t.match(/^(#{1,6})\s+(.*)$/))) { flush(); out.push(`<h${Math.min(m[1].length + 2, 6)}>${inlineMd(m[2])}</h${Math.min(m[1].length + 2, 6)}>`); continue; }
+    if (/^(-{3,}|\*{3,}|_{3,})$/.test(t)) { flush(); out.push("<hr>"); continue; }
+    if ((m = t.match(/^&gt;\s?(.*)$/))) { flush(); out.push(`<blockquote>${inlineMd(m[1])}</blockquote>`); continue; }
+    if ((m = t.match(/^([-*+]|\d+[.)])\s+(.*)$/))) {
+      const kind = /\d/.test(m[1]) ? "ol" : "ul";
+      if (para.length) { out.push(`<p>${para.join("<br>")}</p>`); para = []; }
+      if (list !== kind) { if (list) out.push(`</${list}>`); out.push(`<${kind}>`); list = kind; }
+      out.push(`<li>${inlineMd(m[2])}</li>`); continue;
+    }
+    if (list) { out.push(`</${list}>`); list = null; }
+    para.push(inlineMd(t).replace(/^([A-ZÀ-Ý][A-ZÀ-Ý0-9 .'-]{1,30}(?: \([^)]*\))?):/, '<b class="who">$1:</b>'));
+  }
+  flush();
+  return out.join("");
+}
+async function loadText(el) {
+  el.dataset.loaded = "1";
+  try {
+    const r = await fetch(el.dataset.text);
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const t = await r.text();
+    el.className = "mdview";
+    el.innerHTML = /\.md(\?|$)/i.test(el.dataset.text) ? md(t) : `<pre>${esc(t)}</pre>`;
+  } catch (e) { el.textContent = `could not load: ${e.message}`; }
+}
+new MutationObserver(() => { for (const el of $$("[data-text]:not([data-loaded])")) loadText(el); }).observe(document.body, { childList: true, subtree: true });
 function phaseBar(p) {
   return `<div class="phases">${(window.META?.phases ?? ["story", "build", "qa", "final"]).map((ph) => {
     const cls = p.done?.[ph] ? "done" : p.running?.phase === ph ? "running" : p.next === ph ? "next" : "";
@@ -42,14 +84,53 @@ function phaseBar(p) {
 }
 const specLine = (s) => (s ? `${s.format} ${s.aspect ?? ""} · ${s.min_seconds}–${s.max_seconds} s · ${s.language}${s.languages?.length ? ` (+${s.languages.join(",")})` : ""} · ${s.style}` : "");
 
+const VIEW_OPTS = (cur = null) => (window.META.view?.options ?? ["ui", "cli", "both"]).map((o) => `<option ${o === cur ? "selected" : ""}>${o}</option>`).join("");
+
+// ------------------------------------------------------------------ approval alert (every view): banner + sound + desktop notification
+const seenAp = new Set();
+let firstNav = true, dismissed = "";
+function beep() {
+  try {
+    const c = new AudioContext(), o = c.createOscillator(), g = c.createGain();
+    o.connect(g); g.connect(c.destination); g.gain.value = 0.08;
+    o.frequency.setValueAtTime(880, c.currentTime); o.frequency.setValueAtTime(660, c.currentTime + 0.18);
+    o.start(); o.stop(c.currentTime + 0.4);
+  } catch {}
+}
+function alertApprovals(ap) {
+  const fresh = ap.filter((a) => !seenAp.has(a.id));
+  for (const a of ap) seenAp.add(a.id);
+  if (fresh.length && !firstNav) {
+    dismissed = "";
+    beep();
+    if (window.Notification?.permission === "granted") for (const a of fresh) {
+      const n = new Notification(`posts: ${a.project} waits for you`, { body: `${a.who}: ${a.message}`, tag: a.id });
+      n.onclick = () => { window.focus(); location.hash = a.who === "final" ? `#/p/${a.project}/final` : "#/approvals"; };
+    }
+  }
+  firstNav = false;
+  const el = $("#alert"), key = ap.map((a) => a.id).join();
+  if (!ap.length || key === dismissed || location.hash.startsWith("#/approvals")) { el.hidden = true; return; }
+  const a = ap[0], go = a.who === "final" ? `#/p/${esc(a.project)}/final` : "#/approvals";
+  el.innerHTML = `<div class="col" style="flex:1"><b>⚠ ${ap.length === 1 ? "1 approval is" : `${ap.length} approvals are`} waiting for you — the run is paused until you answer</b>
+      <span><b>${esc(a.project)}</b> · ${esc(a.who)}: ${esc(a.message.slice(0, 160))}</span></div>
+    <a class="btn primary" href="${go}">Open</a>
+    ${window.Notification?.permission === "default" ? `<button id="al-notify" title="a desktop notification when an approval arrives, even with this tab in the background">🔔 desktop alerts</button>` : ""}
+    <button id="al-x" title="hide until a new one arrives">×</button>`;
+  el.hidden = false;
+  $("#al-x").onclick = () => { dismissed = key; el.hidden = true; };
+  if ($("#al-notify")) $("#al-notify").onclick = async () => { await Notification.requestPermission(); alertApprovals(ap); };
+}
+
 // ------------------------------------------------------------------ nav badges (every view)
 async function refreshNav() {
   try {
     const [ap, h] = await Promise.all([api("/api/approvals"), api("/api/health")]);
+    alertApprovals(ap);
     const b = $("#nav-approvals"); b.textContent = ap.length; b.hidden = !ap.length;
     const f = $("#nav-feedback"); f.textContent = h.feedback; f.hidden = !h.feedback;
     $("#nav-disk").innerHTML = h.disk ? `<div class="${h.disk.low ? "badc" : ""}">disk ${gb(h.disk.free)} free</div><div class="bar ${h.disk.low ? "low" : ""}"><i style="width:${Math.round(100 * h.disk.free / h.disk.total)}%"></i></div>` : "";
-    document.title = ap.length ? `(${ap.length}) posts studio` : "posts studio";
+    document.title = ap.length ? `(${ap.length}) ⚠ approve — posts studio` : "posts studio";
   } catch {}
 }
 
@@ -102,11 +183,12 @@ function newForm(el) {
       <label>language<select id="n-lang">${opt("language")}</select></label><label>style<select id="n-style">${opt("style")}</select></label>
       <label style="flex:1">tone<input id="n-tone" placeholder="${esc(S.tone?.default ?? "")}"></label></div>
     <div class="row"><label>model<input id="n-model" placeholder="settings default"></label><label>effort<select id="n-effort"><option value="">settings default</option>${window.META.effort.options.map((o) => `<option>${o}</option>`).join("")}</select></label>
+      <label title="ui = headless, follow it here · cli = a Claude Code window opens for every AI call · both = the window + this page">watch the AI<select id="n-view"><option value="">settings default</option>${VIEW_OPTS()}</select></label>
       <label class="row" style="flex-direction:row;align-items:center"><input type="checkbox" id="n-start" checked> start now</label>
       <button class="primary" id="n-go">Create</button></div></div>`;
   $("#n-go").onclick = guard(async () => {
     const v = (id) => $(`#n-${id}`).value.trim();
-    const p = await api("/api/projects", { json: { name: v("name"), theme: v("theme"), mode: v("mode"), format: v("format"), seconds: v("seconds"), lang: v("lang"), style: v("style"), tone: v("tone"), model: v("model"), effort: v("effort"), start: $("#n-start").checked } });
+    const p = await api("/api/projects", { json: { name: v("name"), theme: v("theme"), mode: v("mode"), format: v("format"), seconds: v("seconds"), lang: v("lang"), style: v("style"), tone: v("tone"), model: v("model"), effort: v("effort"), view: v("view"), start: $("#n-start").checked } });
     location.hash = `#/p/${p.name}`;
   });
 }
@@ -178,8 +260,9 @@ async function viewProject(name, tab = "run") {
           <input id="r-redonote" placeholder="note (story + note = revise; story alone = rewrite)"></div>
         <div class="card col"><h3>AI</h3><div class="row"><label>model<input id="s-model" value="${esc(d.model ?? "")}" placeholder="settings: default"></label>
           <label>effort<select id="s-effort"><option value="">default</option>${window.META.effort.options.map((o) => `<option ${o === d.effort ? "selected" : ""}>${o}</option>`).join("")}</select></label>
+          <label title="ui = headless, follow it here · cli = a Claude Code window for every AI call · both = the window + this page">watch<select id="s-view"><option value="">default</option>${VIEW_OPTS(d.view)}</select></label>
           <label>mode<select id="s-mode"><option ${d.mode === "ai" ? "selected" : ""}>ai</option><option ${d.mode === "human" ? "selected" : ""}>human</option></select></label></div>
-          <button id="s-save">Save (picked up at the next phase)</button>
+          <button id="s-save">Save (model/effort: next phase · watch: next AI call)</button>
           <div class="small dim">${d.lastRun ? `last run: ${d.lastRun.calls} AI call(s), $${d.lastRun.cost.toFixed(3)}, ${Math.round(d.lastRun.tokens / 1000)}k tokens` : ""}</div></div>
         <div class="card col"><h3>VIDEO SPEC</h3>${d.specKeys.map((k) => `<label>${k}<input data-spec="${k}" value="${esc(Array.isArray(d.spec?.[k]) ? d.spec[k].join(",") : d.spec?.[k] ?? "")}"></label>`).join("")}
           <button id="spec-save">Save spec</button><div class="small dim">A spec change after the build re-runs build, QA and final.</div></div>
@@ -193,7 +276,7 @@ async function viewProject(name, tab = "run") {
     $("#r-redob").onclick = () => act("redo", { phase: $("#r-redo").value, note: $("#r-redonote").value.trim() || undefined })();
     for (const [b, a] of [["check", "check"], ["sheet", "sheet"], ["voice", "voice"], ["take", "take"], ["qa", "qa"]]) $(`#b-${b}`).onclick = act(a);
     $("#b-draft").onclick = act("final", { draft: true });
-    $("#s-save").onclick = guard(async () => { d = { ...d, ...(await api(`/api/projects/${name}/settings`, { json: { model: $("#s-model").value.trim(), effort: $("#s-effort").value, mode: $("#s-mode").value } })) }; toast("saved"); });
+    $("#s-save").onclick = guard(async () => { d = { ...d, ...(await api(`/api/projects/${name}/settings`, { json: { model: $("#s-model").value.trim(), effort: $("#s-effort").value, view: $("#s-view").value, mode: $("#s-mode").value } })) }; toast("saved"); });
     $("#spec-save").onclick = guard(async () => {
       const ch = {};
       for (const i of $$("[data-spec]")) {

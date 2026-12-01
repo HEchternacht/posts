@@ -49,7 +49,7 @@ function versions(p) {
 export const finalRequest = (p) => approvals.list(p).find((a) => a.who === "final" && !a.consumed) ?? null;
 
 /**
- * job: {until, model, effort, note, redo (phase), fix (note), approval (false = skip the pre-final stop)}
+ * job: {until, model, effort, view, note, redo (phase), fix (note), approval (false = skip the pre-final stop)}
  * deps (tests): ai = claude run(), posts = postsCmd, qa = runQA, log
  * → {ok, project, done[], review?: "approval", video?, error?}
  */
@@ -72,6 +72,7 @@ export async function runPipeline(p, job = {}, deps = {}) {
   updateState(p, (s) => {
     if (job.model) s.model = job.model;
     if (job.effort) s.effort = job.effort;
+    if (job.view) s.view = job.view;
     // the VIDEO SPEC changed after the build: staging, takes, QA and final are stale (the story stays: redo it if needed)
     if (s.spec && s.spec !== specSig(p) && s.done.build) { for (const ph of ["build", "qa", "final"]) delete s.done[ph]; delete s.approved; s.specChanged = true; }
     s.running = { pid: process.pid, phase: null, started: new Date().toISOString(), run: runId, log: rel(runLog(p)) };
@@ -91,6 +92,7 @@ export async function runPipeline(p, job = {}, deps = {}) {
   const agent = (task, text, { fresh = false, phase = "build" } = {}) => ai({
     project: p, task: `director-${task}`, role: "director", run: runId, log, web: true, human,
     model: phase === "story" ? cfg("ai.story_model") : model, effort,
+    view: readState(p).view ?? undefined,     // ui | cli | both, per project (else ai.view); re-read at every call
     prompt: rolePrompt("director", p, { phase, task: text }),
     tools: ["Read", "Write", "Edit", "Bash"],
     agents: subagents(p, { approvalServer: human ? approvalServer(p) : null }),
