@@ -128,9 +128,16 @@ function wireApprovals(root, after) {
     if (b.dataset.ans !== "ok" && !note) throw new Error("write what to change first");
     const text = b.dataset.ans === "ok" ? "ok" : b.dataset.ans === "reject" ? `reject: ${note}` : note;
     const [p, id] = card.dataset.ap.split("/");
-    const r = await api(`/api/approvals/${p}/${id}`, { json: { text } });
-    toast(`${p}: ${r.approval.status}${r.job?.id ? " — the run continues" : r.job?.error ? `\n${r.job.error}` : ""}`);
-    after();
+    let r;
+    try { r = await api(`/api/approvals/${p}/${id}`, { json: { text } }); }
+    catch (e) {
+      if (!/already answered/.test(e.message)) throw e;
+      toast(`${p}: ${e.message.split("\n")[0]} — showing the current state`);
+      return after();
+    }
+    toast(`${p}: ${r.approval.status}${r.job?.id ? " — the run continues: live log on the run tab" : r.job?.error ? `\n${r.job.error}` : ""}`, !!r.job?.error);
+    if (r.approval.who === "final" && r.job?.id && location.hash !== `#/p/${p}/run`) location.hash = `#/p/${p}/run`;     // where the final's progress shows
+    else after();
   });
 }
 async function viewApprovals() {
@@ -207,7 +214,6 @@ async function viewProject(name, tab = "run") {
       $("#log-state").innerHTML = r.running ? `<span class="runc">● running ${esc(r.running.phase ?? "")} (pid ${r.running.pid})</span>` : r.job && !r.job.done ? `<span class="runc">● ${esc(r.job.args.join(" "))}</span>` : r.job ? `<span class="${r.job.code ? "badc" : "okc"}">exit ${r.job.code}</span>` : "";
     });
     await tail(); every(1500, tail);
-    every(5000, guard(async () => { const c = await api(`/api/projects/${name}`); const was = !!(d.running || d.job), now = !!(c.running || c.job); d = c; bar(); if (was !== now) viewProject(name, tab); }));
   } else if (tab === "story") {
     T.innerHTML = `<div class="grid" style="grid-template-columns:1fr 1fr">${["idea.md", "script.md", "shots.md", "research.yaml"].map((f) => `<div class="card col"><div class="row between"><h3>${f}</h3><button data-save="${f}">Save</button></div><textarea class="big" data-file="${f}">${esc(d.files[f])}</textarea></div>`).join("")}</div>
       <h2>Research media</h2><div class="grid small">${(d.research?.media ?? []).map((m) => `<div class="card preview">${preview(m.url, m.id)}<div class="small"><b>${esc(m.id)}</b> ${esc(m.note)}</div><div class="dim small">${esc(m.credit)}</div></div>`).join("") || `<div class="dim">none</div>`}</div>
@@ -245,7 +251,7 @@ async function viewProject(name, tab = "run") {
       <div class="card col"><h3>Final</h3>${d.final ? `<video class="v" src="${d.final}" controls></video>` : `<div class="dim">none</div>`}</div></div>
       <h2>Versions</h2><table><tr><th>v</th><th>when</th><th>QA</th><th>languages</th><th>note</th></tr>${d.versions.map((v) => `<tr><td>v${v.n}${v.draft ? " draft" : ""}</td><td>${ago(v.at)}</td><td>${v.qa ? `${v.qa.passed ? "✓" : "✗"} round ${v.qa.round}${v.qa.current ? "" : " (older)"}` : "-"}</td>
         <td>${Object.entries(v.langs).map(([l, x]) => (x.video ? `<a href="${x.video}" target="_blank">${l}</a>` : l)).join(" ")}</td><td>${esc(v.note ?? "")}</td></tr>`).join("")}</table>`;
-    wireApprovals(T, () => viewProject(name, tab));
+    wireApprovals(T, route);
     $("#b-draft").onclick = act("final", { draft: true });
   } else if (tab === "custom") {
     T.innerHTML = `<div class="dim small">What this project made for itself (projects/${esc(name)}/custom). Dream promotes them to the common catalog.</div>
@@ -253,7 +259,7 @@ async function viewProject(name, tab = "run") {
         ${c.promoted ? `<span class="tag okc">promoted ${esc(c.promoted)}</span>` : `<span class="tag">not promoted</span>`}<a class="small" href="${c.file}" target="_blank">source</a></div>`).join("") || `<div class="dim">nothing custom</div>`}</div>`;
   } else if (tab === "approvals") {
     T.innerHTML = `<div class="col">${d.approvals.map((a) => approvalHtml({ ...a, project: name }, false)).join("") || `<div class="dim">No approvals asked (ai mode asks only the pre-final).</div>`}</div>`;
-    wireApprovals(T, () => viewProject(name, tab));
+    wireApprovals(T, route);
   } else if (tab === "feedback") {
     T.innerHTML = `<div class="card col"><h3>Report</h3><textarea id="fb-text" placeholder="what was wrong and why (kind: human)"></textarea><button id="fb-add">Report</button></div>
       <table class="mt"><tr><th>#</th><th>kind</th><th>who</th><th>text</th><th>state</th></tr>${d.feedbackRows.map(fbRow).join("")}</table>`;
@@ -263,6 +269,12 @@ async function viewProject(name, tab = "run") {
       <div class="small dim mt">After an edit: check, then take all (run tab).</div>`;
     wireSave(name, T);
   }
+  const sig = (x) => `${!!(x.running || x.job)}|${x.approvals.map((a) => a.id + a.status).join()}`;
+  every(5000, guard(async () => {
+    const c = await api(`/api/projects/${name}`), changed = sig(c) !== sig(d);
+    d = c; bar();
+    if (changed && ["run", "final", "approvals"].includes(tab)) route();
+  }));
 }
 function wireSave(name, root) {
   for (const b of $$("[data-save]", root)) b.onclick = guard(async () => {
