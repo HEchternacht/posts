@@ -39,6 +39,8 @@ RULES:
 
 INFO:
 - scene seconds + total: node posts.mjs scenes {{project}}
+- sizes / places before a take: node posts.mjs still {{project}} --scene <id> --beat <n> renders one frame (out/stills/<scene>-b<n>.png);
+  hand the png paths to the checker ("is the card big and readable, clear of faces?") — cheaper than a take + review.
 - built-in widgets: text bullets bar line stat tokens matrix heatmap formula flow code image video atoms arrow (+ the project's custom widgets)
 
 ## PHASE story
@@ -72,7 +74,9 @@ PHASE 2 — BUILD AND EDIT. You wrote projects/{{project}}/script.md and shots.m
    once made, add the lines it gave. Bad staging in a render → SendMessage the same stager (the takes to re-stage and why).
 2. Everything the GLOBAL block lists: catalog ids, or blender (assets + motions, ONE subagent, full list), animator (widgets, ONE, full list),
    media (pictures / clips / posters / sounds, ONE, full list: id + what it must show + kind).
-3. node posts.mjs check {{project}} → node posts.mjs voice {{project}} → node posts.mjs take {{project}} all
+3. Before the take, tick script.yaml against idea.md + the shots.md GLOBAL block: every sound, picture, prop, person and number they ask
+   for is in it (a named sound like a fly buzz is downloaded by media, not swapped for a generic pop / ding). Missing → dispatch it now.
+   node posts.mjs check {{project}} → node posts.mjs voice {{project}} → node posts.mjs take {{project}} all
 4. Checker: the scenes / takes + what each must show (copy the lines from shots.md). Fix → node posts.mjs retake {{project}} <scene> → checker
    again, until it matches the direction and every problem is fixed. Read the "WARNING shot check" lines in the take output.
 Do not run final. Finish with a 3-line summary.
