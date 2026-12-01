@@ -75,7 +75,6 @@ props:
 - window_night: Dark-blue night window 1.4 x 1.2 m for a wall, centre 1.6 m high [window, janela, night, noite, wall]
 - window_tree: Daylight window 1.4 x 1.2 m with a leafy tree outside; sill at z 0.98 (y -0.08) [window, janela, tree, arvore, árvore, daylight, wall, parede]
 - zombie_ant_jar: 20 cm glass specimen jar with metal lid: black carpenter ant clamped on a leaf vein, orange Ophiocordyceps stalk out of its head [zombie ant, formiga zumbi, ant, formiga, carpenter ant, formiga carpinteira, fungus, fungo, cordyceps, ophiocordyceps, jar, pote, frasco, specimen, especime, amostra, glass, vidro, leaf, folha, parasite, parasita, biology, biologia, lab, laboratorio]
-- zz_test_cup19572: v two [cup]
 
 sets:
 - cafe: Cosy café: counter with espresso machine at the back, shelves, windows, tables, plants, pendant lamps [cafe, cafeteria, coffee shop, padaria, interior, warm] · spots: left, right, center, counter

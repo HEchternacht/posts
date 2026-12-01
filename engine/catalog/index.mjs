@@ -8,11 +8,13 @@ import { rank } from "../core/suggest.mjs";
 
 /** every item visible to the current project as {kind, id, name, description, tags, source, version, versions, thumb, spots, file} */
 export function items(kinds = Object.keys(KINDS)) {
-  return kinds.flatMap((kind) => ids(kind).map((id) => {
-    const r = resolve(kind, id), y = meta(r), thumb = path.join(r.dir, "thumb.png");
+  return kinds.flatMap((kind) => ids(kind).flatMap((id) => {
+    const r = resolve(kind, id);
+    if (!r) return [];     // removed while listing (another process deleted it)
+    const y = meta(r), thumb = path.join(r.dir, "thumb.png");
     const spots = kind === "set" ? [...Object.keys(y.marks ?? {}), ...(y.items ?? []).filter((i) => i.id).map((i) => String(i.id))] : undefined;
-    return { kind, id, name: y.name ?? id, description: y.description ?? "", tags: (y.tags ?? []).map(String), source: r.source, version: r.version,
-      versions: catalogVersions(kind, id), thumb: fs.existsSync(thumb) ? rel(thumb) : null, spots, props: y.props, args: y.args, promoted: y.promoted, file: rel(r.file) };
+    return [{ kind, id, name: y.name ?? id, description: y.description ?? "", tags: (y.tags ?? []).map(String), source: r.source, version: r.version,
+      versions: catalogVersions(kind, id), thumb: fs.existsSync(thumb) ? rel(thumb) : null, spots, props: y.props, args: y.args, promoted: y.promoted, file: rel(r.file) }];
   }));
 }
 

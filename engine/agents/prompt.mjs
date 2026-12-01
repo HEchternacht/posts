@@ -55,6 +55,7 @@ export function rolePrompt(role, p, extra = {}) {
     if (lines) blocks.push(`CATALOG (what exists; use these ids, (project) = this project's own):\n${lines}`);
   }
   if (role === "director" && extra.phase === "story") blocks.push(`EXAMPLE script.md:\n${read("examples/script.md")}`, `EXAMPLE shots.md:\n${read("examples/shots.md")}`);
+  if (extra.task) blocks.push(extra.task);     // the phase's task (before the human rule and the preferences: those stay last)
   if (mode(p) === "human") blocks.push(read("human.md"));
   if (meta.prefs) { const r = rulesFor("direct").trim(); if (r) blocks.push(r); }
   return blocks.join("\n\n").replace(/\n{3,}/g, "\n\n");

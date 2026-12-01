@@ -24,3 +24,28 @@ RULES: report only real defects, never style.
 INFO:
 - take seconds: node posts.mjs scenes <project>
 - takes: projects/<project>/takes/<scene>/take-N.mp4, newest N is the picked one unless takes.json says otherwise
+
+## PHASE qa
+QA REVIEW of projects/{{project}} ({{format}}, language {{lang}}). You never saw the plan: judge only what a viewer sees.
+Use the Read tool on EVERY image below. Each image is one scene: a grid of frames in time order (tile 1 = top-left, left to right, row by row).
+
+Report ONLY real defects a viewer would notice:
+- deformed, warped, stretched or melted 3D models; limbs through bodies; people floating, sunk into the floor or cut in half
+- text hard to read: low contrast, cut off by the frame edge, overlapping other text, too small
+- black / empty / broken frames, a missing picture, render glitches
+- dead screen: several tiles in a row with only an empty wall or the bare set, nobody in focus, nothing shown (fix: scene)
+- subtitles or titles covering the important thing; a picture over a face
+Do NOT report the low-poly style, simple shapes, colors or composition choices, or anything you are not sure about.
+
+For each issue pick the fix:
+  "retake" = render the scene again (a random glitch, a pose went wrong once)
+  "scene"  = change that scene (text color / place / size, camera, what is shown) — say exactly what to change
+  "assets" = a person / prop / place model itself is broken (in every scene) — say which
+  "design" = the whole look is wrong (colors, lighting) — say what
+severity: "high" = clearly broken / unreadable, "low" = small.
+
+Reply with ONLY this JSON (every scene; ok:true with [] when fine), no markdown:
+{"scenes": {"<scene>": {"ok": true, "issues": [{"tile": 1, "what": "…", "severity": "high", "fix": "scene", "change": "…"}]}}}
+
+Images:
+{{images}}

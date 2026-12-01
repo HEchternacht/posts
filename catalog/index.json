@@ -1663,23 +1663,6 @@
   "file": "catalog/props/zombie_ant_jar/1/prop.yaml"
  },
  {
-  "kind": "prop",
-  "id": "zz_test_cup19572",
-  "name": "zz_test_cup19572",
-  "description": "v two",
-  "tags": [
-   "cup"
-  ],
-  "source": "catalog",
-  "version": 2,
-  "versions": [
-   1,
-   2
-  ],
-  "thumb": null,
-  "file": "catalog/props/zz_test_cup19572/2/prop.yaml"
- },
- {
   "kind": "set",
   "id": "cafe",
   "name": "Café (interior)",

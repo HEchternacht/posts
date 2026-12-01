@@ -22,4 +22,5 @@ export function tempProject(name = `${TMP}_${process.pid}`, extra = []) {
 export function cleanup() {
   for (const d of mine) fs.rmSync(path.join(PROJECTS, d), { recursive: true, force: true });
   for (const d of catalogMine) fs.rmSync(d, { recursive: true, force: true });
+  if (catalogMine.size) cli("catalog", "index");     // the test items must not stay in catalog/INDEX.md
 }
