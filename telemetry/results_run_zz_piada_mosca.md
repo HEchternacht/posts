@@ -45,3 +45,17 @@ Observations while babysitting:
 - director ran media find itself (3 finds chained) instead of the media subagent; first grab used the wrong list and a junk id "x",
   then it guessed `media drop` and cleaned research.yaml by hand → rework.
 - animator filed feedback in the new format: "…; fixed here by sizing text with useVideoConfig().height" ✔ (new manual rule works).
+- **fix ended with an open problem**: "s2 take 6 retaken without re-checking" — the manual rule alone did not hold.
+  → eb796f7 engine **checker gate**: the checker records `posts verdict <p> <scene>/take-N OK|problems`; build / fix / QA cannot
+  end (and QA cannot start) while a picked take has no OK; the director is sent back (build-verify) up to 2×, then the phase fails.
+- gate re-ask ignored twice ("nothing to rebuild"): on a resumed session the engine re-sent the whole 27k manual with the 3-line
+  task buried at line 190. → d9ca459: a continued conversation gets only the new task (413 chars). Re-run: the checker recorded
+  s1 OK, s2 problems (poster over Marcos's head, Zeca cut at top) ✔.
+- `take` crashed `null.kind`: my `npm test` ran during the pipeline; unit tests add/remove zz_test items in the real catalog/.
+  → d9ca459 listAssets skips an item removed while listing. Lesson: no `npm test` during a live run (tests should get a temp catalog).
+- **the joke was CUT, not badly written** (user noticed it rushed): the stager wrote the story's full lines; then the checker called
+  "Porra…" off-brief (judging words is not its job; the user's rules ask for palavrões) and the fix director, at 12.1 s vs 8–12 s,
+  trimmed words: "Tem uma mosca" → "Mosca", dropped "senão" (the punchline's logic), "Conta aí" → "Conta!". My own fix note said
+  "trim lines" and the old check message said "cut lines". → 8e19694 length room ±15%, never cut words; 4dabf70 `check` notes every
+  line that is not the story's words (all 4 caught, baselines clean), director/stager/checker rules. Spec widened to 8–13 s.
+- fix #2 started: restore the 4 lines word for word, length via pauses, fix the s2 checker problems, verdict OK on every take.
