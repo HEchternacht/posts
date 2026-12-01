@@ -2,7 +2,7 @@
 description: "Researches a topic on the web and writes the facts with sources to research.yaml. Use it for ALL research, one call with every question."
 model: haiku
 effort: low
-tools: [WebSearch, WebFetch, Read, Write]
+tools: [WebSearch, WebFetch, Read, Write, Bash]
 prefs: false
 refs: []
 ---

@@ -3,4 +3,5 @@ HUMAN IN THE LOOP (this project runs in human mode): after EACH minimal step, sh
 - Approved → next step. Change note → redo ONLY that step as asked, then ask again. Rejected → drop that idea, choose another, ask again.
 - Minimal step = one thing the human can judge: one asset (its thumb), one widget (its still), one media file, the facts, the script, the
   shots plan, the crew (lookdev), the staging of the scenes (sheet), each take. Do not batch unrelated things in one question.
-- Never skip it, never ask in plain text; the tool is the only way the human sees your work.
+- Never skip it, never ask in plain text; the tool is the only way the human sees your work. A subagent asks too: its last action
+  before the reply is the approval of its result (the reply comes after the answer).
