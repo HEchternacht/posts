@@ -1,15 +1,23 @@
-// make.mjs — the commands that turn script.yaml into pictures and sound: check, scenes (… still, sheet, take, final as they land).
+// make.mjs — the commands that turn script.yaml into pictures and sound: check, scenes, still, sheet, voice, take, final…
 // <p> is a project name; --dir <folder> works on any folder with a script.yaml + project.yaml (tests/baselines/<name>).
+import fs from "node:fs";
 import path from "node:path";
-import { existingProject } from "../core/paths.mjs";
-import { ScriptError } from "../stage/script.mjs";
-import { handle, prepare, printTimeline, screenProblems } from "../stage/prepare.mjs";
+import { cfg } from "../core/config.mjs";
+import { ROOT, existingProject, rel } from "../core/paths.mjs";
+import { ScriptError, loadScript } from "../stage/script.mjs";
+import { handle, loadVoiceFix, prepare, printTimeline, saveVoiceFix, screenProblems } from "../stage/prepare.mjs";
+import { providers, spoken, voiceLines } from "../voice/index.mjs";
+import { PHONON_VOICES, customVoices } from "../voice/phonon.mjs";
+import { VOICES } from "../stage/langs.mjs";
+import { archiveFinal, loadTakes, pick, renderTake, sheet, stageFinal, still, takeAll, takeStates } from "../render/takes.mjs";
+import { offload } from "../core/storage.mjs";
 
 export function target(pos, f) {
   if (f.dir) return handle(path.resolve(String(f.dir)));
   if (!pos[0]) throw new Error("missing project name (or --dir <folder>)");
   return handle(existingProject(pos[0]));
 }
+const words = (pos, f) => (f.dir ? pos : pos.slice(1));
 
 /** check = the script is valid AND the video would show what it should (research media used, no empty 3D wall, length in spec) */
 export async function check(p, { log = console.log } = {}) {
@@ -19,6 +27,24 @@ export async function check(p, { log = console.log } = {}) {
   if (bad.length) throw new ScriptError(`the script runs, but the video would not show what it should:\n${bad.map((x) => `  - ${x}`).join("\n")}`);
   return c;
 }
+
+/** voice every line (cache), copy them to out/voice/NN-scene-who.wav and list them */
+export async function stageVoice(p, { log = console.log } = {}) {
+  const c = await prepare(p);
+  const dir = path.join(p.out, "voice");
+  fs.rmSync(dir, { recursive: true, force: true });
+  fs.mkdirSync(dir, { recursive: true });
+  c.lines.forEach((l, i) => {
+    const r = c.res[i];
+    const name = `${String(i + 1).padStart(2, "0")}-${l.scene}${l.who ? "-" + l.who : ""}.wav`;
+    if (r.file) fs.copyFileSync(path.join(p.build, "audio", r.file), path.join(dir, name));
+    log(`${String(i + 1).padStart(2)} ${String(r.duration.toFixed(1)).padStart(5)}s  ${(l.who ?? "narrator").padEnd(10)} ${l.text}`);
+  });
+  log(`\n${c.lines.length} line(s) -> ${rel(dir)}/  (a word sounds wrong: pronounce <p> <word> "sounds like"; one line: revoice <p> <n> --as "…" | --again)`);
+  return c;
+}
+
+const sayLines = (p) => loadScript(p.file).script.scenes.flatMap((s) => s.beats.filter((b) => b.say).map((b) => b.say));
 
 export const commands = {
   check: {
@@ -32,11 +58,181 @@ export const commands = {
   },
   scenes: {
     projectArg: true,
-    help: "scenes <p> | --dir <folder>   each scene: start–end seconds + beats (for still --at / --beat), total vs the spec length",
+    help: "scenes <p>   each scene: start–end seconds + beats (for still --at / --beat), total vs the spec length",
     async run(pos, f) {
       const p = target(pos, f), tl = (await prepare(p, { quiet: true })).timeline;
       for (const s of tl.scenes) console.log(`${s.id.padEnd(14)} ${(s.from / tl.fps).toFixed(1).padStart(6)}s - ${((s.from + s.frames) / tl.fps).toFixed(1).padStart(6)}s   ${s.beats.length} beats`);
       console.log(`total ${(tl.frames / tl.fps).toFixed(1)} s (spec ${p.spec.min_seconds}–${p.spec.max_seconds} s)`);
+    },
+  },
+  still: {
+    projectArg: true,
+    help: "still <p> [--scene s] [--beat n] [--at seconds]   one frame → out/<p>.still.png (renders only that frame)",
+    async run(pos, f) {
+      const p = target(pos, f);
+      const r = await still(p, { at: f.at ?? null, scene: f.scene ?? null, beat: f.beat ?? null });
+      console.log(`still @${r.seconds.toFixed(2)}s (scene ${r.scene}) -> ${rel(r.out)}`);
+    },
+  },
+  sheet: {
+    projectArg: true,
+    help: "sheet <p>   contact sheet, one tile per beat → out/<p>.sheet.png",
+    async run(pos, f) {
+      const r = await sheet(target(pos, f));
+      console.log(`sheet (${r.beats} beats) -> ${rel(r.out)}  LOOK at it. 3D scenes are cached: only changed ones re-render.`);
+    },
+  },
+  voice: {
+    projectArg: true,
+    help: "voice <p>   voice every line (cached) → out/voice/, list them",
+    async run(pos, f) { await stageVoice(target(pos, f)); },
+  },
+  voices: {
+    help: "voices [lang]   the voices you can cast (design.yaml cast.<id>.voice)",
+    run(pos) {
+      const lang = pos[0];
+      console.log(`providers: ${providers().join(", ")} (now: ${cfg("tts.provider")})\n`);
+      if (!lang || lang === "pt") {
+        console.log("phonon (pt-BR, local):");
+        for (const v of PHONON_VOICES) console.log(`  ${v.name.padEnd(11)} ${v.gender === "f" ? "female" : "male  "}  ${v.description}`);
+      }
+      const other = VOICES.filter((v) => (lang ? v.lang === lang : v.lang !== "pt"));
+      if (other.length) console.log(`\ngradium${lang ? ` (${lang})` : " (other languages)"}: ${other.map((v) => `${v.name} (${v.lang}, ${v.gender})`).join(", ")}`);
+      const cv = customVoices();
+      if (cv.length) console.log(`\ncustom (catalog/voices, projects/<p>/custom/voices): ${cv.join(", ")}`);
+      console.log(`\nin design.yaml: cast: { ana: { character: ana, voice: Isadora, color: "#ffd166" } }`);
+    },
+  },
+  say: {
+    projectArg: true,
+    help: `say <p> "text" [--who <cast id>]   hear one line → out/say.wav`,
+    async run(pos, f) {
+      const p = target(pos, f), text = words(pos, f).join(" ");
+      if (!text) throw new ScriptError(`usage: node posts.mjs say ${p.name} "text to hear" [--who <cast id>]`);
+      const { script } = loadScript(p.file);
+      const c = script.design?.cast?.[f.who];
+      const v = c?.voice ? (typeof c.voice === "string" ? { speaker: c.voice } : c.voice) : {};
+      const t = spoken(text, { ...script.pronounce, ...loadVoiceFix(p.dir).words });
+      const [r] = await voiceLines([{ text: t, pace: script.pace, voice: v }], { ...script.voice, language: script.language }, path.join(p.build, "audio"));
+      const out = path.join(p.out, "say.wav");
+      if (r.file) fs.copyFileSync(path.join(p.build, "audio", r.file), out);
+      console.log(`"${t}" (${r.duration.toFixed(1)}s) -> ${r.file ? rel(out) : "(voice: none — no audio)"}`);
+    },
+  },
+  pronounce: {
+    projectArg: true,
+    help: `pronounce <p> <word> ["sounds like"]   fix a word in every line (audio only; no sounds-like = remove)`,
+    async run(pos, f) {
+      const p = target(pos, f), [word, ...rest] = words(pos, f), as = rest.join(" ").trim();
+      if (!word) throw new ScriptError(`usage: node posts.mjs pronounce ${p.name} <word> "sounds like"   (no sounds-like = remove)`);
+      const vf = loadVoiceFix(p.dir);
+      if (as) vf.words[word] = as; else delete vf.words[word];
+      saveVoiceFix(p.dir, vf);
+      console.log(as ? `pronounce: ${word} → "${as}" (every line; subtitles keep "${word}")` : `pronounce: ${word} removed`);
+      await stageVoice(p);
+    },
+  },
+  revoice: {
+    projectArg: true,
+    help: `revoice <p> <line n> [--again] [--as "how to say it"] [--reset]   one line again (audio only; only it is synthesized)`,
+    async run(pos, f) {
+      const p = target(pos, f), n = Number(words(pos, f)[0]), says = sayLines(p);
+      if (!(n >= 1 && n <= says.length)) throw new ScriptError(`usage: node posts.mjs revoice ${p.name} <line 1..${says.length}> [--again] [--as "how to say it"] [--reset]`);
+      const vf = loadVoiceFix(p.dir), say = says[n - 1], fx = { ...vf.lines[say] };
+      if (f.reset) delete vf.lines[say];
+      else {
+        if (typeof f.as === "string") { if (f.as.trim()) fx.as = f.as.trim(); else delete fx.as; }
+        if (f.again) fx.redo = (fx.redo ?? 0) + 1;
+        vf.lines[say] = fx;
+      }
+      saveVoiceFix(p.dir, vf);
+      const now = vf.lines[say];
+      console.log(`line ${n}: "${say}"${now?.as ? `\n  voiced as: "${now.as}" (subtitles keep the script's words)` : ""}${now?.redo ? `\n  take ${now.redo + 1}` : ""}`);
+      await stageVoice(p);
+    },
+  },
+  take: {
+    projectArg: true,
+    help: "take <p> <scene|all> [--full] [--voice] [--again]   render scene takes (drafts unless --full); all = only what changed",
+    async run(pos, f) {
+      const p = target(pos, f), which = words(pos, f)[0];
+      if (!which) throw new ScriptError(`usage: node posts.mjs take ${p.name} <scene id|all> [--full]`);
+      const o = { draft: !f.full, voice: !!f.voice, again: !!f.again };
+      if (which === "all") await takeAll(p, o);
+      else await renderTake(p, which, o);
+    },
+  },
+  retake: {
+    projectArg: true,
+    help: "retake <p> <scene> [--voice] [--full]   a new take of one scene (new performance; --voice = new voice too)",
+    async run(pos, f) {
+      const p = target(pos, f), id = words(pos, f)[0];
+      if (!id) throw new ScriptError(`usage: node posts.mjs retake ${p.name} <scene id> [--voice]   (to change WHAT happens: node posts.mjs fix ${p.name} "…")`);
+      if (f.note) throw new ScriptError(`retake --note is gone: node posts.mjs fix ${p.name} "${f.note}" (the AI changes the scene, then retakes it)`);
+      await renderTake(p, id, { draft: !f.full, voice: !!f.voice });
+    },
+  },
+  pick: {
+    projectArg: true,
+    help: "pick <p> <scene> <n>   use take n of that scene in the final",
+    run(pos, f) {
+      const p = target(pos, f), [id, n] = words(pos, f);
+      pick(p, id, n);
+      console.log(`scene "${id}": take ${n} picked`);
+    },
+  },
+  takes: {
+    projectArg: true,
+    help: "takes <p> [--json]   every scene's takes: ok / outdated / none, [picked]",
+    async run(pos, f) {
+      const p = target(pos, f), states = await takeStates(p), T = loadTakes(p.dir);
+      if (f.json) return console.log(JSON.stringify({ states, takes: T.scenes }));
+      for (const [id, s] of Object.entries(states)) {
+        const all = T.scenes[id]?.takes ?? [];
+        console.log(`${id.padEnd(12)} ${s.state === "ok" ? "✓ ok      " : s.state === "none" ? "· no take " : "! outdated"} ${all.map((t) => `${t.n === T.scenes[id].pick ? "[" : ""}${t.n}${t.draft ? "d" : ""}${t.n === T.scenes[id].pick ? "]" : ""}`).join(" ")}  ${s.take ? s.take.file : ""}`);
+      }
+      console.log(`\n[n] = picked, d = draft. New take: retake ${p.name} <scene>. Pick: pick ${p.name} <scene> <n>`);
+    },
+  },
+  final: {
+    projectArg: true,
+    help: `final <p> [--draft] [--note "…"]   the whole video → out/<p>.mp4 + .srt, kept in out/versions/vN`,
+    async run(pos, f) {
+      const p = target(pos, f), draft = !!f.draft;
+      await stageFinal(p, { draft });
+      archiveFinal(p, { draft, note: typeof f.note === "string" ? f.note : "" });
+      if (!draft && cfg("storage.policy") === "cloud") {
+        const r = offload(p.dir, { log: (s) => process.stdout.write(s) });
+        console.log(r.moved.length ? `storage: ${(r.bytes / 1e6).toFixed(0)} MB moved to the cloud` : "storage: nothing to move");
+      }
+    },
+  },
+  clean: {
+    projectArg: true,
+    help: "clean <p> [--takes]   drop the Blender frame caches (renders rebuild on demand); --takes also the takes",
+    run(pos, f) {
+      const p = target(pos, f);
+      const du = (d) => (fs.existsSync(d) ? fs.readdirSync(d, { recursive: true }).reduce((a, x) => { try { const s = fs.statSync(path.join(d, String(x))); return a + (s.isFile() ? s.size : 0); } catch { return a; } }, 0) : 0);
+      const langs = fs.existsSync(path.join(p.dir, "lang")) ? fs.readdirSync(path.join(p.dir, "lang")).map((l) => `lang/${l}/`) : [];
+      let freed = 0;
+      for (const v of ["", ...langs]) for (const d of [`${v}build/shots`, `${v}build/shots-draft`, `${v}build/shots-sheet`, ...(f.takes ? [`${v}takes`] : [])]) {
+        const abs = path.join(p.dir, d); freed += du(abs); fs.rmSync(abs, { recursive: true, force: true });
+        if (f.takes && d.endsWith("takes")) fs.rmSync(path.join(p.dir, v, "takes.json"), { force: true });
+      }
+      console.log(`freed ${(freed / 1e6).toFixed(0)} MB (Blender frames${f.takes ? " + takes" : ""}). Voice clips and your files are kept.`);
+    },
+  },
+  test: {
+    help: "test [--check]   the regression baselines (tests/baselines): check + a contact sheet each (--check: no rendering)",
+    async run(pos, f) {
+      const dir = path.join(ROOT, "tests", "baselines");
+      for (const name of fs.readdirSync(dir).filter((d) => fs.existsSync(path.join(dir, d, "script.yaml")))) {
+        const p = handle(path.join(dir, name));
+        await check(p, { log: () => {} });
+        if (f.check) { console.log(`${name.padEnd(18)} check OK`); continue; }
+        const r = await sheet(p);
+        console.log(`${name.padEnd(18)} OK -> ${rel(r.out)}`);
+      }
     },
   },
 };

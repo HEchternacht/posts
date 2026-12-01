@@ -1,0 +1,55 @@
+{
+  "scenes": {
+    "s1": {
+      "takes": [
+        {
+          "n": 1,
+          "seed": 0,
+          "voiceSeed": null,
+          "draft": true,
+          "file": "takes/s1/take-1-draft.mp4",
+          "frames": 123,
+          "fps": 30,
+          "hash": "1020eca440e7",
+          "at": "2026-12-01T04:14:30.501Z",
+          "note": ""
+        }
+      ],
+      "pick": 1
+    },
+    "s2": {
+      "takes": [
+        {
+          "n": 1,
+          "seed": 1,
+          "voiceSeed": null,
+          "draft": true,
+          "file": "takes/s2/take-1-draft.mp4",
+          "frames": 529,
+          "fps": 30,
+          "hash": "fe656f7edba0",
+          "at": "2026-12-01T04:15:49.636Z",
+          "note": ""
+        }
+      ],
+      "pick": 1
+    },
+    "s3": {
+      "takes": [
+        {
+          "n": 1,
+          "seed": 2,
+          "voiceSeed": null,
+          "draft": true,
+          "file": "takes/s3/take-1-draft.mp4",
+          "frames": 208,
+          "fps": 30,
+          "hash": "1600e7b5abd9",
+          "at": "2026-12-01T04:19:42.474Z",
+          "note": ""
+        }
+      ],
+      "pick": 1
+    }
+  }
+}

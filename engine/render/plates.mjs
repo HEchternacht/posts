@@ -1,16 +1,19 @@
-// blender.mjs — render the teacher scenes (Blender, background) with caching: a scene re-renders only when its
-// plan, the shot builder, the animation library or the teacher asset changed.
+// plates.mjs — render the 3D scenes (Blender, background) with caching: a scene re-renders only when its plan, the
+// builders (kit, teacher_anim, character.py), the teacher asset, its motion files or its imported models changed.
+// Everything outside the plan (music, sfx, subtitles, widgets, pictures) never re-renders Blender.
 import { cfg, changed, config } from "../core/config.mjs";
 import { spawn } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { need } from "../catalog/catalog.mjs";
 
-const VIDEO = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const BUILDER = path.join(VIDEO, "blender", "build_shot.py");
-const SET_BUILDER = path.join(VIDEO, "blender", "build_set.py");
-const TEACHER = process.env.TEACHER_ASSET ?? path.join(VIDEO, "..", "assets", "characters", "teacher");
+const BL = path.join(path.dirname(path.dirname(fileURLToPath(import.meta.url))), "blender");
+const BUILDER = path.join(BL, "build_shot.py");
+const SET_BUILDER = path.join(BL, "build_set.py");
+/** the teacher (board / presenter scenes): TEACHER_ASSET, else the catalog's teacher (project pin) */
+const teacherDir = () => process.env.TEACHER_ASSET ?? need("character", "teacher", { pin: true }).dir;
 
 export function findBlender() {
   if (process.env.BLENDER) return process.env.BLENDER;
@@ -21,17 +24,26 @@ export function findBlender() {
   return path.join(base, versions.at(-1), "blender.exe");
 }
 
-function fingerprint() {
+function fingerprint(teacher) {
   const h = crypto.createHash("sha1");
-  for (const f of [BUILDER, SET_BUILDER, path.join(VIDEO, "blender", "kit.py"), path.join(TEACHER, "animations", "teacher_anim.py")]) h.update(fs.readFileSync(f));
-  const st = fs.statSync(path.join(TEACHER, "teacher.blend"));
+  for (const f of ["build_shot.py", "build_set.py", "kit.py", "teacher_anim.py", "character.py"]) h.update(fs.readFileSync(path.join(BL, f)));
+  const st = fs.statSync(path.join(teacher, "teacher.blend"));
   h.update(`${st.size}:${st.mtimeMs}`);
   return h.digest("hex");
 }
 
-function run(blender, args, label) {
+/** what a plan depends on outside its JSON: the motion files it runs and the model files its props import (v1 missed both) */
+function planDeps(plan) {
+  const h = crypto.createHash("sha1");
+  for (const f of Object.values(plan.motion_files ?? {}).sort()) h.update(fs.existsSync(f) ? fs.readFileSync(f) : `missing ${f}`);
+  const models = [...(plan.props ?? []).map((p) => p.recipe?.model), plan.traffic?.recipe?.model, ...(plan.set?.items ?? []).map((i) => i.recipe?.model)].filter(Boolean);
+  for (const m of [...new Set(models)].sort()) { const st = fs.existsSync(m) ? fs.statSync(m) : null; h.update(`${m}:${st ? `${st.size}:${st.mtimeMs}` : "missing"}`); }
+  return h.digest("hex");
+}
+
+function run(blender, args, label, teacher) {
   return new Promise((resolve, reject) => {
-    const p = spawn(blender, args, { stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, POSTS_CONFIG: JSON.stringify(config()) } });
+    const p = spawn(blender, args, { stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, POSTS_CONFIG: JSON.stringify(config()), TEACHER_ASSET: teacher } });
     let log = "", last = 0;
     p.stdout.on("data", (d) => {
       log += d;
@@ -54,23 +66,25 @@ function run(blender, args, label) {
 /** plans: {sceneId: plan}. Returns {sceneId: {dir (served path), ...shot.json}} */
 // frames = {sceneId: [plate frame numbers]}: a contact sheet needs one frame per beat, not the whole animation.
 // A fresh full draft render is reused when it exists; otherwise only those frames render, into shots-sheet/.
-export async function renderShots(plans, buildDir, { draft = false, only = null, parallel = 2, frames = null } = {}) {
+export async function renderShots(plans, buildDir, { draft = false, only = null, parallel = cfg("render.blender_parallel"), frames = null } = {}) {
   const scale = draft ? cfg("render.draft_scale") : 1, samples = draft ? cfg("render.draft_samples") : cfg("render.samples");
   const tweak = changed("render");   // non-default render settings re-render the shots
   const sub = draft ? "shots-draft" : "shots";
-  const fp = fingerprint();
+  const teacher = teacherDir();
+  const fp = fingerprint(teacher);
   const blender = findBlender();
   const result = {};
   const todo = [];
   for (const [id, plan] of Object.entries(plans)) {
     const isFresh = (d, h) => fs.existsSync(path.join(d, "hash.txt")) && fs.readFileSync(path.join(d, "hash.txt"), "utf8") === h && fs.existsSync(path.join(d, "shot.json"));
     let s = sub, dir = path.join(buildDir, sub, id);
-    let hash = crypto.createHash("sha1").update(JSON.stringify([plan, fp, scale, samples, ...(tweak ? [tweak] : [])])).digest("hex");
+    const deps = planDeps(plan);
+    let hash = crypto.createHash("sha1").update(JSON.stringify([plan, fp, deps, scale, samples, ...(tweak ? [tweak] : [])])).digest("hex");
     let only_frames = null;
     if (frames?.[id] && !isFresh(dir, hash)) {
       only_frames = [...new Set(frames[id])].sort((a, b) => a - b);
       s = "shots-sheet"; dir = path.join(buildDir, s, id);
-      hash = crypto.createHash("sha1").update(JSON.stringify([plan, fp, scale, samples, only_frames])).digest("hex");
+      hash = crypto.createHash("sha1").update(JSON.stringify([plan, fp, deps, scale, samples, only_frames, ...(tweak ? [tweak] : [])])).digest("hex");
     }
     const hashFile = path.join(dir, "hash.txt");
     const fresh = isFresh(dir, hash);
@@ -79,7 +93,7 @@ export async function renderShots(plans, buildDir, { draft = false, only = null,
     result[id] = { dir: `${s}/${id}` };
   }
   if (todo.length) console.log(`blender: rendering ${todo.length} 3D scene(s) (${frames ? "sheet frames only" : draft ? "draft" : "final"})...`);
-  else console.log("blender: teacher scenes up to date");
+  else console.log("blender: 3D scenes up to date");
   const queue = [...todo];
   const worker = async () => {
     for (let job; (job = queue.shift()); ) {
@@ -90,7 +104,7 @@ export async function renderShots(plans, buildDir, { draft = false, only = null,
       fs.writeFileSync(planFile, JSON.stringify(job.plan, null, 1));
       const t0 = Date.now();
       const log = await run(blender, ["-b", "--factory-startup", "--python", job.plan.kind === "set" ? SET_BUILDER : BUILDER, "--", planFile, job.dir,
-        "--scale", String(scale), "--samples", String(samples), ...(job.frames ? ["--frames", job.frames.join(",")] : [])], job.id);
+        "--scale", String(scale), "--samples", String(samples), ...(job.frames ? ["--frames", job.frames.join(",")] : [])], job.id, teacher);
       for (const l of log.split("\n").filter((l) => /WARNING/.test(l))) console.log("  " + l);
       fs.writeFileSync(job.hashFile, job.hash);
       console.log(`  ${job.id}: done in ${((Date.now() - t0) / 1000).toFixed(0)}s`);

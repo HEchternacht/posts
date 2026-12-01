@@ -36,7 +36,7 @@ const argv = process.argv.slice(2), cmd = argv[0];
 const { flags, pos } = parseArgs(argv.slice(1));
 const c = COMMANDS[cmd];
 // the project a command works on: --project, or the first word for commands that take <p> first
-const project = flags.project ?? (c?.projectArg && pos[0] ? pos[0] : null);
+const project = flags.project ?? (c?.projectArg && pos[0] && !flags.dir ? pos[0] : null);   // --dir <folder>: not a project
 const t0 = Date.now();
 try {
   ensureConfig();

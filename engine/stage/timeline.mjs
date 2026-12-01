@@ -54,7 +54,7 @@ export function compile(script, speech) {
     return assets.get(abs);
   };
   const tl = {
-    title: script.title, fps, width: script.width, height: script.height, format: script.format,
+    title: script.title, fps, width: script.width, height: script.height, format: script.format, language: script.language,
     theme: script.theme, frames: 0, scenes: [], audio: [], sfx: [], sfxDuck: sfxDuck(),
     mix: { duckRamp: config().audio.duck_ramp, fadeIn: config().audio.music_fade_in, fadeOut: config().audio.music_fade_out },
     subtitles: { style: script.subtitles, cues: [] },
