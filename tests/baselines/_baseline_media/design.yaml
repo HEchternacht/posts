@@ -1,0 +1,13 @@
+# _baseline_media — design for the media regression test
+title: "Mídia real"
+idea: |
+  Teste de imagens e vídeos reais.
+voice: { provider: phonon, speaker: Otávio }
+look:
+  mood: "documentário"
+  font: clean
+  theme: { accent: "#ffb703" }
+cast:
+  prof: { character: teacher, voice: Davi, role: "presenter" }
+  narrador: { voice: Otávio }
+sets: {}

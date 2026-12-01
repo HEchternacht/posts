@@ -1,0 +1,75 @@
+# _baseline — regression script (pt-BR, Phonon voice): uses every feature once. Run: node posts.mjs test
+title: "Baseline: todos os recursos"
+format: portrait
+voice: phonon
+language: pt
+pronounce: { SDPA: "esse dê pê á" }
+
+scenes:
+  - title: "Teste de base"
+    subtitle: "cada recurso, uma vez"
+    beats:
+      - say: "Este é o roteiro de base. Ele usa cada recurso uma vez."
+
+  - board: "Cafeteria"
+    id: lecture
+    beats:
+      - say: "Oi! Deixa eu mostrar os nossos números."
+        do: wave
+      - say: "Vendemos mais xícaras a cada dia."
+        show: { id: cups, bar: { Seg: 12, Ter: 18, Qua: 25 }, title: "Xícaras vendidas", place: top-left, highlight: 2 }
+      - say: "O crescimento foi de cem por cento."
+        when: "cem"
+        show: { id: growth, stat: 100, prefix: "+", suffix: "%", label: "crescimento", place: top-right }
+      - say: "O campeão foi o latte de abóbora."
+        show: { id: winner, text: "Latte de abóbora!", place: bottom-band }
+      - say: "Olhe as barras de perto."
+        camera: cups
+        change: { id: cups, highlight: 0 }
+      - say: "De volta ao quadro inteiro."
+        camera: wide
+        tap: growth
+      - say: "Acene com a cabeça se concordar."
+        do: nod
+
+  - slide: "Matemática e dados"
+    id: math
+    beats:
+      - say: "Slides não têm professor, só o quadro."
+        show: { id: f, formula: "\text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V", place: top-band }
+      - say: "Palavras viram tokens."
+        show: { id: toks, tokens: "O gato sentou aqui", place: middle-band, highlight: 1 }
+      - say: "Uma matriz pode virar um mapa de calor."
+        hide: toks
+        show: { id: m, matrix: [[1, 2, 0], [0, 3, 1], [2, 1, 4]], rows: [a, b, c], cols: [a, b, c], label: "$S$", place: bottom-left }
+      - say: "Os valores animam quando mudam."
+        change: { id: m, matrix: [[0.2, 0.7, 0.1], [0.1, 0.8, 0.1], [0.3, 0.1, 0.6]], heatmap: true, highlight_row: 1, mask: causal }
+      - say: "Fluxos conectam etapas."
+        show: { id: fl, flow: ["$QK^T$", "escala", "softmax", "$\times V$"], place: bottom-right }
+        camera: fl
+      - say: "E setas ligam itens."
+        camera: wide
+        show: { arrow: [m, fl], label: "depois" }
+      - say: "Código também funciona, até SDPA."
+        caption: "Código também: $F$.sdpa"
+        hide: all
+        show:
+          place: center
+          title: "PyTorch"
+          highlight: 2
+          code: |
+            import torch.nn.functional as F
+            out = F.scaled_dot_product_attention(q, k, v)
+
+  - presenter: "Resumo"
+    id: brief
+    beats:
+      - say: "Três coisas para lembrar."
+        bullet: "A voz define o tempo"
+      - say: "Tudo aparece sincronizado."
+        bullet: "Itens aparecem na hora certa"
+      - say: "E as legendas seguem as palavras."
+        bullet: "Legendas de graça"
+      - say: "Tchau!"
+        do: wave
+        camera: teacher

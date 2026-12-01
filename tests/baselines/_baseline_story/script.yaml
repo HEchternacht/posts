@@ -1,0 +1,59 @@
+# _baseline_story — story-style regression script (every set-scene feature). Docs: create_animation.md
+scenes:
+  - title: "O café da manhã"
+    subtitle: "um teste de base"
+    beats:
+      - say: "Numa cafeteria qualquer, numa manhã qualquer."
+        who: ana
+
+  - set: cafe
+    heading: "Cafeteria, 8h"
+    cast: { ana: left, beto: right }
+    enter: { beto: right }
+    beats:
+      - who: ana
+        say: "Bom dia! O de sempre?"
+        camera: wide
+        do: wave
+        show: { id: hora, stat: 8, suffix: "h", label: "abre às" }
+      - who: beto
+        say: "Bom dia, Ana. Hoje eu quero um café diferente."
+        camera: over beto
+        show: { id: diferente, text: "Um café diferente?", align: center }
+        hide: hora
+      - who: ana
+        say: "Diferente como?"
+        camera: close ana
+        do: shrug
+        show: { id: menu, bullets: [expresso, coado, latte] }
+        hide: diferente
+      - who: beto
+        say: "Um café que me acorde de verdade."
+        camera: medium beto
+        show: { id: pedido, text: "Pedido: 1 café que acorda", align: center }
+        hide: menu
+      - who: ana
+        say: "Então é um expresso duplo. Vou preparar."
+        camera: two
+        walk: counter
+        hide: pedido
+        show: { id: duplo, text: "Expresso duplo", align: center }
+      - who: beto
+        say: "Perfeito!"
+        camera: push
+        do: nod
+        show: { id: ok, text: "Perfeito!", align: center }
+        hide: duplo
+
+  - set: rua
+    heading: "Mais tarde..."
+    cast: [beto]
+    beats:
+      - say: "Já é noite e eu ainda estou acordado."
+        camera: wide
+        show: { id: relogio, text: "23:59", align: center }
+      - say: "Acho que exagerei no café."
+        camera: close
+        do: shake
+        show: { id: xicaras, stat: 6, label: "cafés hoje" }
+        hide: relogio

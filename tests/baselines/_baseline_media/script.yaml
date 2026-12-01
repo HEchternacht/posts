@@ -1,0 +1,32 @@
+# _baseline_media — every real-media feature once
+music: { file: musica, volume: 0.3, duck: 10 }
+scenes:
+  - media: poster
+    id: abertura
+    heading: "1952"
+    beats:
+      - say: "Em mil novecentos e cinquenta e dois, o mundo mudou."
+        who: narrador
+      - say: "E os jornais contaram tudo."
+        show: { id: j, image: jornal, place: center }
+
+  - media: clip
+    id: clipe
+    volume: 0.6
+    beats:
+      - wait: clip
+
+  - media: jornal
+    id: inteiro
+    fit: contain
+    zoom: out
+    beats:
+      - say: "Aqui está a página inteira."
+        who: narrador
+
+  - board: "Fontes"
+    id: quadro
+    beats:
+      - say: "No quadro, o cartaz e o filme lado a lado."
+        show: [{ id: cartaz, image: poster, place: left, caption: "o cartaz" }, { id: filme, video: clip, place: right, from: 2, to: 4 }]
+      - say: "Cada um com sua fonte."

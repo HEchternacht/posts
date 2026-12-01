@@ -1,0 +1,111 @@
+// stage: script schema + VIDEO SPEC, timeline, check rules, catalog widgets / motions / sfx, subtitle colour per speaker.
+process.env.POSTS_TTS = "none";
+import { test, after } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { cli, tempProject, cleanup } from "./helpers.mjs";
+import { PROJECTS, ROOT } from "../../engine/core/paths.mjs";
+import { setProject } from "../../engine/catalog/catalog.mjs";
+import { setSpec } from "../../engine/pipeline/spec.mjs";
+import { handle, prepare, screenProblems } from "../../engine/stage/prepare.mjs";
+
+after(cleanup);
+const P = tempProject();
+setProject(P);
+const dir = path.join(PROJECTS, P);
+const write = (f, s) => fs.writeFileSync(path.join(dir, f), s);
+const DESIGN = `cast:\n  ana: { character: ana, voice: Isadora, color: "#ffd166" }\n  narrator: { voice: Davi, color: "#8ecae6" }\nsets:\n  cafe: { set: cafe }\n`;
+write("design.yaml", DESIGN);
+const SCRIPT = (extra = "") => `title: Teste
+scenes:
+  - slide: "Números"
+    beats:
+      - say: "Uma frase dita pelo narrador sem ninguém na tela."
+        show: { id: n1, example_count: 42 }
+      - say: "Outra frase curta."
+        who: ana
+${extra}`;
+
+test("baselines pass check (stage regression)", () => {
+  for (const b of ["_baseline", "_baseline_story", "_baseline_media"]) {
+    const r = cli("check", "--dir", `tests/baselines/${b}`);
+    assert.equal(r.code, 0, `${b}:\n${r.all}`);
+    assert.match(r.out, /OK — script is valid/);
+  }
+});
+
+test("timeline is deterministic and follows the VIDEO SPEC frame", async () => {
+  write("script.yaml", SCRIPT());
+  const a = await prepare(handle(dir), { quiet: true }), b = await prepare(handle(dir), { quiet: true });
+  assert.deepEqual(JSON.parse(JSON.stringify(a.timeline)), JSON.parse(JSON.stringify(b.timeline)));
+  assert.equal(a.timeline.width, 1080);
+  setSpec(P, { format: "landscape" });
+  const c = await prepare(handle(dir), { quiet: true });
+  assert.equal(c.timeline.width, 1920);
+  assert.equal(c.timeline.height, 1080);
+  setSpec(P, { format: "portrait" });
+});
+
+test("format / style in script.yaml or design.yaml must match the spec", async () => {
+  write("script.yaml", `format: landscape\n${SCRIPT()}`);
+  await assert.rejects(prepare(handle(dir), { quiet: true }), /format: comes from the VIDEO SPEC \(portrait\)/);
+  write("script.yaml", SCRIPT());
+  write("design.yaml", `style: lesson\n${DESIGN}`);
+  await assert.rejects(prepare(handle(dir), { quiet: true }), /style comes from the VIDEO SPEC/);
+  write("design.yaml", DESIGN);
+});
+
+test("catalog widget is known; a project-only widget id is suggested", async () => {
+  write("script.yaml", SCRIPT());
+  const c = await prepare(handle(dir), { quiet: true });
+  const item = c.timeline.scenes[0].items[0];
+  assert.equal(item.widget, "example_count");
+  assert.equal(item.states[0].props.value, 42);
+  write("script.yaml", SCRIPT().replace("example_count: 42", "example_cont: 42"));
+  await assert.rejects(prepare(handle(dir), { quiet: true }), /did you mean "example_count"/);
+});
+
+test("subtitle colour per speaker (cast.<id>.color, narrator for lines with no who)", async () => {
+  write("script.yaml", SCRIPT());
+  const { timeline } = await prepare(handle(dir), { quiet: true });
+  const cues = timeline.subtitles.cues;
+  assert.ok(cues.some((q) => q.who === null && q.color === "#8ecae6"), "narrator colour");
+  assert.ok(cues.some((q) => q.who === "ana" && q.color === "#ffd166"), "ana colour");
+  write("design.yaml", DESIGN.replace('"#ffd166"', '"yellow"'));
+  await assert.rejects(prepare(handle(dir), { quiet: true }), /color "yellow" — a hex colour/);
+  write("design.yaml", DESIGN);
+});
+
+test("motions resolve from the catalog into the Blender plan; unknown ones fail", async () => {
+  const set = `  - set: cafe\n    cast: [ana]\n    custom: { example_spin: { speed: 2 } }\n    beats:\n      - say: "Girando."\n        show: { id: t1, text: "gira" }\n`;
+  write("script.yaml", SCRIPT(set));
+  const c = await prepare(handle(dir), { quiet: true });
+  const plan = Object.values(c.plans).find((x) => x.kind === "set");
+  assert.ok(plan.motion_files.example_spin.endsWith(path.join("example_spin", "1", "motion.py")));
+  assert.equal(fs.readFileSync(path.join(dir, "catalog.lock.yaml"), "utf8").includes("motion/example_spin: 1"), true, "pinned on use");
+  write("script.yaml", SCRIPT(set.replace("example_spin:", "example_spn:")));
+  await assert.rejects(prepare(handle(dir), { quiet: true }), /no motion "example_spn".*did you mean "example_spin"/s);
+});
+
+test("sfx come from the catalog (pinned)", async () => {
+  write("script.yaml", SCRIPT().replace("        who: ana\n", "        who: ana\n        sfx: boom\n"));
+  const { timeline } = await prepare(handle(dir), { quiet: true });
+  assert.equal(timeline.sfx.length, 1);
+  assert.ok(fs.existsSync(path.join(dir, "build", timeline.sfx[0].src)));
+});
+
+test("check: length outside the spec, and media shown through any key counts as shown", async () => {
+  write("script.yaml", SCRIPT());
+  const p = handle(dir);
+  setSpec(P, { min_seconds: 60, max_seconds: 90 });
+  const { timeline } = await prepare(handle(dir), { quiet: true });
+  assert.match(screenProblems(handle(dir), timeline).join("\n"), /outside the VIDEO SPEC 60–90 s — add beats/);
+  setSpec(P, { min_seconds: 5, max_seconds: 90 });
+  fs.mkdirSync(path.join(dir, "media"), { recursive: true });
+  fs.copyFileSync(path.join(ROOT, "tests", "baselines", "_baseline_media", "media", fs.readdirSync(path.join(ROOT, "tests/baselines/_baseline_media/media")).find((f) => /\.(png|jpe?g)$/i.test(f))), path.join(dir, "media", "foto.jpg"));
+  write("research.yaml", "notes: x\nmedia:\n  foto: { file: media/foto.jpg, credit: teste }\n");
+  assert.match(screenProblems(p, timeline).join("\n"), /research media never shown: foto/);
+  write("script.yaml", SCRIPT().replace("example_count: 42", "example_count: 42, photo: foto"));
+  assert.deepEqual(screenProblems(handle(dir), timeline), [], "photo: foto counts as shown");
+});

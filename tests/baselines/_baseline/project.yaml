@@ -1,0 +1,8 @@
+# regression baseline (node posts.mjs test). spec = the VIDEO SPEC
+mode: ai
+spec:
+  format: portrait
+  language: pt
+  style: lesson
+  min_seconds: 10
+  max_seconds: 240

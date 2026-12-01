@@ -1,0 +1,8 @@
+# _baseline_media — research: generated test media (no copyright). Docs: create_animation.md (step 2)
+notes: |
+  Test notes: facts would go here.
+media:
+  poster: { file: media/poster.jpg, credit: "gerado (ffmpeg mandelbrot)" }
+  jornal: { file: media/jornal.png, credit: "Jornal de Teste, 1952" }
+  clip:   { file: media/clip.mp4, from: 1, to: 4, credit: "Filme de teste (2024)", note: "bipe de 440 Hz" }
+  musica: { file: media/musica.mp3, credit: "tom de teste (ffmpeg)" }

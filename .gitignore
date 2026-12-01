@@ -13,3 +13,6 @@ projects/*/lang/*/out/
 *.bak*
 data/logs/
 projects/*/logs/
+tests/baselines/*/build/
+tests/baselines/*/out/
+tests/baselines/*/takes/

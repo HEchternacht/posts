@@ -1,0 +1,18 @@
+# _baseline_story — regression test for the story style (3D sets + cast + dialogue). Docs: create_animation.md
+title: "O café da manhã"
+idea: |
+  Teste de base do estilo "story": uma barista e um cliente conversam numa cafeteria,
+  depois o cliente sai para a rua à noite. Usa cast, sets, iluminação, walk, gestos,
+  câmeras (wide, two, medium, close, over, push) e um overlay.
+voice: { provider: phonon }
+look:
+  mood: "aconchegante e engraçado"
+  lighting: interior
+  font: clean
+  theme: { accent: "#ffb703", board: "#1d3557" }
+cast:
+  ana: { character: ana, voice: Isadora, role: "barista simpática" }
+  beto: { character: beto, voice: Vitor, role: "cliente distraído" }
+sets:
+  cafe: { set: cafe }
+  rua: { set: street_night, lighting: night }
