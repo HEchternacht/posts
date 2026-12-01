@@ -37,6 +37,21 @@ function saveSession(p, key, v) {
   fs.writeFileSync(sesFile(p), JSON.stringify(all, null, 2));
 }
 
+/** the last error result of a stream-json output as one line: "You've hit your limit · resets 6:30am (HTTP 429 usage_limit_reached)" */
+export function errorHead(out) {
+  for (const l of String(out ?? "").split("\n").reverse()) {
+    if (!l.includes('"is_error":true')) continue;
+    let e;
+    try { e = JSON.parse(l.slice(l.indexOf("{"))); }
+    catch {     // a line cut by the output tail: read the fields straight from the text
+      const f = (k) => l.match(new RegExp(`"${k}":(?:"((?:[^"\\\\]|\\\\.)*)"|(\\d+))`))?.slice(1).find((x) => x != null);
+      e = { result: f("result"), subtype: f("subtype"), api_error_status: f("api_error_status"), api_error: f("api_error") };
+    }
+    return `${e.result || e.subtype || "error"}${e.api_error_status ? ` (HTTP ${e.api_error_status}${e.api_error ? ` ${e.api_error}` : ""})` : ""}`;
+  }
+  return null;
+}
+
 // ------------------------------------------------------------------ readable log lines from stream-json
 const clip = (s, n) => { s = String(s ?? "").trim(); return s.length > n ? s.slice(0, n) + " …" : s; };
 const indent = (s, p = "      ") => s.split("\n").map((l) => p + l).join("\n");
@@ -116,7 +131,10 @@ export async function run(o) {
   }
   tr.end({ ok: r.ok, error: r.ok ? undefined : r.out.slice(-4000) });
   if (r.ok && o.session) saveSession(p, o.session.key, { id: ses.id, turns: ses.turns + 1, at: new Date().toISOString() });
-  if (!r.ok) throw new Error(`claude failed (${task}):\n${r.out.slice(-6000)}`);
+  if (!r.ok) {
+    const head = errorHead(r.out);     // the readable line first (e.g. a usage limit and when it resets); the full output stays below
+    throw new Error(`claude failed (${task})${head ? `: ${head}` : ""}\n${r.out.slice(-6000)}`);
+  }
   return { ok: true, result: r.result ?? "", session: ses.id, cost: r.cost ?? null };
 }
 

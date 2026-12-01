@@ -101,3 +101,10 @@ test("approval MCP server: initialize, tools/list, a blocking tools/call answere
   assert.match((await waitFor(3)).result.content[0].text, /^APPROVED/);
   proc.kill();
 });
+
+test("claude errors: the readable line first (usage limit), also from an output cut mid-line", async () => {
+  const { errorHead } = await import("../../engine/agents/claude.mjs");
+  assert.equal(errorHead('{"type":"result","is_error":true,"result":"You\'ve hit your limit · resets 6:30am","api_error_status":429,"api_error":"usage_limit_reached"}'), "You've hit your limit · resets 6:30am (HTTP 429 usage_limit_reached)");
+  assert.equal(errorHead('cut":4},"is_error":true,"num_turns":1,"api_error_status":429,"result":"limit · resets 6:30am","type":"result"}'), "limit · resets 6:30am (HTTP 429)");
+  assert.equal(errorHead("no json here"), null);
+});
