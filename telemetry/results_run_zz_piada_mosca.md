@@ -59,3 +59,24 @@ Observations while babysitting:
   "trim lines" and the old check message said "cut lines". → 8e19694 length room ±15%, never cut words; 4dabf70 `check` notes every
   line that is not the story's words (all 4 caught, baselines clean), director/stager/checker rules. Spec widened to 8–13 s.
 - fix #2 started: restore the 4 lines word for word, length via pauses, fix the s2 checker problems, verdict OK on every take.
+- fix #2 ended OK; then `posts stop` left the detached Claude window alive and it kept retaking → 6099599 window `.pid` + `stop`
+  kills it. 92547db: a spec change made `fix` leave build undone (next run would rebuild everything) → fix keeps build.
+
+## fix #3 — the user's 2 changes (director-fix, window session f5578fc3, 814 s)
+User asked (pt-BR): s1 curiosity = how many flies we eat (not 200 wingbeats/s); s2 = the pure punchline; fix the actor with his back
+to the camera on the zoom; new rule: whoever speaks NEVER has their back to the camera (profile or facing the camera).
+Rule added to director / stager / blender / checker manuals (6099599), so the checker gate enforces it.
+- story first (script.md / shots.md), then researcher: FDA CPG 570.300, ≤30 insect fragments per 100 g peanut butter (a regulatory
+  limit, said as such in research.yaml); media: peanut_butter_photo (Wikimedia CC BY 4.0).
+- s1: "Porra... comemos trinta pedaços de inseto a cada cem gramas de pasta de amendoim." + new `fragments_stat` card (0→30).
+  Animator renamed the prop `image` → `photo` (check reserves `image` for the built-in widget); a 404 on the photo inside the widget
+  → the director shows the photo as a separate image item.
+- s2: only "Garçom! Tem uma mosca na minha sopa!" / "Fala baixo, senão todo mundo vai querer!" + rimshot + applause beat. ✔ lines
+  word for word (lineNotes silent).
+- gate worked 3 rounds: take 6/9 ✗ (card over Marcos's head; Marcos back to camera in s2) → 7/10 ✗ (pictures small; facing) →
+  8 ✓ / 11 ✗ (poster 20 % wide) → director recorded "OK — kept on purpose: small pop-up reference" (allowed by the rule).
+  Facing fixed by moving table/chair/soup behind Marcos: faces camera on beat 1, profile to Zeca on beat 2.
+- picks s1 take 8, s2 take 11; real voiced takes 6.1 + 6.9 = 13.0 s (spec 8–13). Two downloaded photos unused (fly_photo,
+  insect_food_photo) — check notes it, fine.
+- new while it ran: ✨ enhance on New video, "lines" tab (listen / reword / revoice / pronounce), human-mode lines approval by ear
+  (3a5a597).
