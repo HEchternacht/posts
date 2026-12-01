@@ -80,3 +80,14 @@ Rule added to director / stager / blender / checker manuals (6099599), so the ch
   insect_food_photo) — check notes it, fine.
 - new while it ran: ✨ enhance on New video, "lines" tab (listen / reword / revoice / pronounce), human-mode lines approval by ear
   (3a5a597).
+- QA round 4 passed, pre-final 13.0 s sent to the user.
+
+## User: "is missing the tts. very important" — ENGINE BUG (5922be7)
+Every take and the pre-final had NO voices (sfx only). Root cause: script.mjs defaulted `voice:` to provider "none" (silent
+estimate) when neither script.yaml nor design.yaml sets it — the agents never set it, so tts.provider: phonon was never used.
+Nothing caught it: `voice` printed durations (estimated), check said "0 voice clips (ESTIMATED)", the checker and QA only look at
+frames. Fix: no voice: key = configured tts.provider; provider "none" now prints a loud warning; test added. phonon voiced the 3
+lines in 6 s. Real speech 12.8 s vs estimate 10.6 s → ~15 s total: spec max widened 13 → 16 (never cut words); fix #4 retakes with
+voices and asks the checker to confirm lips + subtitles follow the voice.
+Also asked by the user meanwhile: desktop shortcut "posts studio" (studio.cmd: starts the UI if needed, opens approvals; 9ec0a2e),
+feedback box on every project step + 💬 per take / line / QA round (39e1a1f), `<command> --help` (5c1c1de).
