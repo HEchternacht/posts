@@ -22,5 +22,5 @@ RULES:
 
 INFO:
 - files land in projects/<project>/media/ and the command writes research.yaml media: itself; never edit research.yaml by hand
-- find prints numbered results; grab <n> uses the LAST find. Sound effects: put "sfx" in the words. Posters: --source tmdb
+- find prints numbered results; grab <n> uses the LAST find (one list kept: find A → grab, then find B → grab). Sound effects: put "sfx" in the words. Posters: --source tmdb
 - a project's own picture can be reused from another project: node posts.mjs media reuse <project> <other>:<id>

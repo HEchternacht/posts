@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { PROJECTS, existingProject, rel } from "../core/paths.mjs";
 import { setProject } from "../catalog/catalog.mjs";
-import { SOURCES, KINDS, download, find } from "../media/sources.mjs";
+import { SOURCES, KINDS, download, find, lastFind } from "../media/sources.mjs";
 import { dropMedia, fetchMedia, loadResearch, researchSummary, reuseMedia, searchMedia, setMediaEntry } from "../media/research.mjs";
 import { addUserAsset, usage } from "../media/userlib.mjs";
 import { FX, SFX, SOUND, buildSfx, sfxIds } from "../media/effects.mjs";
@@ -41,7 +41,7 @@ export const commands = {
           for (const it of r.items) console.log(`${String(it.n).padStart(3)}  ${String(it.title).slice(0, 48).padEnd(48)} ${String(it.info ?? "").padEnd(14)} ${it.license}  [${it.source}]`);
           for (const e of r.errors) console.log(`  ! ${e}`);
           if (!r.items.length) console.log("nothing found — try other words (English works best)");
-          console.log(`\nnotes: ${r.notes.join(" | ")}\nGet one: node posts.mjs media grab <n> --id <name> --project <p>`);
+          console.log(`\nnotes: ${r.notes.join(" | ")}\nGet one: node posts.mjs media grab <n> --id <name> --project <p>   (grab now: the next find replaces this list)`);
           return;
         }
         case "grab": {
@@ -56,7 +56,7 @@ export const commands = {
             const dest = path.join(dir, "media", `${id}${item.ext || path.extname(file)}`);
             fs.copyFileSync(file, dest);
             setMediaEntry(dir, id, { file: `media/${path.basename(dest)}`, source: item.landing ?? item.url, credit: item.credit, note: typeof f.desc === "string" ? f.desc : item.title });
-            console.log(`✓ ${id} -> ${rel(dest)} (research.yaml, credit: ${item.credit}${item.license && !String(item.credit).includes(item.license) ? `, ${item.license}` : ""})`);
+            console.log(`✓ ${id} -> ${rel(dest)} (result #${n} of the find "${lastFind().q}"; research.yaml, credit: ${item.credit}${item.license && !String(item.credit).includes(item.license) ? `, ${item.license}` : ""})`);
           } finally { fs.rmSync(file, { force: true }); }
           return;
         }
