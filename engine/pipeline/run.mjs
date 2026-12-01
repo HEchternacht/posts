@@ -94,6 +94,7 @@ export async function runPipeline(p, job = {}, deps = {}) {
     model: phase === "story" ? cfg("ai.story_model") : model, effort,
     view: readState(p).view ?? undefined,     // ui | cli | both, per project (else ai.view); re-read at every call
     prompt: rolePrompt("director", p, { phase, task: text }),
+    followUp: `NEW TASK in the same project (your manual and rules above still apply):\n\n${text}`,     // sent instead when the conversation continues
     tools: ["Read", "Write", "Edit", "Bash"],
     agents: subagents(p, { approvalServer: human ? approvalServer(p) : null }),
     session: { key: phase === "story" ? "story" : task, fresh },

@@ -195,6 +195,7 @@ test("checker gate: a picked take without an OK verdict sends the director back 
   const v = calls.filter((c) => /PHASE build-verify|have no OK from the checker/.test(c.prompt));
   assert.equal(v.length, 1);
   assert.match(v[0].prompt, /s2\/take-6: never checked/);
+  assert.match(v[0].followUp, /^NEW TASK in the same project[\s\S]*s2\/take-6: never checked/, "a continued conversation gets only the task, not the manual again");
 });
 
 test("verdict + unchecked: only an OK on the picked take closes it", async () => {

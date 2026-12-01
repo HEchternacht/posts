@@ -39,8 +39,8 @@ const readYaml = (f) => {
 
 /** every 3D item visible to the current project: {id, type, name, tags, description, dir, file, thumb, built, source, version} */
 export function listAssets(type = null) {
-  return TYPES3D.filter((t) => !type || t === type).flatMap((t) => ids(t).map((id) => {
-    const r = resolve(t, id), y = meta(r), thumb = path.join(r.dir, "thumb.png");
+  return TYPES3D.filter((t) => !type || t === type).flatMap((t) => ids(t).map((id) => [id, resolve(t, id)]).filter(([, r]) => r).map(([id, r]) => {     // an item removed while listing is skipped
+    const y = meta(r), thumb = path.join(r.dir, "thumb.png");
     return { id, type: t, name: y.name ?? id, tags: (y.tags ?? []).map(String), description: y.description ?? "", dir: r.dir, file: r.file,
       thumb: fs.existsSync(thumb) ? thumb : null, built: isBuilt(r, y), source: r.source, version: r.version };
   }));

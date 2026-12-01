@@ -116,13 +116,15 @@ export async function run(o) {
     ...(agentsFile ? ["--agents", agentsFile] : [])];
   const env = { ...CLEAN_ENV(), POSTS_PROJECT: p ?? "", POSTS_RUN: o.run ?? ses.id, POSTS_ROLE: o.role ?? "director", PYTHONUTF8: "1", PYTHONIOENCODING: "utf-8",
     MAX_MCP_OUTPUT_TOKENS: String(cfg("ai.max_mcp_output_tokens")), ...(o.human ? { MCP_TOOL_TIMEOUT: HUMAN_TIMEOUT } : {}) };
-  fs.writeFileSync(path.join(dir, `${task}.prompt.md`), o.prompt);     // the exact task, kept for inspection
+  // a continued conversation already holds the manual: send only the new task (else the task drowns in a repeated 27k manual)
+  const prompt = ses.resume && o.followUp ? o.followUp : o.prompt;
+  fs.writeFileSync(path.join(dir, `${task}.prompt.md`), prompt);     // the exact task, kept for inspection
   const view = o.view ?? cfg("ai.view");
-  const tr = aiTranscript({ model, project: p, task, run: o.run ?? ses.id, prompt: o.prompt });
-  log(`\n── AI ${model} (${task}, ${o.prompt.length} chars${o.agents ? `, subagents: ${Object.keys(o.agents).join(" ")}` : ""}${o.human ? ", human mode" : ""}, view ${view})\n`);
+  const tr = aiTranscript({ model, project: p, task, run: o.run ?? ses.id, prompt: prompt });
+  log(`\n── AI ${model} (${task}, ${prompt.length} chars${o.agents ? `, subagents: ${Object.keys(o.agents).join(" ")}` : ""}${o.human ? ", human mode" : ""}, view ${view})\n`);
   let r;
   try {
-    r = view === "ui" || process.platform !== "win32" ? await headless(args, o.prompt, env, tr, log) : await windowed(args, o.prompt, env, tr, log, { p, task, ses, stopMark, both: view === "both" });
+    r = view === "ui" || process.platform !== "win32" ? await headless(args, prompt, env, tr, log) : await windowed(args, prompt, env, tr, log, { p, task, ses, stopMark, both: view === "both" });
   } finally {
     try { const n = copySession(p, ses.id); if (n) log(`  transcripts kept: ${p ? `projects/${p}` : "data"}/logs/claude/${ses.id}/ (${n} file(s))\n`); } catch (er) { log(`  (could not copy the session transcripts: ${er.message})\n`); }
   }
