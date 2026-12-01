@@ -12,3 +12,5 @@
 *.glb binary
 *.ttf binary
 *.woff2 binary
+*.cmd text eol=crlf
+*.bat text eol=crlf
