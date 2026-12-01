@@ -1,7 +1,7 @@
 // storage.mjs — where the heavy files of a project live (posts.config.yaml storage:).
 //   policy local (default): everything stays in projects/<name>/.
 //   policy cloud: after each final the heavy, re-creatable folders (storage.offload) move to the cloud; projects/<name>/cloud.json
-//   remembers what is where, and a command that needs a folder back pulls it (ensureLocal). Handoffs still verify (contracts.mjs).
+//   remembers what is where, and a command that needs a folder back pulls it (ensureLocal).
 // Backends: folder = a synced folder (Google Drive for desktop: G:/My Drive/posts), rclone = an rclone remote (gdrive:posts).
 import { spawnSync } from "node:child_process";
 import crypto from "node:crypto";
@@ -96,8 +96,3 @@ export function pull(dir, rel = null, { log = () => {} } = {}) {
 /** before reading/writing `rel` of dir: pull it if it lives in the cloud (no-op otherwise) */
 export const ensureLocal = (dir, rel) => (Object.keys(manifest(dir)).length ? pull(dir, rel, { log: (s) => process.stdout.write(s) }) : []);
 
-/** the manifest entry for a path, as a contracts FileRef (so handoffs of offloaded folders still verify) */
-export function cloudRef(dir, rel) {
-  const e = manifest(dir)[rel.replace(/\/$/, "")];
-  return e ? { path: rel, bytes: e.bytes, sha: e.sha, cloud: true } : null;
-}
