@@ -240,13 +240,25 @@ export function approve(p) {
 }
 
 /** posts stop: kill the running pipeline's whole process tree */
+/** the Claude windows (ai.view cli/both) of a project still working: they run detached from posts, so stop kills them too */
+export async function killWindows(p) {
+  const dir = path.join(existingProject(p), "build", "ai"), { spawnSync } = await import("node:child_process"), killed = [];
+  for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter((x) => x.endsWith(".pid")) : []) {
+    const pid = Number(fs.readFileSync(path.join(dir, f), "utf8"));
+    if (pid) { try { process.platform === "win32" ? spawnSync("taskkill", ["/PID", String(pid), "/T", "/F"]) : process.kill(pid, "SIGTERM"); killed.push(pid); } catch {} }
+    fs.rmSync(path.join(dir, f), { force: true });
+  }
+  return killed;
+}
+
 export async function stop(p) {
   const r = running(p);
+  await killWindows(p);
   if (!r) return null;
   const { spawnSync } = await import("node:child_process");
   if (process.platform === "win32") {
     const k = spawnSync("taskkill", ["/PID", String(r.pid), "/T", "/F"], { encoding: "utf8" });
-    if (k.status !== 0) throw new Error(`taskkill ${r.pid} failed: ${k.stderr || k.stdout}`);
+    if (k.status !== 0 && !/not found/i.test(k.stderr || k.stdout)) throw new Error(`taskkill ${r.pid} failed: ${k.stderr || k.stdout}`);
   } else process.kill(r.pid, "SIGTERM");
   updateState(p, (s) => { delete s.running; s.last = { ...(s.last ?? {}), ok: false, error: "stopped by the user", at: new Date().toISOString() }; });
   return r;

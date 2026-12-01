@@ -25,6 +25,8 @@ import { buildIndex } from "../catalog/index.mjs";
 import { findBlender } from "../blender/run.mjs";
 import { SOURCES } from "../media/sources.mjs";
 import { editYaml } from "../core/yamldoc.mjs";
+import { enhance } from "../pipeline/enhance.mjs";
+import { killWindows } from "../pipeline/run.mjs";
 
 const UI = path.join(ROOT, "ui"), CLI = path.join(ROOT, "posts.mjs");
 const EDITABLE = ["idea.md", "script.md", "shots.md", "research.yaml", "design.yaml", "script.yaml"];
@@ -170,12 +172,23 @@ function customInfo(p, dir) {
   return out;
 }
 const withUrls = (a) => ({ ...a, urls: (a.files ?? []).map((f) => { const abs = path.resolve(ROOT, f); return { file: f, url: FILE_ROOTS.some((r) => abs.startsWith(r)) ? maybe(abs) : null }; }) });
+/** the spoken lines with their voiced audio (out/voice/NN-scene-who.wav from `voice`), to listen before the takes */
+function linesInfo(dir) {
+  const vj = path.join(dir, "build", "voice.json"), od = path.join(dir, "out", "voice"), sy = path.join(dir, "script.yaml");
+  let L = []; try { L = JSON.parse(fs.readFileSync(vj, "utf8")); } catch {}
+  const files = fs.existsSync(od) ? fs.readdirSync(od).filter((f) => f.endsWith(".wav")).sort() : [];
+  const voiced = files.length ? fs.statSync(path.join(od, files[0])).mtimeMs : 0;
+  return { stale: fs.existsSync(sy) && fs.statSync(sy).mtimeMs > voiced, lines: L.map((l, i) => {
+    const f = files.find((x) => x.startsWith(`${String(i + 1).padStart(2, "0")}-`));
+    return { n: i + 1, scene: l.scene, who: l.who ?? "narrator", text: l.text, as: l.as ?? null, redo: l.redo ?? 0, voice: l.voice?.speaker ?? null, duration: l.duration ?? null, audio: f ? fileUrl(path.join(od, f)) : null };
+  }) };
+}
 export function detail(p) {
   const dir = pdir(p), read = (f) => (fs.existsSync(path.join(dir, f)) ? fs.readFileSync(path.join(dir, f), "utf8") : "");
   const sig = fs.existsSync(path.join(dir, "takes.json")) ? picksSig(dir) : null;
   let research = null; try { const R = loadResearch(dir); research = { errors: R.errors, media: Object.values(R.media).map((m) => ({ id: m.id, kind: m.kind, credit: m.credit ?? "", note: m.note ?? "", url: maybe(m.file) })) }; } catch (e) { research = { errors: [e.message], media: [] }; }
   return { ...card(p), files: Object.fromEntries(EDITABLE.map((f) => [f, read(f)])), specKeys: SPEC_KEYS, phases: PHASES,
-    takes: takesInfo(dir), crew: crewInfo(p, dir), custom: customInfo(p, dir), research,
+    takes: takesInfo(dir), crew: crewInfo(p, dir), lines: linesInfo(dir), custom: customInfo(p, dir), research,
     qa: loadQa(dir).rounds.map((r) => ({ ...r, current: r.picks === sig, langs: Object.fromEntries(Object.entries(r.langs ?? {}).map(([l, L]) => [l, { scenes: Object.fromEntries(Object.entries(L.scenes).map(([id, s]) => [id, { ...s, url: s.image ? maybe(path.resolve(ROOT, s.image)) : null }])) }])) })),
     versions: versionsInfo(dir, p), draft: maybe(path.join(dir, "out", `${p}.draft.mp4`)), sheet: maybe(path.join(dir, "out", `${p}.sheet.png`)), still: maybe(path.join(dir, "out", `${p}.still.png`)),
     approvals: approvals.list(p).slice(-30).reverse().map(withUrls), feedbackRows: fb.list({ project: p, all: true, limit: 60 }) };
@@ -244,6 +257,9 @@ const ACTIONS = {
   sheet: (p) => ["sheet", p],
   still: (p, a) => ["still", p, ...(a.scene ? ["--scene", a.scene] : []), ...(a.beat ? ["--beat", String(a.beat)] : [])],
   voice: (p) => ["voice", p],
+  revoice: (p, a) => ["revoice", p, String(a.n), ...(a.again ? ["--again"] : []), ...(typeof a.as === "string" ? ["--as", a.as] : []), ...(a.reset ? ["--reset"] : [])],
+  say: (p, a) => { if (!String(a.text ?? "").trim()) throw err(400, "say: the new words"); return ["say", p, String(a.n), String(a.text)]; },
+  pronounce: (p, a) => { if (!a.word) throw err(400, "pronounce: word"); return ["pronounce", p, String(a.word), ...(a.as ? [String(a.as)] : [])]; },
   check: (p) => ["check", p],
   qa: (p) => ["qa", p],
   clean: (p, a) => ["clean", p, ...(a.takes ? ["--takes"] : [])],
@@ -260,6 +276,7 @@ async function handle(req, res) {
     const [, what, a, b, c] = parts;
 
     if (what === "health" && M === "GET") return send(res, 200, health());
+    if (what === "enhance" && M === "POST") return send(res, 200, { text: await enhance(await json(req)) });     // step 0: the AI expands the brief
     if (what === "meta" && M === "GET") return send(res, 200, { phases: PHASES, specKeys: SPEC_KEYS, specSchema: SCHEMA.spec, kinds: Object.keys(KINDS), editable: EDITABLE, actions: Object.keys(ACTIONS), effort: SCHEMA.ai.effort, view: SCHEMA.ai.view });
     if (what === "projects" && !a && M === "GET") return send(res, 200, listProjects().map(card));
     if (what === "projects" && !a && M === "POST") {
@@ -304,6 +321,7 @@ async function handle(req, res) {
         if (d.action === "stop") {
           const j = jobOf(a), r = running(a);
           if (j && !j.done) stopJob(j.id);
+          await killWindows(a);     // the detached Claude windows of this project
           if (r) { killTree(r.pid); updateState(a, (s) => { delete s.running; s.last = { ...(s.last ?? {}), ok: false, error: "stopped by the user", at: new Date().toISOString() }; }); }
           return send(res, 200, { ok: true });
         }

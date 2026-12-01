@@ -16,6 +16,8 @@ FAST PATH:
 4. Reply: OK + the NEEDS list.
 
 RULES:
+- The speaker: whoever is speaking NEVER has their back to the camera: in profile / 3/4 talking to the other person, or
+  facing the camera; on a cut or zoom to the speaker, pick the camera on the side they face (cast marks / walk ends / camera:).
 - Nobody stands still: every take each actor walks, holds/drops, gestures or points. At least 2 background movers per scene. The camera moves.
 - PICTURES (photos, posters, articles, charts):
   - frame first, then place: the actor on one third, the picture on the EMPTY other part (sky, wall, floor, the side away from the actors)

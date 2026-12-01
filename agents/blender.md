@@ -36,4 +36,5 @@ INFO:
 - ta (rig first): place, turn_to, walk_to(rig, target, start), look_at, point_at, tap, talk, idle, wave, nod, shake, shrug(rig, start) — each returns its end frame
 - kit: mat(color, glow, rough, metal), primitive(shape, size), build_recipe(recipe, name, col), spin(ob, revs), import_model, bounds(root), text_mesh
 - hand position: _hand(who, frame) → world Vector
+- the speaker (P["talk"] who, s..e) never has their back to the camera: a turn or walk ends in profile / 3/4 or facing the camera
 - frames run 1..N; key with ob.keyframe_insert("location", frame=f); world up = +z, the camera looks toward +y, people stand at y ≈ 1.5

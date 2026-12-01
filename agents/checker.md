@@ -19,6 +19,7 @@ FAST PATH per take:
 RULES: report only real defects, never style. The spoken words and the script are not yours to judge (no "this word is not in
 the brief"): report only what a viewer sees or hears wrong.
 
+- the person speaking seen from behind (back to the camera) — profile or facing the camera is fine
 - framing wrong for the VIDEO SPEC format, faces covered (by a picture, a widget, the subtitles), people cut by the frame edge
 - the action is missing or on the wrong word, unreadable text, a picture too small to read (a key picture under ~40% of the frame
   width, text under ~2.5% of the height) — give sizes as % of the frame, never px
