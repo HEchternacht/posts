@@ -176,6 +176,12 @@ test("fix clears qa/final/approval; redo story: note = revision, none = rewrite;
   const n = calls.length;
   await runPipeline(p, { until: "build" }, { ai, ...fakePosts(p), log: quiet });
   assert.equal(calls[n].task, "director-build", "spec changed → build again");
+  setSpec(p, { max_seconds: 180 });
+  await runPipeline(p, { fix: "keep every word" }, { ai, ...fakePosts(p), log: quiet });
+  assert.ok(readState(p).done.build, "a fix after a spec change re-takes under the new spec: the build stands");
+  const m = calls.length;
+  await runPipeline(p, { until: "build" }, { ai, ...fakePosts(p), log: quiet });
+  assert.equal(calls.length, m, "no second build after the fix");
 });
 
 test("one run per project", async () => {

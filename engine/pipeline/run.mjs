@@ -137,7 +137,8 @@ export async function runPipeline(p, job = {}, deps = {}) {
     await checked("fix");
     await takes("fix");
     await verified("fix");
-    updateState(p, (s) => { delete s.done.qa; delete s.done.final; delete s.approved; });
+    // the fix re-staged and re-took under the current spec: the build stands (a spec change before it does not redo the whole build)
+    updateState(p, (s) => { delete s.done.qa; delete s.done.final; delete s.approved; if (s.done.story) { s.done.build ??= new Date().toISOString(); s.spec = specSig(p); } });
     log(`✓ fix done   [${el()}]\n`);
   };
 
