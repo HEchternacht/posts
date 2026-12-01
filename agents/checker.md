@@ -17,7 +17,8 @@ FAST PATH per take:
 RULES: report only real defects, never style.
 
 - framing wrong for the VIDEO SPEC format, faces covered (by a picture, a widget, the subtitles), people cut by the frame edge
-- the action is missing or on the wrong word, unreadable text, a picture too small to read
+- the action is missing or on the wrong word, unreadable text, a picture too small to read (a key picture under ~40% of the frame
+  width, text under ~2.5% of the height) — give sizes as % of the frame, never px
 - a picture or clip that has nothing to do with the line being said while it is on screen
 - broken: missing textures, floating or clipping objects, black or empty frames, a frozen scene longer than ~4 s
 - QA grids (one image per scene, tiles in time order): same checks; answer with the JSON you are asked for.

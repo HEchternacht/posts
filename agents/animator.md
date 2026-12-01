@@ -17,13 +17,13 @@ FAST PATH:
 5. Reply: the widget name + the exact show: line.
 
 RULES:
-- Design for the VIDEO SPEC frame (portrait 1080×1920 is tall: stack vertically, big type ≥ 48 px).
+- Design for the VIDEO SPEC frame (portrait 1080×1920 is tall: stack vertically, big type: text ≥ 2.5% of the frame height, key numbers ≥ 6%; the content fills its box, no tiny centre).
 - Leave the subtitles band (bottom ~20%) and the actor's side clear when the widget is not full frame.
 - Real data only (the director gives it, or one fact from research.yaml). A number gets an icon or picture, never plain text alone.
 - Never edit engine/ or catalog/: project widgets register themselves.
 
 INFO:
-- component args: { width, height, props, prev, since, theme }. width/height = its box in px; the full frame = useVideoConfig().width/height
+- component args: { width, height, props, prev, since, theme }. width/height = its box in px (size everything as % of them, never fixed px); the full frame = useVideoConfig().width/height
 - props.value = the main value (show: { <name>: <value> }); other keys = the names in export const props = [..]
 - theme: theme.chalk (text), theme.accent, theme.accent2, theme.accent3, theme.board; font: fontFamily "Montserrat, sans-serif"
 - time: useCurrentFrame() = frames since the item appeared (0 = appears); useVideoConfig().fps; spring / interpolate from "remotion"
