@@ -339,7 +339,8 @@ async function handle(req, res) {
       }
       if (b === "feedback" && M === "POST") {     // the human reports (kind human)
         const d = await json(req);
-        return send(res, 200, { id: fb.add({ kind: "human", who: "human", project: a, text: String(d.text ?? "") }) });
+        const step = String(d.step ?? "").trim(), text = String(d.text ?? "").trim();     // step = the UI step it is about (tab / take / line)
+        return send(res, 200, { id: fb.add({ kind: "human", who: "human", project: a, text: step && text ? `[${step}] ${text}` : text }) });
       }
     }
     if (what === "approvals" && !a && M === "GET") return send(res, 200, allApprovals());

@@ -282,7 +282,17 @@ async function renderReport(T, name) {
 async function viewProject(name, tab = "run") {
   let d = await api(`/api/projects/${name}`);
   main.innerHTML = `<h1>${esc(name)} <span class="tag ${d.mode === "human" ? "human" : ""}">${esc(d.mode)}</span> <span class="dim small">${esc(d.theme)}</span></h1>
-    <div id="pbar"></div><div class="tabs">${TABS.map((t) => `<a href="#/p/${esc(name)}/${t}" class="${t === tab ? "on" : ""}">${t}${t === "approvals" && d.pending ? ` <b class="badge">${d.pending}</b>` : ""}</a>`).join("")}</div><div id="tab"></div>`;
+    <div id="pbar"></div><div class="tabs">${TABS.map((t) => `<a href="#/p/${esc(name)}/${t}" class="${t === tab ? "on" : ""}">${t}${t === "approvals" && d.pending ? ` <b class="badge">${d.pending}</b>` : ""}</a>`).join("")}</div><div id="tab"></div>
+    <div class="card row mt" id="fbbar"><span>💬 feedback on <b id="fb-step">${esc(tab)}</b></span><input id="fb-q" style="flex:1" placeholder="what is wrong or what you want here, and why (goes to the feedback list; dream fixes the cause)"><button id="fb-send">Send</button></div>`;
+  // every step has a feedback box; a 💬 on a take / line / QA round points it at that item
+  const fbStep = (s) => { $("#fb-step").textContent = s; $("#fb-q").focus(); };
+  $("#tab").addEventListener("click", (e) => { const b = e.target.closest("[data-fb]"); if (b) fbStep(b.dataset.fb); });
+  $("#fb-send").onclick = guard(async () => {
+    const text = $("#fb-q").value.trim();
+    if (!text) throw new Error("write the feedback first");
+    await api(`/api/projects/${name}/feedback`, { json: { text, step: $("#fb-step").textContent } });
+    $("#fb-q").value = ""; toast("feedback saved"); refreshNav();
+  });
   const bar = () => { $("#pbar").innerHTML = `${phaseBar(d)}<div class="small dim">${esc(specLine(d.spec))}</div>`; };
   bar();
   const act = (action, extra = {}) => guard(async () => { await api(`/api/projects/${name}/action`, { json: { action, ...extra } }); toast(`${action}: started`); });
@@ -365,7 +375,7 @@ async function viewProject(name, tab = "run") {
     T.innerHTML = `<div class="row between"><h2>Lines <span class="dim small">listen before the takes: wording, voice, pronunciation</span></h2><button class="primary" id="l-voice">${n ? "Voice all again" : "Voice the lines"}</button></div>
       ${L.stale && n ? `<div class="card warn small">script.yaml changed since the last voicing: Voice all again to hear the current lines.</div>` : ""}
       ${n ? L.lines.map((l) => `<div class="card col mt">
-        <div class="row between"><b>${l.n}. ${esc(l.who)}</b><span class="dim small">${esc(l.scene)} · ${esc(l.voice ?? "default voice")}${l.duration ? ` · ${l.duration.toFixed(1)} s` : ""}${l.redo ? ` · take ${l.redo + 1}` : ""}</span></div>
+        <div class="row between"><b>${l.n}. ${esc(l.who)}</b><span class="dim small">${esc(l.scene)} · ${esc(l.voice ?? "default voice")}${l.duration ? ` · ${l.duration.toFixed(1)} s` : ""}${l.redo ? ` · take ${l.redo + 1}` : ""} <button data-fb="lines ${l.n} (${esc(l.who)})" title="feedback on this line">💬</button></span></div>
         ${l.audio ? `<audio src="${l.audio}" controls preload="none"></audio>` : `<span class="dim small">not voiced yet</span>`}
         <div class="row"><input data-text="${l.n}" value="${esc(l.text)}" style="flex:1"><button data-reword="${l.n}" title="change the words in script.yaml (subtitles too); that scene needs a retake">Save wording</button></div>
         <div class="row"><input data-as="${l.n}" value="${esc(l.as ?? "")}" placeholder="say it as… (audio only; subtitles keep the words)" style="flex:1"><button data-revoice="${l.n}">Revoice</button><button data-again="${l.n}" title="another performance of the same words">Another take</button></div>
@@ -381,11 +391,11 @@ async function viewProject(name, tab = "run") {
   } else if (tab === "takes") {
     T.innerHTML = d.takes.length ? d.takes.map((s) => `<div class="card mt"><div class="row between"><h3>${esc(s.scene)}</h3><span class="row"><button data-retake="${esc(s.scene)}">Retake</button></span></div>
       <div class="grid small mt">${s.takes.map((t) => `<div class="col"><video class="v" src="${t.url ?? ""}" controls preload="none"></video>
-        <div class="row between small"><span>take ${t.n}${t.draft ? " (draft)" : ""} ${t.n === s.pick ? `<b class="okc">picked</b>` : ""}</span>${t.n === s.pick ? "" : `<button data-pick="${esc(s.scene)}:${t.n}">Pick</button>`}</div>${t.note ? `<div class="dim small">${esc(t.note)}</div>` : ""}</div>`).join("")}</div></div>`).join("") : `<div class="dim">No takes yet.</div>`;
+        <div class="row between small"><span>take ${t.n}${t.draft ? " (draft)" : ""} ${t.n === s.pick ? `<b class="okc">picked</b>` : ""}</span><span>${t.n === s.pick ? "" : `<button data-pick="${esc(s.scene)}:${t.n}">Pick</button>`}<button data-fb="takes ${esc(s.scene)}/take-${t.n}" title="feedback on this take">💬</button></span></div>${t.note ? `<div class="dim small">${esc(t.note)}</div>` : ""}</div>`).join("")}</div></div>`).join("") : `<div class="dim">No takes yet.</div>`;
     for (const b of $$("[data-retake]", T)) b.onclick = act("retake", { scene: b.dataset.retake });
     for (const b of $$("[data-pick]", T)) b.onclick = guard(async () => { const [scene, n] = b.dataset.pick.split(":"); await api(`/api/projects/${name}/action`, { json: { action: "pick", scene, n } }); setTimeout(() => viewProject(name, tab), 1200); });
   } else if (tab === "qa") {
-    T.innerHTML = d.qa.length ? d.qa.slice().reverse().map((r) => `<div class="card mt ${r.passed ? "" : "bad"}"><h3>Round ${r.n} — ${r.passed ? `<span class="okc">passed</span>` : `<span class="badc">${r.issues} issue(s)</span>`} ${r.current ? "" : `<span class="dim small">(older takes)</span>`}</h3>
+    T.innerHTML = d.qa.length ? d.qa.slice().reverse().map((r) => `<div class="card mt ${r.passed ? "" : "bad"}"><h3>Round ${r.n} — ${r.passed ? `<span class="okc">passed</span>` : `<span class="badc">${r.issues} issue(s)</span>`} ${r.current ? "" : `<span class="dim small">(older takes)</span>`} <button data-fb="qa round ${r.n}" title="feedback on this QA round">💬</button></h3>
       ${Object.entries(r.langs).map(([l, L]) => Object.entries(L.scenes).map(([id, s]) => `<div class="row mt" style="align-items:flex-start"><div style="width:260px">${s.url ? `<a href="${s.url}" target="_blank"><img src="${s.url}" style="width:100%"></a>` : ""}</div>
         <div><b>${esc(l)}/${esc(id)}</b> take ${s.take ?? "?"}<ul>${s.issues.map((i) => `<li>[${esc(i.severity)}, ${esc(i.fix)}] tile ${i.tile ?? "?"}: ${esc(i.what)}${i.change ? ` → ${esc(i.change)}` : ""}</li>`).join("") || `<li class="okc">ok</li>`}</ul></div></div>`).join("")).join("")}</div>`).join("") : `<div class="dim">No QA round yet.</div>`;
   } else if (tab === "final") {
