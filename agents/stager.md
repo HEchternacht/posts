@@ -22,7 +22,8 @@ RULES:
   - never over a face or body, never over the subtitles (the bottom ~20% of the frame)
   - the key picture is BIG (~60% of the frame width in portrait, ~45% in landscape); max 2 pictures per beat; no overlap; hide: old ones first
   - a picture that must be READ (an article, a document, a chart with labels) → a spot scene: - media: <id> + actor: left|right + who:
-  - a picture that only illustrates a word (a face, a logo, a poster) → show: { id, image: <id>, place } next to the actor, 2-4 s
+  - a picture that only illustrates a word (a face, a logo, a poster) → show: { id, image: <id>, place: [x, y, w, h] } (fractions of the FRAME
+    in set/media scenes, key picture ~40-60% of it) on the empty side of the shot, 2-4 s
   - posters / photos: fit: contain (nothing cut); a detail of an article: zoom: in on the media scene
 - The first shot shows the actor and the props. Spoken lines exactly as in shots.md.
 - Something script.yaml cannot express: one line in your reply (never drop it silently).

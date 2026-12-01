@@ -53,10 +53,12 @@ items (show:): one widget key + id: + place: + its props. show: "text" = a text 
 - formula: '\frac{a}{b}' (size, color) · flow: [a, b, c] (direction, highlight) · code: | (highlight = line from 1, language)
 - image: <id> / video: <id> (caption, fit, zoom / from, to, volume, loop) · arrow: [a, b] (label) · atoms: dodge|hit|fusion
 - a project widget: <name>: <value> + its props
-- place: full top bottom left right top-left top-right bottom-left bottom-right center top-band middle-band bottom-band, or [x, y, w, h] (0..1 of the item AREA, not the frame)
-  AREA: slide = the slide, board = the board, presenter = the card. set / media scenes: text/cards/charts use the overlay band in the
-  MIDDLE of the frame (portrait y 0.28-0.54, landscape y 0.2-0.68); image/video items a bigger band (portrait y 0.2-0.62). So in a close
-  or medium shot an item covers the face: show items on wide / two shots, or put the picture in a spot scene.
+- place: full top bottom left right top-left top-right bottom-left bottom-right center top-band middle-band bottom-band, or [x, y, w, h]
+  slide / board / presenter: [x, y, w, h] and names are 0..1 of the item AREA (the slide, the board, the card).
+  set / media scenes: [x, y, w, h] is 0..1 of the FRAME (e.g. a key picture [0.05, 0.08, 0.9, 0.45] = 90% wide in the top half,
+  numbers [0.08, 0.06, 0.84, 0.22]); names and no place use the overlay band in the MIDDLE of the frame (portrait y 0.28-0.54,
+  landscape y 0.2-0.68; image/video a bigger band, portrait y 0.2-0.62). Key pictures / widgets big: ~40-60% of the frame.
+  To keep faces clear pick the empty part of THAT shot with a frame [x, y, w, h] (look at a still), or show items on wide / two shots.
   In set / media scenes items fade after their line (min 2.5 s).
 - Numbers follow the language (pt: 1.250,5). Money: stat: 2594 + prefix: "R$ ".
 

@@ -89,6 +89,21 @@ test("motions resolve from the catalog into the Blender plan; unknown ones fail"
   await assert.rejects(prepare(handle(dir), { quiet: true }), /no motion "example_spn".*did you mean "example_spin"/s);
 });
 
+test("set scenes: place [x, y, w, h] is a fraction of the FRAME, not of the overlay band (#70)", async () => {
+  const set = `  - set: cafe
+    cast: [ana]
+    beats:
+      - say: "Números."
+        show: [{ id: w, stat: 42, place: [0.04, 0.05, 0.92, 0.2] }, { id: p, text: "x", place: [0.5, 0.04, 0.46, 0.3] }]
+`;
+  write("script.yaml", SCRIPT(set));
+  const c = await prepare(handle(dir), { quiet: true });
+  const sc = c.timeline.scenes.find((s) => s.kind === "set");
+  const inFrame = (r) => [sc.board.x + r[0] * sc.board.w, sc.board.y + r[1] * sc.board.h, r[2] * sc.board.w, r[3] * sc.board.h].map((v) => +v.toFixed(4));
+  assert.deepEqual(inFrame(sc.items.find((i) => i.id === "w").rect), [0.04, 0.05, 0.92, 0.2]);
+  assert.deepEqual(inFrame(sc.items.find((i) => i.id === "p").rect), [0.5, 0.04, 0.46, 0.3]);
+});
+
 test("sfx come from the catalog (pinned)", async () => {
   write("script.yaml", SCRIPT().replace("        who: ana\n", "        who: ana\n        sfx: boom\n"));
   const { timeline } = await prepare(handle(dir), { quiet: true });

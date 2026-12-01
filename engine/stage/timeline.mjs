@@ -25,6 +25,8 @@ const LAYOUT = {
   // board scene before Blender reports the real rect
   board: { portrait: { x: 0.07, y: 0.15, w: 0.86, h: 0.38 }, landscape: { x: 0.1, y: 0.12, w: 0.55, h: 0.54 }, square: { x: 0.07, y: 0.12, w: 0.86, h: 0.5 } },
 };
+/** a frame rect [x, y, w, h] in the coordinates of area A ({x, y, w, h} of the frame) */
+const toArea = (r, A) => [(r[0] - A.x) / A.w, (r[1] - A.y) / A.h, r[2] / A.w, r[3] / A.h];
 const CARD_CONTENT = [0.04, 0.24, 0.92, 0.72];   // inside a card, below its title
 const CARD_AIM = [-0.04, 0.97];                  // where he points on the card (bottom-left corner: arm stays clear)
 
@@ -108,7 +110,7 @@ export function compile(script, speech) {
         for (const item of h === "all" ? items.values() : [items.get(h)]) if (item.to == null) item.to = act;
       }
       for (const it of b.show) {
-        let rect;
+        let rect, framePlace = null;
         if (Array.isArray(it.place)) rect = it.place.map(Number);
         else if (it.place) rect = PLACES[it.place];
         else if (it.widget === "arrow") rect = [0, 0, 1, 1];
@@ -119,8 +121,11 @@ export function compile(script, speech) {
           rect = PLACES[name];
           if (name === "full" && busy.length) warnings.push(`${bw}: board full — "${it.id}" overlaps; hide something or give place:`);
         }
-        const slot = rect;
-        if ((isSet || sc.kind === "media") && (it.widget === "image" || it.widget === "video")) {   // map from the picture area into the card's coordinates
+        // set / media scenes: place [x, y, w, h] is a fraction of the FRAME (VIDEO SPEC, manuals) — mapped into the overlay's coordinates
+        if ((isSet || sc.kind === "media") && Array.isArray(it.place)) framePlace = rect;
+        const slot = framePlace ? toArea(framePlace, LAYOUT.overlay[script.format]) : rect;
+        if (framePlace) rect = slot;
+        else if ((isSet || sc.kind === "media") && (it.widget === "image" || it.widget === "video")) {   // map from the picture area into the card's coordinates
           const P = LAYOUT.pictures[script.format], O = LAYOUT.overlay[script.format];
           rect = [(P.x + rect[0] * P.w - O.x) / O.w, (P.y + rect[1] * P.h - O.y) / O.h, (rect[2] * P.w) / O.w, (rect[3] * P.h) / O.h];
         }
