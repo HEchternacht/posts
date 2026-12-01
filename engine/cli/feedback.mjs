@@ -1,6 +1,6 @@
 // cli/feedback.mjs — posts feedback …: the loop that makes every next run cheaper.
 import fs from "node:fs";
-import { add, list, setHandled, counts, fmt, KINDS, open } from "../feedback/store.mjs";
+import { add, list, setHandled, counts, fmt, KINDS, open, quietSqliteWarning } from "../feedback/store.mjs";
 import { stats } from "../feedback/sessions.mjs";
 
 const HELP = `feedback "<what> because <why>" [gap|bug|idea] [--who role] [--project p] | list [--project p] [--who r] [--kind k] [--all] [--limit n]
@@ -32,6 +32,7 @@ export const commands = {
         return;
       }
       if (sub === "import-v1") {           // keep the v1 history: auto:x rows → lookup, others → gap
+        quietSqliteWarning();
         const { DatabaseSync } = process.getBuiltinModule("node:sqlite");
         if (!pos[1] || !fs.existsSync(pos[1])) throw new Error(`feedback import-v1 <path to v1 feedback.db>`);
         const v1 = new DatabaseSync(pos[1], { readOnly: true });

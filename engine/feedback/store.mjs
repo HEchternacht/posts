@@ -10,12 +10,18 @@ export const KINDS = ["gap", "bug", "idea", "lookup", "human"];
 export const DB_FILE = process.env.POSTS_FEEDBACK_DB ?? path.join(DATA, "feedback.db");   // tests point it elsewhere
 
 let db = null;
+/** node:sqlite prints an ExperimentalWarning (emitted later, on next tick): keep every other warning */
+export function quietSqliteWarning() {
+  if (process.__postsQuiet) return;
+  process.__postsQuiet = true;
+  const prev = process.listeners("warning");
+  process.removeAllListeners("warning");
+  process.on("warning", (w) => { if (!(w.name === "ExperimentalWarning" && /SQLite/i.test(w.message))) for (const l of prev) l(w); });
+}
 export function open(file = DB_FILE) {
   if (db) return db;
-  const prev = process.listeners("warning");
-  process.removeAllListeners("warning");             // node:sqlite prints an ExperimentalWarning
+  quietSqliteWarning();
   const { DatabaseSync } = process.getBuiltinModule("node:sqlite");
-  for (const l of prev) process.on("warning", l);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   db = new DatabaseSync(file);
   db.exec(`CREATE TABLE IF NOT EXISTS feedback (
