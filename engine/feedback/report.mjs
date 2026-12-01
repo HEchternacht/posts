@@ -12,7 +12,7 @@ export const REWORK = [
   [/(^|[\s"'/\\=])engine[\\/]/, "read engine/ source"],
   [/(^|[\s"'/\\=])agents[\\/]/, "read agents/ manuals (already in its prompt)"],
   [/catalog[\\/]\S*\.(tsx|ts|py|mjs|js)\b/, "read catalog code (to learn args/props)"],
-  [/tests[\\/](baselines|unit)/, "read tests/examples"],
+  [/tests[\\/]unit/, "read unit tests"],     // tests/baselines = the example script the stager INFO points to: not rework
   [/node_modules/, "read node_modules"],
   [/(\s|^)--help\b|\bposts\.mjs\s+help\b/, "asked a command for help"],
 ];
@@ -89,6 +89,9 @@ export function report(p) {
       agents.push({ session: id, task: tasks[id] ?? null, role: meta.agentType ?? "subagent", description: meta.description ?? "", live: full.startsWith(live) && !meta.finished, ...agentOf(full) });
     }
   }
+  // a window stays open after its task: a session is finished once posts logged a call that covers its start
+  const ended = (a) => calls.some((c) => c.task === a.task && Date.parse(c.at) <= (a.from ?? 0) + 60000 && Date.parse(c.at) + c.secs * 1000 >= (a.from ?? 0));
+  for (const a of agents) if (a.live && ended(a)) a.live = false;
   agents.sort((a, b) => (a.from ?? 0) - (b.from ?? 0));
   const feedback = list({ project: p, all: true, limit: 500 });
   const sum = (xs, f) => xs.reduce((s, x) => s + (f(x) ?? 0), 0);
