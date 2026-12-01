@@ -30,8 +30,8 @@ export const kindOf = (f) => {
   return IMAGE_EXT.includes(e) ? "image" : VIDEO_EXT.includes(e) ? "video" : AUDIO_EXT.includes(e) ? "audio" : null;
 };
 
-export const RESEARCH_TEMPLATE = (name, idea = "") => `# ${name} — research: facts, numbers, dates and quotes with sources (text only). Docs: create_animation.md (step 2)
-# Pictures, clips and sounds come later: the media step (after the script) gathers them into media.yaml.
+export const RESEARCH_TEMPLATE = (name, idea = "") => `# ${name} — research: facts with sources, and media: (pictures, clips, sounds)
+# media entries are written by: node posts.mjs media grab | fetch | reuse (one flow line each, with its credit)
 notes: |
   ${String(idea || "Facts, dates, names and quotes to use in the script.").replace(/\n/g, "\n  ")}
 media: {}
@@ -148,6 +148,7 @@ export async function fetchMedia(dir, url, { id, from, to, credit, extra = false
   if (!fs.existsSync(f)) fs.writeFileSync(f, extra ? "# complementary media found after the script (stage extra) — same format as research.yaml media\nmedia: {}\n" : RESEARCH_TEMPLATE(path.basename(dir)));
   const doc = YAML.parseDocument(fs.readFileSync(f, "utf8"));
   if (!doc.get("media") || !YAML.isMap(doc.get("media"))) doc.set("media", doc.createNode({}));
+  doc.get("media").flow = false;
   const entry = { file: path.relative(dir, file).replace(/\\/g, "/"), source: url };
   if (from != null) entry.from = Number(from);
   if (to != null) entry.to = Number(to);
@@ -155,7 +156,7 @@ export async function fetchMedia(dir, url, { id, from, to, credit, extra = false
   const node = doc.createNode(entry);
   node.flow = true;
   doc.get("media").set(id, node);
-  fs.writeFileSync(f, doc.toString());
+  fs.writeFileSync(f, doc.toString({ lineWidth: 0 }));
   return { id, ...entry };
 }
 
@@ -205,10 +206,11 @@ export function setMediaEntry(dir, id, entry) {
   if (!fs.existsSync(f)) fs.writeFileSync(f, RESEARCH_TEMPLATE(path.basename(dir)));
   const doc = YAML.parseDocument(fs.readFileSync(f, "utf8"));
   if (!doc.get("media") || !YAML.isMap(doc.get("media"))) doc.set("media", doc.createNode({}));
+  doc.get("media").flow = false;     // the template's "media: {}" → a block map, one flow line per entry
   const node = doc.createNode(entry);
   node.flow = true;
   doc.get("media").set(id, node);
-  fs.writeFileSync(f, doc.toString());
+  fs.writeFileSync(f, doc.toString({ lineWidth: 0 }));
 }
 
 /** copy <project>:<id> into this project's media/ + research.yaml */

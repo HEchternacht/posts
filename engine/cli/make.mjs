@@ -11,7 +11,7 @@ import { PHONON_VOICES, customVoices } from "../voice/phonon.mjs";
 import { VOICES } from "../stage/langs.mjs";
 import { archiveFinal, langDirs, loadTakes, pick, renderTake, sheet, stageFinal, still, takeAll, takeStates } from "../render/takes.mjs";
 import { makeVersions } from "../stage/translate.mjs";
-import { offload } from "../core/storage.mjs";
+import { offload, pull, manifest } from "../core/storage.mjs";
 
 /** each language version's final, next to the source's as out/<p>.<l>[.draft].mp4 + .srt (archiveFinal keeps them in vN) */
 async function langFinals(p, { draft }) {
@@ -227,6 +227,18 @@ export const commands = {
         console.log(`── ${v.lang}: ${v.rebuilt ? "translated" : "translation unchanged"} → ${rel(v.dir)}`);
         await takeAll(handle(v.dir), { draft: !f.full });
       }
+    },
+  },
+  storage: {
+    projectArg: true,
+    help: "storage <p> [offload|pull [<folder>]]   heavy folders in the cloud (storage.backend): what is there, move them out, bring them back",
+    run(pos, f) {
+      const p = target(pos, f), [sub, rel] = f.dir ? pos : pos.slice(1), log = (s) => process.stdout.write(s);
+      if (sub === "offload") { const r = offload(p.dir, { log }); return console.log(r.moved.length ? `moved ${(r.bytes / 1e6).toFixed(0)} MB` : "nothing to move"); }
+      if (sub === "pull") { const r = pull(p.dir, rel ?? null, { log }); return console.log(r.length ? `back: ${r.join(", ")}` : "nothing in the cloud"); }
+      if (sub) throw new Error(`usage: ${commands.storage.help}`);
+      const m = Object.entries(manifest(p.dir));
+      console.log(m.length ? m.map(([k, v]) => `${k.padEnd(30)} ${(v.bytes / 1e6).toFixed(0).padStart(6)} MB  ${v.where}`).join("\n") : "everything is local");
     },
   },
   clean: {
