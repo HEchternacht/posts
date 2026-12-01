@@ -257,7 +257,7 @@ export const commands = {
     },
   },
   test: {
-    help: "test [--check]   the regression baselines (tests/baselines): check + a contact sheet each (--check: no rendering)",
+    help: "test [--check]   the regression baselines (tests/baselines): check + a contact sheet each; the golden stills of the promoted catalog items (tests/golden) rendered again and compared (--check: no rendering)",
     async run(pos, f) {
       const dir = path.join(ROOT, "tests", "baselines");
       for (const name of fs.readdirSync(dir).filter((d) => fs.existsSync(path.join(dir, d, "script.yaml")))) {
@@ -267,6 +267,12 @@ export const commands = {
         const r = await sheet(p);
         console.log(`${name.padEnd(18)} OK -> ${rel(r.out)}`);
       }
+      if (f.check) return;
+      const { goldenCheck, SSIM_MIN } = await import("../catalog/dream.mjs");
+      const g = await goldenCheck();
+      for (const x of g) console.log(`${x.name.padEnd(30)} ${x.skip ? `skip (${x.skip})` : x.error ? `FAIL ${x.error}` : `${x.ok ? "OK  " : "FAIL"} ssim ${x.ssim.toFixed(4)} (min ${SSIM_MIN})`}`);
+      const bad = g.filter((x) => !x.ok);
+      if (bad.length) throw new Error(`${bad.length} golden still(s) changed: ${bad.map((x) => x.name).join(", ")} — the catalog version no longer renders like its origin`);
     },
   },
 };

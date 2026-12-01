@@ -33,7 +33,7 @@ For each group (skip one that is too project-specific to reuse: say why in one l
    Item metadata (item.yaml for widgets/motions/sfx/music; the main yaml for character/prop/set): name, description, tags in English +
    Portuguese, props or args, license / source.
 4. Golden AFTER: the same still → node posts.mjs dream compare build/dream/<id>-before.png projects/<p>/out/<p>.still.png  (must pass)
-5. node posts.mjs catalog promote <p> <kind>/<id> [--as <generic id>] --golden projects/<p>/out/<p>.still.png
+5. node posts.mjs catalog promote <p> <kind>/<id> [--as <generic id>] --golden projects/<p>/out/<p>.still.png --at <scene>:<beat>
    (writes catalog/<kind>/<id>/<N>/, marks the origin promoted, rebuilds the index, keeps the golden still) → git commit.
 Duplicates across projects: promote the best one, then mark the others: node posts.mjs catalog promote <p2> <kind>/<id2> --same <id>@<N>.
 

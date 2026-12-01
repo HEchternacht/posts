@@ -37,8 +37,10 @@ test("promote: next catalog version, origin marked (comments kept), golden kept,
   ownCatalog(path.join(CATALOG, "widgets", id));
   const png = path.join(os.tmpdir(), `zz_${process.pid}.png`);
   ffmpeg(["-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=c=red:s=64x64", "-frames:v", "1", png]);
-  const r = D.promote(p, "widget", W, { as: id, golden: png });
-  ownCatalog(r.golden);
+  assert.throws(() => D.promote(p, "widget", W, { as: id, golden: png }), /--golden needs --at <scene>:<beat>/);
+  const r = D.promote(p, "widget", W, { as: id, golden: png, at: "s2:3" });
+  ownCatalog(r.golden); ownCatalog(r.golden.replace(/\.png$/, ".json"));
+  assert.deepEqual(JSON.parse(fs.readFileSync(r.golden.replace(/\.png$/, ".json"), "utf8")), { kind: "widget", id, version: 1, project: p, as: W, scene: "s2", beat: 3 });
   assert.equal(r.version, 1);
   const y = fs.readFileSync(path.join(CATALOG, "widgets", id, "1", "item.yaml"), "utf8");
   assert.match(y, /version: 1/); assert.match(y, new RegExp(`origin: ${p}/${W}`)); assert.ok(!/promoted:/.test(y));
@@ -82,4 +84,31 @@ test("feedback digest: reported rows with the transcripts of their run, lookups 
   assert.ok(!/\{\{(candidates|feedback)\}\}/.test(pr.prompt));
   assert.equal(pr.feedback, 4);
   assert.throws(() => D.dreamPrompt("all"), /dream promote\|feedback\|both/);
+});
+
+test("golden: the origin beat rendered from the catalog version matches; a changed catalog version fails", { timeout: 600000 }, async () => {
+  process.env.POSTS_TTS = "none";
+  const p = tempProject(`zz_test_dg${process.pid}`), dir = path.join(PROJECTS, p), id = `zz_gold${process.pid}`;
+  const card = (color) => `import React from "react";\nexport default ({ width, height, props }) => <div style={{ width, height, background: "${color}", color: "#fff", fontSize: 90 }}>{props.value}</div>;\n`;
+  const src = path.join(dir, "custom", "widgets", id);
+  fs.mkdirSync(src, { recursive: true });
+  fs.writeFileSync(path.join(src, "widget.tsx"), card("#e33"));
+  fs.writeFileSync(path.join(src, "item.yaml"), "description: a red card\n");
+  fs.writeFileSync(path.join(dir, "script.yaml"), `title: g\nformat: portrait\nlanguage: pt\nscenes:\n  - slide: "Golden"\n    id: s1\n    beats:\n      - say: "Um cartão vermelho."\n        show: { id: c, ${id}: "42", place: middle-band }\n`);
+  const { still } = await import("../../engine/render/takes.mjs");
+  const { handle } = await import("../../engine/stage/prepare.mjs");
+  const { setProject } = await import("../../engine/catalog/catalog.mjs");
+  setProject(p);
+  const s = await still(handle(dir), { scene: "s1", beat: 1 });
+  ownCatalog(path.join(CATALOG, "widgets", id));
+  const r = D.promote(p, "widget", id, { golden: s.out, at: "s1:1" });
+  ownCatalog(r.golden); ownCatalog(r.golden.replace(/\.png$/, ".json"));
+  fs.writeFileSync(path.join(src, "widget.tsx"), card("#3a3"));     // the origin's own copy changes: the check must not use it
+  const mine = (g) => g.filter((x) => x.name === `widgets/${id}@1`);
+  const ok = mine(await D.goldenCheck());
+  assert.equal(ok.length, 1); assert.equal(ok[0].ok, true, JSON.stringify(ok));
+  fs.writeFileSync(path.join(r.dir, "widget.tsx"), card("#33e"));     // the catalog version changes: the check must fail
+  const bad = mine(await D.goldenCheck());
+  assert.equal(bad[0].ok, false, JSON.stringify(bad));
+  assert.ok(bad[0].ssim < D.SSIM_MIN);
 });

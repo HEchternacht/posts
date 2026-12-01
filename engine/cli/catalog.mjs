@@ -40,7 +40,7 @@ export const commands = {
     },
   },
   catalog: {
-    help: "catalog index | pins <p> | upgrade <p> [kind/id] | promote <p> <kind>/<id> [--as id] [--golden png] [--same id@N]   index, pins, re-pin; promote = dream writes the next catalog version",
+    help: "catalog index | pins <p> | upgrade <p> [kind/id] | promote <p> <kind>/<id> [--as id] [--golden png --at scene:beat] [--same id@N]   index, pins, re-pin; promote = dream writes the next catalog version",
     run(pos, f) {
       const [sub, p, key] = pos;
       if (sub === "index" || !sub) return console.log(`catalog/INDEX.md: ${buildIndex()} items`);
@@ -53,8 +53,8 @@ export const commands = {
       }
       if (sub === "promote") {
         const [kind, id] = String(key ?? "").split("/");
-        if (!p || !kind || !id) throw new Error("catalog promote <p> <kind>/<id> [--as <generic id>] [--golden <still.png>] [--same <id>@<N>]");
-        const r = promote(p, kind, id, { as: typeof f.as === "string" ? f.as : null, golden: typeof f.golden === "string" ? f.golden : null, same: typeof f.same === "string" ? f.same : null });
+        if (!p || !kind || !id) throw new Error("catalog promote <p> <kind>/<id> [--as <generic id>] [--golden <still.png> --at <scene>:<beat>] [--same <id>@<N>]");
+        const r = promote(p, kind, id, { as: typeof f.as === "string" ? f.as : null, golden: typeof f.golden === "string" ? f.golden : null, at: f.at != null ? String(f.at) : null, same: typeof f.same === "string" ? f.same : null });
         return console.log(r.same ? `marked projects/${p}/custom ${kind} ${id} as promoted: ${r.id}@${r.version}` : `✓ ${kind} ${r.id} v${r.version} -> ${rel(r.dir)}${r.golden ? `  golden: ${rel(r.golden)}` : ""}  (origin marked promoted; index rebuilt)`);
       }
       if (sub === "upgrade") { setProject(p); const ch = upgrade(p, key ?? null); return console.log(ch.length ? ch.join("\n") : "already on the latest versions"); }

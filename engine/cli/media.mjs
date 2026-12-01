@@ -21,6 +21,8 @@ const USAGE = `media find <${KINDS.filter((k) => k !== "voice").join("|")}> <eng
                                                             your own file → the catalog (or projects/<p>/custom with --project)`;
 
 const project = (p) => { const dir = existingProject(p); setProject(p); return dir; };
+/** --project, else the project of the agent session running this command (find and grab must share it: searches are kept per project) */
+const projectOf = (f) => (typeof f.project === "string" ? f.project : process.env.POSTS_PROJECT || null);
 const slug = (s) => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 24);
 
 export const commands = {
@@ -32,7 +34,7 @@ export const commands = {
         case "find": {
           const [kind, ...w] = rest, q = w.join(" ");
           if (!KINDS.includes(kind) || !q) throw new Error(`usage: ${USAGE.split("\n")[0]}\n  sources: ${SOURCES.map((x) => `${x.name}: ${x.kinds.join("/")}`).join(", ")}`);
-          if (f.project) project(f.project);
+          if (projectOf(f)) project(projectOf(f));
           const num = (k) => (f[k] != null && f[k] !== true ? Number(f[k]) : null);
           const r = await find(kind, q, { source: f.source ?? null, minSeconds: num("min"), maxSeconds: num("max") });
           for (const it of r.items) console.log(`${String(it.n).padStart(3)}  ${String(it.title).slice(0, 48).padEnd(48)} ${String(it.info ?? "").padEnd(14)} ${it.license}  [${it.source}]`);
@@ -43,8 +45,8 @@ export const commands = {
         }
         case "grab": {
           const n = rest[0];
-          if (!n || !f.project) throw new Error(`usage: media grab <n> --id <id> --project <p>   (n from the last media find)`);
-          const dir = project(f.project);
+          if (!n || !projectOf(f)) throw new Error(`usage: media grab <n> --id <id> --project <p>   (n from the last media find)`);
+          const dir = project(projectOf(f));
           const { file, item } = await download(n);
           try {
             const id = f.id ? String(f.id) : slug(item.title);

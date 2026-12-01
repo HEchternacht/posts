@@ -11,7 +11,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { PROJECTS, ROOT, rel } from "../core/paths.mjs";
 import { editYaml, readYaml } from "../core/yamldoc.mjs";
-import { KINDS, ID_RE, customDir, catalogDir, nextVersion, catalogVersions } from "./catalog.mjs";
+import { KINDS, ID_RE, customDir, catalogDir, nextVersion, catalogVersions, setProject } from "./catalog.mjs";
 import { buildIndex } from "./index.mjs";
 import { list as fbList } from "../feedback/store.mjs";
 import { manual, fill } from "../agents/prompt.mjs";
@@ -57,10 +57,11 @@ function copyDir(src, dst) {     // file by file (fs.cpSync crashes node on Wind
 
 /**
  * project custom item → catalog/<kind>/<id>/<N>/ (the next version); the origin gets promoted: <id>@<N>; the index is rebuilt.
- * as = a generic id; golden = a still (png) kept as tests/golden/<kind>/<id>@<N>.png; same = "<id>@<N>": a duplicate of an
+ * as = a generic id; golden = a still (png) kept as tests/golden/<kind>/<id>@<N>.png, at = "<scene>:<beat>" the origin beat it shows
+ * (kept next to it as .json: `posts test` renders it again from the catalog version); same = "<id>@<N>": a duplicate of an
  * already promoted version (only marks the origin).
  */
-export function promote(p, kind, id, { as = null, golden = null, same = null } = {}) {
+export function promote(p, kind, id, { as = null, golden = null, at = null, same = null } = {}) {
   if (!KINDS[kind]) throw new Error(`unknown kind "${kind}" (kinds: ${Object.keys(KINDS).join(", ")})`);
   const src = customDir(p, kind, id);
   if (!fs.existsSync(path.join(src, KINDS[kind].file))) throw new Error(`no ${kind} "${id}" in ${rel(src)} (missing ${KINDS[kind].file})`);
@@ -74,12 +75,19 @@ export function promote(p, kind, id, { as = null, golden = null, same = null } =
   const nid = as ?? id;
   if (!ID_RE.test(nid)) throw new Error(`--as "${nid}": lowercase letters, digits and _ only`);
   if (golden && !fs.existsSync(golden)) throw new Error(`--golden ${golden}: no such file`);
+  const use = String(at ?? "").match(/^([\w-]+):(\d+)$/);
+  if (golden && !use) throw new Error(`--golden needs --at <scene>:<beat> (the origin beat the still shows, e.g. --at s2:3; got "${at ?? ""}")`);
   const v = nextVersion(kind, nid), dst = catalogDir(kind, nid, v);
   copyDir(src, dst);
   editYaml(metaFile(kind, dst), (d) => { d.delete("promoted"); d.set("version", v); d.set("origin", `${p}/${id}`); d.set("promoted_at", new Date().toISOString().slice(0, 10)); });
   mark(`${nid}@${v}`);
   let g = null;
-  if (golden) { g = path.join(GOLDEN, KINDS[kind].dir, `${nid}@${v}.png`); fs.mkdirSync(path.dirname(g), { recursive: true }); fs.copyFileSync(golden, g); }
+  if (golden) {
+    g = path.join(GOLDEN, KINDS[kind].dir, `${nid}@${v}.png`);
+    fs.mkdirSync(path.dirname(g), { recursive: true });
+    fs.copyFileSync(golden, g);
+    fs.writeFileSync(g.replace(/\.png$/, ".json"), JSON.stringify({ kind, id: nid, version: v, project: p, as: id, scene: use[1], beat: Number(use[2]) }, null, 2) + "\n");
+  }
   buildIndex();
   return { id: nid, version: v, dir: dst, golden: g };
 }
@@ -92,6 +100,33 @@ export function compare(a, b) {
   if (r.status !== 0 || !m) throw new Error(`compare: ffmpeg ssim failed (exit ${r.status}):\n${String(r.stderr).slice(-1500)}`);
   const ssim = Number(m[1]);
   return { ssim, ok: ssim >= SSIM_MIN };
+}
+
+/** every golden still (tests/golden/<dir>/<id>@<N>.json + .png): its origin beat rendered again with the item taken from that
+ *  catalog version (POSTS_AS), compared by SSIM. A golden whose origin project is gone is skipped.
+ *  @returns {{name, ok, ssim?, skip?, error?}[]} */
+export async function goldenCheck({ log = () => {} } = {}) {
+  const { handle } = await import("../stage/prepare.mjs");
+  const { still } = await import("../render/takes.mjs");
+  const out = [], files = fs.existsSync(GOLDEN) ? fs.readdirSync(GOLDEN, { recursive: true }).map(String).filter((f) => f.endsWith(".json")).sort() : [];
+  for (const f of files) {
+    const g = JSON.parse(fs.readFileSync(path.join(GOLDEN, f), "utf8")), name = f.replace(/\\/g, "/").replace(/\.json$/, "");
+    const dir = path.join(PROJECTS, g.project);
+    if (!fs.existsSync(path.join(dir, "project.yaml"))) { out.push({ name, ok: true, skip: `origin project ${g.project} is gone` }); continue; }
+    const prev = process.env.POSTS_AS;
+    process.env.POSTS_AS = `${g.kind}/${g.as}=${g.id}@${g.version}`;
+    try {
+      setProject(g.project);
+      const r = await still(handle(dir), { scene: g.scene, beat: g.beat });
+      out.push({ name, ...compare(path.join(GOLDEN, f.replace(/\.json$/, ".png")), r.out) });
+    } catch (e) {
+      out.push({ name, ok: false, error: e.message });
+    } finally {
+      if (prev == null) delete process.env.POSTS_AS; else process.env.POSTS_AS = prev;
+    }
+    log(`${out.at(-1).ok ? "✓" : "✗"} ${name}\n`);
+  }
+  return out;
 }
 
 /** the transcripts of a run (projects/<p>/logs/ai/calls.jsonl) */

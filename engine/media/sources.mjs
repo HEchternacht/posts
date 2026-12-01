@@ -193,7 +193,7 @@ export const SOURCES = [
   },
   {
     name: "tmdb", kinds: ["image"], key: "TMDB_KEY",
-    note: "TMDB: movie + series posters and stills (find image <title> --source tmdb). Free key: themoviedb.org > Settings > API -> TMDB_KEY (the API key or the read access token).",
+    note: "TMDB: movie + series posters and stills (find image <title only, no 'poster'> --source tmdb). Free key: themoviedb.org > Settings > API -> TMDB_KEY (the API key or the read access token).",
     async search(q) {
       const k = process.env.TMDB_KEY;
       if (!k) throw new Error("set TMDB_KEY (free: themoviedb.org/settings/api) to search movie posters");
@@ -269,8 +269,9 @@ export const lastFind = () => { try { return JSON.parse(fs.readFileSync(lastFile
 
 /** download item n of the last find to a temp file -> {file, item} */
 export async function download(n) {
-  const it = lastFind().items.find((x) => x.n === Number(n));
-  if (!it) throw new Error(`no result #${n} — run: node posts.mjs media find <kind> <words> first`);
+  const last = lastFind(), it = last.items.find((x) => x.n === Number(n)), p = currentProject();
+  if (!last.items.length) throw new Error(`no search kept for ${p ? `project ${p}` : "no project"} — media find and media grab need the same --project: node posts.mjs media find <kind> <words> --project <p>`);
+  if (!it) throw new Error(`no result #${n}: the last search ("${last.q}") has ${last.items.length} result(s), 1–${last.items.length}`);
   const src = SOURCES.find((s) => s.name === it.source);
   const url = it.url ?? (await src.resolve(it));
   const r = await fetch(url, { headers: { "User-Agent": UA } });

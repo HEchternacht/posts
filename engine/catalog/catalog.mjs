@@ -49,11 +49,18 @@ function writeLock(p, lock) {
 }
 
 // ------------------------------------------------------------------ resolve
+/** POSTS_AS="widget/pinball_sky=pinball@1;motion/x=y@2" (set by the golden check) → {"widget/pinball_sky": {id, v}} */
+const asCatalog = () => Object.fromEntries(String(process.env.POSTS_AS ?? "").split(";").filter(Boolean).map((s) => {
+  const [key, ref] = s.split("="), [id, v] = String(ref).split("@");
+  return [key, { id, v: Number(v) }];
+}));
 /** where kind/id lives for the current project → {kind, id, dir, file, source: "custom"|"catalog", version} or null.
  *  pin=true writes the lockfile entry the first time a catalog item is used (pass it when the item is really used). */
 export function resolve(kind, id, { pin = false, project = PROJECT } = {}) {
   const k = kindOf(kind);
   if (!ID_RE.test(String(id))) return null;
+  const as = asCatalog()[`${kind}/${id}`];     // golden check: this id renders from that catalog version, not the project's copy
+  if (as) { const dir = catalogDir(kind, as.id, as.v); return { kind, id, dir, file: path.join(dir, k.file), source: "catalog", version: as.v }; }
   if (project) {
     const d = customDir(project, kind, id);
     if (fs.existsSync(path.join(d, k.file))) return { kind, id, dir: d, file: path.join(d, k.file), source: "custom", version: null };
