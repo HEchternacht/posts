@@ -421,7 +421,7 @@ const Subtitles: React.FC<{ tl: Timeline; theme: Theme }> = ({ tl, theme }) => {
     <div style={{ position: "absolute", left: W * 0.06, right: W * 0.06, top: H * (portrait ? 0.79 : 0.84), display: "flex", justifyContent: "center" }}>
       <div style={{ ...box, textAlign: "center", fontFamily: sansFont, fontWeight: 800, fontSize: fs, lineHeight: 1.2,
         textWrap: "balance" as any,   // two even lines, never one dangling word
-        transform: `scale(${0.92 + 0.08 * pop})`, opacity: pop }}>
+        transform: `scale(${0.92 + 0.08 * pop})`, opacity: 0.7 + 0.3 * pop /* never faint: a frame at a cue start stays readable */ }}>
         {cue.words.map((w, i) => {
           const on = style === "karaoke" && frame >= w.from && frame < (cue.words[i + 1]?.from ?? cue.to);
           return (
