@@ -104,6 +104,19 @@ test("set scenes: place [x, y, w, h] is a fraction of the FRAME, not of the over
   assert.deepEqual(inFrame(sc.items.find((i) => i.id === "p").rect), [0.5, 0.04, 0.46, 0.3]);
 });
 
+test("script gap: is the silence after each line (#65)", async () => {
+  write("script.yaml", SCRIPT());
+  const a = (await prepare(handle(dir), { quiet: true })).timeline;
+  write("script.yaml", `gap: 0
+${SCRIPT()}`);
+  const b = (await prepare(handle(dir), { quiet: true })).timeline;
+  assert.equal(a.frames - b.frames, 2 * Math.round((await import("../../engine/core/config.mjs")).config().timing.gap * a.fps));
+  assert.ok(b.speech > 0 && b.speech === a.speech);
+  write("script.yaml", `gap: 5
+${SCRIPT()}`);
+  await assert.rejects(prepare(handle(dir), { quiet: true }), /gap: seconds of silence after each line, 0..2/);
+});
+
 test("sfx come from the catalog (pinned)", async () => {
   write("script.yaml", SCRIPT().replace("        who: ana\n", "        who: ana\n        sfx: boom\n"));
   const { timeline } = await prepare(handle(dir), { quiet: true });

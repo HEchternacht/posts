@@ -160,6 +160,7 @@ export function normalize(raw, dir, design = null, spec = null) {
     voice: { provider: "none", ...voice },
     language: raw.language ?? SP.language,                // a language version's script.yaml sets its own
     pace: raw.pace ?? cfg("output.pace"),
+    gap: Number(raw.gap ?? cfg("timing.gap")),           // seconds of silence after each line (posts.config.yaml timing.gap)
     subtitles,
     music,
     render: String(raw.render ?? D.look?.render ?? cfg("render.look")),   // pretty | plain (3D render look)
@@ -167,6 +168,7 @@ export function normalize(raw, dir, design = null, spec = null) {
     pronounce: raw.pronounce ?? {},
     scenes: [],
   };
+  if (!(script.gap >= 0 && script.gap <= 2)) err("top", `gap: seconds of silence after each line, 0..2 (got ${raw.gap})`);
   if (!raw.title && !D.title) warn("top", `no "title:" — using "Untitled"`);
   if (!Array.isArray(raw.scenes) || !raw.scenes.length) err("top", `"scenes:" must be a non-empty list`);
 

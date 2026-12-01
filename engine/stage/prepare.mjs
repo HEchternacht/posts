@@ -168,5 +168,8 @@ export function printTimeline(tl, log = console.log) {
       log(`  ${String(i + 1).padStart(2)} ${fmt(s.from + b.from, tl.fps)}  ${b.who ? `${b.who}: ` : ""}${b.say ? `"${b.say.length > 70 ? b.say.slice(0, 67) + "..." : b.say}"` : "(silent)"} ${acts.join(" ")}`);
     });
   }
-  log(`\ntotal ${(tl.frames / tl.fps).toFixed(1)}s, ${tl.scenes.length} scenes, ${tl.subtitles.cues.length} subtitle cues, ${tl.audio.length} voice clips`);
+  const total = tl.frames / tl.fps, rest = Math.max(0, total - (tl.speech ?? 0));
+  log(`\ntotal ${total.toFixed(1)}s = speech ${(tl.speech ?? 0).toFixed(1)}s + ${rest.toFixed(1)}s pauses / walk-ins / waits / scene ends, ${tl.scenes.length} scenes, ${tl.subtitles.cues.length} subtitle cues, ${tl.audio.length} voice clips`
+    + (tl.audio.length ? "" : " (speech ESTIMATED from the text — voice it for the real length)"));
+  if (rest > total * 0.3) log(`  shorter without cutting words: gap: 0.1 at the top of script.yaml (pause after each line), enter: none (no walk-in), smaller wait:`);
 }

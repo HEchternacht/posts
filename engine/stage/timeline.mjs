@@ -64,7 +64,7 @@ export function compile(script, speech) {
   };
   const plans = {};
   const maxChars = script.format === "landscape" ? 40 : 26;
-  let g = 0;
+  let g = 0, speechS = 0;
 
   script.scenes.forEach((sc) => {
     const where = `scene "${sc.id}"`;
@@ -90,6 +90,7 @@ export function compile(script, speech) {
       const bw = `${where} beat ${bi + 1}`;
       const sp = b.say ? speech.get(`${sc.index}:${bi}`) : null;
       const speechF = sp ? F(sp.duration) : 0;
+      speechS += sp ? sp.duration : 0;
       const start = t;
       let act = start;
       if (b.when && sp) {
@@ -98,7 +99,7 @@ export function compile(script, speech) {
         act = start + F(w?.start ?? 0);
       }
       if (people) act = Math.max(act, ready);
-      let end = start + (sp ? speechF + F(T.gap) : 0) + F(Number(b.wait ?? 0));
+      let end = start + (sp ? speechF + F(script.gap ?? T.gap) : 0) + F(Number(b.wait ?? 0));
       if (!sp && b.wait == null) {
         const v = b.show.find((i) => i.widget === "video" && i.props.volume > 0);   // a clip with sound: let it play out
         end = start + (v ? F(v.props.len) : F(T.minBeat));
@@ -317,6 +318,7 @@ export function compile(script, speech) {
     g += frames;
   });
   tl.frames = g;
+  tl.speech = Math.round(speechS * 10) / 10;   // seconds of spoken lines (the rest: pauses, walk-ins, waits, scene ends)
   return { timeline: tl, plans, assets: [...assets.entries()], warnings };
 }
 

@@ -24,6 +24,7 @@ design.yaml:
   Voices: node posts.mjs voices. Men: Davi Igor Vitor Otávio Marcelo. Women: Isadora Manuela-Lu Rafaela Débora Clarice Flávia.
   No props: here (props go per scene in script.yaml).
 
+script.yaml top: gap: 0.1 (silence after each line, default 0.25 s; lower = shorter video) · pace: 1.1 (faster speech).
 script.yaml scenes (play in order, hard cuts):
 - title: "Text" (+ subtitle:): a title card.
 - set: <set id>: a 3D place. cast: [ana, beto] or {ana: left, beto: counter} (marks, item ids, [x, y]).

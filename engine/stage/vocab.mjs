@@ -14,7 +14,7 @@ export const SHOTS = ["wide", "two", "medium", "close", "over", "push", "pullbac
 export const SIDES = ["left", "right", "none"];
 export const CAMERA_WORDS = ["wide", "board", "teacher", "push", "card"];
 export const FORMATS = { portrait: [1080, 1920], landscape: [1920, 1080], square: [1080, 1080] };
-export const TOP_KEYS = ["title", "format", "fps", "voice", "pace", "subtitles", "music", "theme", "pronounce", "scenes", "language"];
+export const TOP_KEYS = ["title", "format", "fps", "voice", "pace", "subtitles", "music", "theme", "pronounce", "scenes", "language", "gap"];
 
 // widget: main key -> how the main value maps into props. `props` = optional extra keys.
 export const BUILTIN_WIDGETS = {
