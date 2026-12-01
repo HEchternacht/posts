@@ -120,3 +120,9 @@ test("window mode: subagent manuals go to files, the inline --agents JSON stays 
   assert.deepEqual(out.checker.tools, ["Read"]);
   assert.match(out.stager.prompt, /director-build\.stager\.manual\.md\. Read that whole file first/);
 });
+
+test("a child claude gets none of the parent Claude Code session vars (else: no transcript saved)", async () => {
+  const { PARENT_VARS } = await import("../../engine/agents/claude.mjs");
+  for (const k of ["CLAUDECODE", "CLAUDE_CODE_CHILD_SESSION", "CLAUDE_CODE_CHILD_NOTES_DIR", "CLAUDE_CODE_SESSION_ID", "CLAUDE_CODE_MESSAGING_TOKEN", "CLAUDE_CODE_BRIDGE_SESSION_ID", "CLAUDE_PID", "AI_AGENT"]) assert.ok(PARENT_VARS.test(k), k);
+  for (const k of ["CLAUDE_CODE_ALWAYS_SHOW_THINKING", "PATH", "GRADIUM_API_KEY"]) assert.ok(!PARENT_VARS.test(k), k);
+});

@@ -78,7 +78,9 @@ export function showEvent(e, log) {
 }
 
 // a Claude Code that launched posts leaves session vars: a child claude would then not save its session
-const CLEAN_ENV = () => Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(CLAUDECODE|CLAUDE_CODE_ENTRYPOINT|CLAUDE_CODE_SSE|CLAUDE_PID|CLAUDE_EFFORT|AI_AGENT)/i.test(k)));
+// ("Transcript saving is off — inherited CLAUDE_CODE_CHILD_SESSION marker") and could reach the parent's messaging socket
+export const PARENT_VARS = /^(CLAUDECODE|CLAUDE_CODE_(ENTRYPOINT|SSE|CHILD_|BRIDGE_|MESSAGING_|SESSION_)|CLAUDE_PID|CLAUDE_EFFORT|AI_AGENT)/i;
+const CLEAN_ENV = () => Object.fromEntries(Object.entries(process.env).filter(([k]) => !PARENT_VARS.test(k)));
 
 /**
  * run one AI task.
