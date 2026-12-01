@@ -38,6 +38,7 @@ export function projectOf(dir) {
       out[k] = v ?? config().spec[k];
     }
     const [w, h] = FORMATS[out.format];
+    if (d !== dir && path.basename(path.dirname(dir)) === "lang") { out.language = path.basename(dir); out.languages = []; }     // lang/<l>/: the same spec, spoken in <l>
     return { name: path.basename(d), dir: d, mode: y.mode ?? config().spec.mode, spec: { ...out, width: w, height: h } };
   }
   const c = config().spec, [w, h] = FORMATS[c.format];

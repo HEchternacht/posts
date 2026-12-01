@@ -2,13 +2,17 @@
 // translated script.yaml + design.yaml (voices mapped to the language) + research.yaml pointing at ../../media).
 // Only human-readable strings go to the AI (as JSON, ids/files/colors/enums never leave), so the structure can't break.
 // Idempotent: a version is rebuilt only when the source strings, the language or the timing change (translation.json).
+// v2: the languages come from the VIDEO SPEC (spec.language → spec.languages); the prompt is agents/translator.md (+ the VIDEO SPEC);
+// a "fit" version renders its OWN 3D plates (v1 shared the source's through a junction and overwrote them: lip sync differs per language).
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import YAML from "yaml";
-import { askText, parseModel, subModel } from "../agents/claude.mjs";
+import { ask } from "../agents/claude.mjs";
+import { manual, fill } from "../agents/prompt.mjs";
+import { projectOf, specBlock } from "../pipeline/spec.mjs";
 import { cfg, rulesFor } from "../core/config.mjs";
-import { DEFAULT_LANGS, LANGS, TIMINGS, mapVoice } from "./langs.mjs";
+import { LANGS, TIMINGS, mapVoice } from "./langs.mjs";
 import { customVoices } from "../voice/phonon.mjs";
 import { speechLength } from "../voice/index.mjs";
 
@@ -30,13 +34,10 @@ const setIn = (o, at, v) => { let x = o; for (const k of at.slice(0, -1)) x = x[
 const sha = (s) => crypto.createHash("sha256").update(s).digest("hex").slice(0, 12);
 const readY = (f) => (fs.existsSync(f) ? YAML.parse(fs.readFileSync(f, "utf8")) ?? {} : {});
 
-/** design.yaml languages + timing (with defaults), and the source language */
+/** the VIDEO SPEC languages (spoken language → versions) + timing (design.yaml timing:, else output.timing) */
 export function langPlan(dir) {
-  const d = readY(path.join(dir, "design.yaml")), s = readY(path.join(dir, "script.yaml"));
-  const source = String(s.language ?? d.language ?? "pt").slice(0, 2);
-  // Settings (output.languages) is the master list; a design.yaml languages: can only narrow it, never add
-  const allowed = (cfg("output.languages") ?? DEFAULT_LANGS).map((l) => String(l).slice(0, 2));
-  const langs = d.languages ? d.languages.map((l) => String(l).slice(0, 2)).filter((l) => allowed.includes(l)) : allowed;
+  const d = readY(path.join(dir, "design.yaml")), { spec } = projectOf(dir);
+  const source = spec.language, langs = spec.languages.map((l) => String(l).slice(0, 2));
   const timing = d.timing ?? cfg("output.timing");
   if (!TIMINGS.includes(timing)) throw new Error(`design.yaml timing must be ${TIMINGS.join(" or ")} (got "${timing}")`);
   for (const l of langs) if (!LANGS[l]) throw new Error(`design.yaml languages: "${l}" is not supported — use ${Object.keys(LANGS).join(", ")}`);
@@ -45,13 +46,13 @@ export function langPlan(dir) {
 export const versionDir = (dir, lang) => path.join(dir, "lang", lang);
 export const versionScript = (dir, lang) => path.join(versionDir(dir, lang), "script.yaml");
 
-const PROMPT = (from, to, title, items, fit) => `Translate the strings of a short explainer video from ${LANGS[from]} to ${LANGS[to]}.
-Video: "${title}". These are spoken lines (say), on-screen titles, captions and labels.
-Rules: natural, spoken ${LANGS[to]} for a general audience; keep names, numbers and the tone; numbers written in words stay in words;
-keep every key; translate ONLY the values.${fit ? ` Spoken lines must take about the same time to say as the original (similar length) — rephrase shorter if needed.` : ""}${rulesFor("translate")}
-Reply with ONLY the JSON object, no markdown.
-
-${JSON.stringify(Object.fromEntries(items.map(([, t], i) => [`s${i}`, t])), null, 1)}`;
+/** the translator's prompt: VIDEO SPEC + agents/translator.md (body + PHASE translate) + rules.translate */
+export function translatePrompt(project, from, to, title, items, fit) {
+  const m = manual("translator");
+  const task = fill(m.phases.translate, { title, from: LANGS[from], to: LANGS[to], items: JSON.stringify(Object.fromEntries(items.map(([, t], i) => [`s${i}`, t])), null, 1),
+    fit: fit ? "Spoken lines must take about the same time to say as the original (similar length): rephrase shorter if needed.\n" : "" });
+  return [specBlock(project), m.body, task, rulesFor("translate").trim()].filter(Boolean).join("\n\n");
+}
 
 function parseReply(txt, n) {
   const m = String(txt).match(/\{[\s\S]*\}/);
@@ -66,7 +67,7 @@ function parseReply(txt, n) {
  * Build/refresh every language version of project dir. Needs the source voice (build/voice.json) for timing "fit".
  * @returns {Promise<{lang, dir, rebuilt}[]>}
  */
-export async function makeVersions(dir, { log = (s) => process.stdout.write(s), model } = {}) {
+export async function makeVersions(dir, { log = (s) => process.stdout.write(s), ai = ask } = {}) {
   const { source, targets, timing } = langPlan(dir);
   const script = readY(path.join(dir, "script.yaml")), design = readY(path.join(dir, "design.yaml")), research = readY(path.join(dir, "research.yaml"));
   const items = [
@@ -74,7 +75,7 @@ export async function makeVersions(dir, { log = (s) => process.stdout.write(s), 
     ...(isText(design.title) ? [[["design", "title"], design.title]] : []),
     ...Object.entries(research.media ?? {}).flatMap(([id, m]) => (isText(m.credit) ? [[["research", "media", id, "credit"], m.credit]] : [])),
   ];
-  const custom = customVoices();
+  const custom = customVoices(), project = path.basename(dir), tm = manual("translator").meta;
   const out = [];
   for (const lang of targets) {
     const vdir = versionDir(dir, lang);
@@ -85,9 +86,9 @@ export async function makeVersions(dir, { log = (s) => process.stdout.write(s), 
     let tr = prev?.hash === hash ? prev.strings : null;
     if (!tr) {
       log(`translate: ${items.length} strings ${source} → ${lang}${timing === "fit" ? " (fit to the source timing)" : ""}\n`);
-      const prompt = PROMPT(source, lang, design.title ?? path.basename(dir), items, timing === "fit");
+      const prompt = translatePrompt(project, source, lang, design.title ?? project, items, timing === "fit");
       for (let t = 1; ; t++) {
-        try { tr = parseReply(await askText(model ? parseModel(model) : subModel(cfg("ai.translate_model")), prompt + (t > 1 ? "\n(Your last reply was not valid JSON with every key. Reply with the JSON object only.)" : ""), { log, dir, name: `translate-${lang}` }), items.length); break; }
+        try { tr = parseReply(await ai({ project, task: `translate-${lang}`, role: "translator", model: tm.model, effort: tm.effort, tools: ["Read"], log, prompt: prompt + (t > 1 ? "\n(Your last reply was not valid JSON with every key. Reply with the JSON object only.)" : "") }), items.length); break; }
         catch (e) { if (t >= 2) throw new Error(`translate ${lang}: ${e.message}`); log(`  ${e.message} — asking again\n`); }
       }
     }
@@ -96,9 +97,9 @@ export async function makeVersions(dir, { log = (s) => process.stdout.write(s), 
     // script: the language, no pt pronunciation dictionary
     doc.script.language = lang;
     delete doc.script.pronounce;
-    // design: same look; voices mapped to the language; this folder makes only its own language
+    // design: same look; voices mapped to the language (the language itself comes from the folder: projectOf lang/<l>)
     const d = doc.design;
-    d.language = lang; d.languages = [lang]; delete d.timing;
+    delete d.language; delete d.languages; delete d.timing;
     if (d.voice?.speaker) d.voice.speaker = mapVoice(d.voice.speaker, lang, custom);
     for (const c of Object.values(d.cast ?? {})) if (c.voice) c.voice = mapVoice(c.voice, lang, custom);
     // research: media stay in the source project
@@ -110,7 +111,7 @@ export async function makeVersions(dir, { log = (s) => process.stdout.write(s), 
     write(path.join(vdir, "design.yaml"), d);
     write(path.join(vdir, "research.yaml"), doc.research);
     if (!tr || prev?.hash !== hash) fs.writeFileSync(tf, JSON.stringify({ hash, from: source, to: lang, timing, strings: tr }, null, 1));
-    // timing "fit": each line gets the source's speech length; the 3D renders of the source are shared
+    // timing "fit": each line gets the source's speech length (own 3D plates: the lip sync is this language's)
     const fitF = path.join(vdir, "fit.json");
     if (timing === "fit") {
       const vj = path.join(dir, "build", "voice.json");
@@ -120,15 +121,8 @@ export async function makeVersions(dir, { log = (s) => process.stdout.write(s), 
         return [l.key, +(/\.wav$/i.test(l.file) ? Math.min(l.duration, speechLength(f)) : l.duration).toFixed(3)];
       }));
       fs.writeFileSync(fitF, JSON.stringify(fit));
-      for (const sub of ["shots", "shots-draft"]) {
-        const link = path.join(vdir, "build", sub), target = path.join(dir, "build", sub);
-        fs.mkdirSync(target, { recursive: true }); fs.mkdirSync(path.dirname(link), { recursive: true });
-        if (!fs.existsSync(link)) fs.symlinkSync(target, link, "junction");
-      }
-    } else if (fs.existsSync(fitF)) {
-      fs.rmSync(fitF);
-      for (const sub of ["shots", "shots-draft"]) { const link = path.join(vdir, "build", sub); try { if (fs.lstatSync(link).isSymbolicLink()) fs.unlinkSync(link); } catch {} }
-    }
+    } else if (fs.existsSync(fitF)) fs.rmSync(fitF);
+    for (const sub of ["shots", "shots-draft"]) { const link = path.join(vdir, "build", sub); try { if (fs.lstatSync(link).isSymbolicLink()) fs.unlinkSync(link); } catch {} }     // a v1 junction
     out.push({ lang, dir: vdir, rebuilt: prev?.hash !== hash });
   }
   return out;

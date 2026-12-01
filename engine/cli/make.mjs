@@ -9,8 +9,18 @@ import { handle, loadVoiceFix, prepare, printTimeline, saveVoiceFix, screenProbl
 import { providers, spoken, voiceLines } from "../voice/index.mjs";
 import { PHONON_VOICES, customVoices } from "../voice/phonon.mjs";
 import { VOICES } from "../stage/langs.mjs";
-import { archiveFinal, loadTakes, pick, renderTake, sheet, stageFinal, still, takeAll, takeStates } from "../render/takes.mjs";
+import { archiveFinal, langDirs, loadTakes, pick, renderTake, sheet, stageFinal, still, takeAll, takeStates } from "../render/takes.mjs";
+import { makeVersions } from "../stage/translate.mjs";
 import { offload } from "../core/storage.mjs";
+
+/** each language version's final, next to the source's as out/<p>.<l>[.draft].mp4 + .srt (archiveFinal keeps them in vN) */
+async function langFinals(p, { draft }) {
+  for (const d of langDirs(p.dir)) {
+    if (!fs.existsSync(path.join(d, "script.yaml"))) continue;
+    const l = path.basename(d), r = await stageFinal(handle(d), { draft });
+    for (const ext of [".mp4", ".srt"]) fs.copyFileSync(r.out.replace(/\.mp4$/, ext), path.join(p.out, `${p.name}.${l}${draft ? ".draft" : ""}${ext}`));
+  }
+}
 
 export function target(pos, f) {
   if (f.dir) return handle(path.resolve(String(f.dir)));
@@ -200,10 +210,22 @@ export const commands = {
     async run(pos, f) {
       const p = target(pos, f), draft = !!f.draft;
       await stageFinal(p, { draft });
+      await langFinals(p, { draft });
       archiveFinal(p, { draft, note: typeof f.note === "string" ? f.note : "" });
       if (!draft && cfg("storage.policy") === "cloud") {
         const r = offload(p.dir, { log: (s) => process.stdout.write(s) });
         console.log(r.moved.length ? `storage: ${(r.bytes / 1e6).toFixed(0)} MB moved to the cloud` : "storage: nothing to move");
+      }
+    },
+  },
+  lang: {
+    projectArg: true,
+    help: "lang <p> [--full]   the language versions of the VIDEO SPEC (spec.languages): translate (only what changed) → takes of each, in lang/<l>/",
+    async run(pos, f) {
+      const p = target(pos, f);
+      for (const v of await makeVersions(p.dir)) {
+        console.log(`── ${v.lang}: ${v.rebuilt ? "translated" : "translation unchanged"} → ${rel(v.dir)}`);
+        await takeAll(handle(v.dir), { draft: !f.full });
       }
     },
   },

@@ -107,7 +107,14 @@ export async function runPipeline(p, job = {}, deps = {}) {
       await agent(task, phaseText(p, "build-check", { error: c.out.slice(-3000) }));
     }
   };
-  const takes = async (task) => { const t = await posts(log, "take", p, "all"); if (!t.ok) throw new Error(`${task}: takes failed:\n${t.out.slice(-3000)}`); };
+  const takes = async (task) => {
+    const t = await posts(log, "take", p, "all");
+    if (!t.ok) throw new Error(`${task}: takes failed:\n${t.out.slice(-3000)}`);
+    if (spec(p).languages.length) {     // the VIDEO SPEC versions: translate what changed, then their takes (QA looks at them too)
+      const l = await posts(log, "lang", p);
+      if (!l.ok) throw new Error(`${task}: language versions failed:\n${l.out.slice(-3000)}`);
+    }
+  };
   /** a change note on the takes (fix command, or a pre-final "change" answer): fresh build conversation → check → takes → qa/final again */
   const fix = async (note) => {
     setPhase("build"); pickModel();
