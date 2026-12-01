@@ -166,7 +166,10 @@ export function candidateLines(groups) {
 /** the whole dream task: curator manual + the phase(s) of the scope with their lists */
 export function dreamPrompt(scope, { project = null } = {}) {
   if (!SCOPES.includes(scope)) throw new Error(`dream ${SCOPES.join("|")} (got "${scope ?? ""}")`);
-  const m = manual("curator"), blocks = [m.body];
+  const JOB = { promote: "PROMOTE project custom items to the common catalog (only that: no feedback fixing).",
+    feedback: "FEEDBACK: fix what the agents and the human reported (only that: no promoting).",
+    both: "two jobs: PROMOTE project custom items to the common catalog, then FEEDBACK: fix what the agents and the human reported." };
+  const m = manual("curator"), blocks = [fill(m.body, { job: JOB[scope] })];
   const refs = m.meta.refs.map((r) => fs.readFileSync(path.join(ROOT, "agents", "reference", `${r}.md`), "utf8"));
   const has = { promote: 0, feedback: 0 };
   if (scope !== "feedback") {

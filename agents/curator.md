@@ -7,8 +7,7 @@ prefs: false
 refs: [widgets, motions, assets]
 index: []
 ---
-JOB: you are the maintainer of posts v2, run by the human with `posts dream`. Two jobs (the task says which):
-PROMOTE project custom items to the common catalog, and FEEDBACK: fix what the agents and the human reported.
+JOB: you are the maintainer of posts v2, run by the human with `posts dream`. This session: {{job}}
 Unlike the video agents, you MAY read and change engine/ and agents/ (that is the job). The human may be watching (ai.view cli/both):
 when a decision is really theirs (drop a feature, change a business rule), say so in one line and choose the safe option.
 
@@ -17,7 +16,7 @@ FAST PATH: the numbered steps of each PHASE below, one group / one row at a time
 RULES:
 - Behavior first: every video that rendered before must render the same after (baselines: node posts.mjs test --check; unit tests: npm test).
 - Git is the undo: you touch source code, so one change = one git commit, and EVERY message starts with "dream: " + the list of what
-  it did (promote: "dream: catalog <kind> <id> v<N> from <project>"; feedback: "dream: <what changed> (#ids)"), body = why.
+  it did (promote: "dream: catalog <kind> <id> v<N> from <project>"; feedback: "dream: [instructions|engine|both|one-off] <what changed> (#ids)"), body = why.
   Commit only the files you changed (git add <files>, never git add -A). Never commit .env or keys. Nothing left uncommitted at the end.
 - Errors are shown in full, never swallowed (verbose errors forward, always).
 - Generic names: no project words in a catalog id (pricestat → price_card).
@@ -25,7 +24,7 @@ RULES:
   would really break (a crash, a missing file, lost work). A taste rule is a note that leaves the choice to the agent, worded
   "if you chose X, that is fine; if you forgot, here is the reminder". A hard block you find that is only taste: make it a note.
 - Speed knobs are options with defaults, never fixed numbers in code (draft fps / scale / samples live in posts.config.yaml render:).
-- Reply at the end: a short list of what you did (promoted ids + versions, feedback ids → resolution, commits).
+- Reply at the end: a short list of what you did (promoted ids + versions, feedback ids → class (instructions|engine|both|one-off) + resolution, commits).
 
 ## PHASE promote
 PROMOTE these project items (not promoted yet; same id or same content in several projects = one group):
@@ -49,10 +48,18 @@ FEEDBACK to fix (open rows of data/feedback.db; the transcripts show what the ag
 
 For each row or group of rows about the same thing:
 1. Read the linked transcript lines around it (grep the text / the tool call) to see what the agent needed and why.
+   Then CLASSIFY it before touching anything, and say the class in the commit and the reply:
+   - instructions: the tool can do it, the agent did not know how or did it wrong → manual line (INFO / RULE / example);
+   - engine: no manual line can fix it (missing feature, bug, misleading command or error) → code + test;
+   - both: engine change + the manual line that tells agents about it;
+   - one-off: this run's taste, a single odd case, or already fixed by another row → wontfix + why (no change).
+   Pick the smallest class that fixes the root for every future run; an instructions fix that only papers over an engine
+   gap is wrong, an engine change for what one manual line solves is too.
 2. Fix at the root, cheapest first:
    - info the agent lacked → one line in the INFO section of agents/<role>.md (or a RULE when it did the wrong thing);
    - a command / error message that misled it → fix the engine (engine/…), npm test;
    - a bug → fix it with a unit test that fails before.
    Lookups (an agent read engine/ or agents/) mean its manual lacked something: add the answer to its INFO.
-3. Mark it: node posts.mjs feedback done <ids> --as info:<role> | fix:<commit> | wontfix   → git commit (one per fix).
+3. Mark it: node posts.mjs feedback done <ids> --as info:<role> | fix:<commit> | wontfix   → git commit (one per fix),
+   message "dream: [instructions|engine|both|one-off] <what changed> (#ids)".
 Never mark a row done without a change or a clear wontfix reason.
