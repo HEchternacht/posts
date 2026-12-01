@@ -5,7 +5,7 @@ import path from "node:path";
 import { cfg } from "../core/config.mjs";
 import { ROOT, existingProject, rel } from "../core/paths.mjs";
 import { ScriptError, loadScript } from "../stage/script.mjs";
-import { handle, loadVoiceFix, prepare, printTimeline, saveVoiceFix, screenProblems } from "../stage/prepare.mjs";
+import { handle, loadVoiceFix, prepare, printTimeline, saveVoiceFix, screenProblems, unusedMedia, unusedNote } from "../stage/prepare.mjs";
 import { providers, spoken, voiceLines } from "../voice/index.mjs";
 import { PHONON_VOICES, customVoices } from "../voice/phonon.mjs";
 import { VOICES } from "../stage/langs.mjs";
@@ -29,10 +29,12 @@ export function target(pos, f) {
 }
 const words = (pos, f) => (f.dir ? pos : pos.slice(1));
 
-/** check = the script is valid AND the video would show what it should (research media used, no empty 3D wall, length in spec) */
+/** check = the script is valid AND the video would show what it should (no empty 3D wall, length in spec); unused media = a note */
 export async function check(p, { log = console.log } = {}) {
   const c = await prepare(p);
   printTimeline(c.timeline, log);
+  const unused = unusedMedia(p);
+  if (unused.length) log(`note: ${unusedNote(p, unused)}`);
   const bad = screenProblems(p, c.timeline);
   if (bad.length) throw new ScriptError(`the script runs, but the video would not show what it should:\n${bad.map((x) => `  - ${x}`).join("\n")}`);
   return c;

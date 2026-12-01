@@ -213,6 +213,22 @@ export function setMediaEntry(dir, id, entry) {
   fs.writeFileSync(f, doc.toString({ lineWidth: 0 }));
 }
 
+/** remove a media: entry (comments kept) and its file under media/ (unless another entry uses it). Refuses while the script shows it. */
+export function dropMedia(dir, id) {
+  const f = researchFile(dir), m = loadResearch(dir).media[id];
+  if (!m) throw new ResearchError(`no media "${id}" in ${path.basename(dir)}/research.yaml (media: ${Object.keys(loadResearch(dir).media).join(", ") || "none"})`);
+  const uses = ["script.yaml", "design.yaml"].filter((n) => fs.existsSync(path.join(dir, n)) && new RegExp(`[:\\[,{\\s-]\\s*["']?${id}["']?\\s*(?=[,}\\]#\\r\\n]|$)`, "m").test(fs.readFileSync(path.join(dir, n), "utf8")));
+  if (uses.length) throw new ResearchError(`"${id}" is still shown in ${uses.join(" and ")} — take it out of the script first`);
+  const doc = YAML.parseDocument(fs.readFileSync(f, "utf8"));
+  doc.get("media").delete(id);
+  fs.writeFileSync(f, doc.toString({ lineWidth: 0 }));
+  const file = path.resolve(dir, String(m.file ?? ""));
+  const shared = Object.values(loadResearch(dir).media).some((x) => path.resolve(dir, String(x.file ?? "")) === file);
+  const removed = m.file && file.startsWith(path.join(dir, "media")) && !shared && fs.existsSync(file);
+  if (removed) fs.rmSync(file);
+  return { id, file: removed ? path.relative(dir, file).split(path.sep).join("/") : null };
+}
+
 /** copy <project>:<id> into this project's media/ + research.yaml */
 export function reuseMedia(projectsDir, dir, ref, newId) {
   const [proj, id] = String(ref).split(":");

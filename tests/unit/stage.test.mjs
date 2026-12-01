@@ -8,7 +8,8 @@ import { cli, tempProject, cleanup } from "./helpers.mjs";
 import { PROJECTS, ROOT } from "../../engine/core/paths.mjs";
 import { setProject } from "../../engine/catalog/catalog.mjs";
 import { setSpec } from "../../engine/pipeline/spec.mjs";
-import { handle, prepare, screenProblems } from "../../engine/stage/prepare.mjs";
+import { handle, prepare, screenProblems, unusedMedia, unusedNote } from "../../engine/stage/prepare.mjs";
+import { dropMedia } from "../../engine/media/research.mjs";
 
 after(cleanup);
 const P = tempProject();
@@ -110,9 +111,19 @@ test("check: length outside the spec, and media shown through any key counts as 
   fs.mkdirSync(path.join(dir, "media"), { recursive: true });
   fs.copyFileSync(path.join(ROOT, "tests", "baselines", "_baseline_media", "media", fs.readdirSync(path.join(ROOT, "tests/baselines/_baseline_media/media")).find((f) => /\.(png|jpe?g)$/i.test(f))), path.join(dir, "media", "foto.jpg"));
   write("research.yaml", "notes: x\nmedia:\n  foto: { file: media/foto.jpg, credit: teste }\n");
-  assert.match(screenProblems(p, timeline).join("\n"), /research media never shown: foto/);
+  assert.deepEqual(screenProblems(handle(dir), timeline), [], "an unused picture never fails check");
+  assert.deepEqual(unusedMedia(p), ["foto"]);
+  assert.match(unusedNote(p, ["foto"]), /If you chose not to use them, that is fine .*media drop .*If you forgot them, here is the reminder/);
   write("script.yaml", SCRIPT().replace("example_count: 42", "example_count: 42, photo: foto"));
-  assert.deepEqual(screenProblems(handle(dir), timeline), [], "photo: foto counts as shown");
+  assert.deepEqual(unusedMedia(handle(dir)), [], "photo: foto counts as shown");
+  assert.throws(() => dropMedia(dir, "foto"), /"foto" is still shown in script\.yaml/);
+  write("script.yaml", SCRIPT());
+  write("research.yaml", "notes: x\nmedia:\n  # the photo\n  foto: { file: media/foto.jpg, credit: teste }\n  other: { file: media/other.jpg }\n");
+  assert.deepEqual(dropMedia(dir, "foto"), { id: "foto", file: "media/foto.jpg" });
+  assert.ok(!fs.existsSync(path.join(dir, "media", "foto.jpg")));
+  const y = fs.readFileSync(path.join(dir, "research.yaml"), "utf8");
+  assert.ok(!/foto/.test(y.replace("# the photo", "")) && /other:/.test(y), y);
+  assert.throws(() => dropMedia(dir, "nope"), /no media "nope" in .*research.yaml/);
 });
 
 test("props color: repaints the prop's main colour (v1 only swapped #c0392b)", async () => {

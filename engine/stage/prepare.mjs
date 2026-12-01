@@ -85,15 +85,20 @@ export async function prepare(p, { overrides = {}, quiet = false } = {}) {
   return { script, lines, res, ...c };
 }
 
-/** what a viewer would miss, and the VIDEO SPEC length. A list of problems (check fails on any). */
-export const BLANK_MAX_S = 3;
-export function screenProblems(p, tl) {
-  const out = [], R = loadResearch(p.dir);
+/** the downloaded pictures / clips (research.yaml media:) that script.yaml and design.yaml never show. Not an error: a reminder. */
+export function unusedMedia(p) {
+  const R = loadResearch(p.dir);
   const text = ["script.yaml", "design.yaml"].map((f) => (fs.existsSync(path.join(p.dir, f)) ? fs.readFileSync(path.join(p.dir, f), "utf8") : "")).join("\n");
   // a media id counts as shown when it is the VALUE of any key (image:, video:, media:, photo:, logo:, inset:, screen:, poster:, {id: x} …) or a list item
   const shown = (id) => new RegExp(`(?:[:\\[,]|^\\s*-)\\s*["']?${id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}["']?\\s*(?=[,}\\]#\\r\\n]|$)`, "m").test(text);
-  const unused = Object.entries(R.media).filter(([id, m]) => /\.(png|jpe?g|webp|gif|mp4|webm|mov|mkv)$/i.test(String(m.file)) && !shown(id)).map(([id]) => id);
-  if (unused.length) out.push(`research media never shown: ${unused.join(", ")} — show each where it fits (a beat's show: { image: <id> } over a 3D place, or a "- media: <id>" scene), or delete it from research.yaml if it does not belong`);
+  return Object.entries(R.media).filter(([id, m]) => /\.(png|jpe?g|webp|gif|mp4|webm|mov|mkv)$/i.test(String(m.file)) && !shown(id)).map(([id]) => id);
+}
+export const unusedNote = (p, ids) => `downloaded but not shown: ${ids.join(", ")}. If you chose not to use them, that is fine (tidy up: node posts.mjs media drop ${p.name} <id>). If you forgot them, here is the reminder: show each only where it matches what is said (show: { image: <id> } in a beat, or a "- media: <id>" scene). Never put a picture on a line it has nothing to do with.`;
+
+/** what a viewer would miss, and the VIDEO SPEC length. A list of problems (check fails on any). */
+export const BLANK_MAX_S = 3;
+export function screenProblems(p, tl) {
+  const out = [];
   for (const s of tl.scenes.filter((x) => x.kind === "set")) {   // a 3D place with no picture / fact / chart on screen = an empty wall
     const on = s.items.map((i) => [i.from, i.to ?? s.frames]).sort((a, b) => a[0] - b[0]);
     let t = 0, gap = [0, 0];

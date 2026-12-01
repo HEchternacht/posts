@@ -5,7 +5,7 @@ import path from "node:path";
 import { PROJECTS, existingProject, rel } from "../core/paths.mjs";
 import { setProject } from "../catalog/catalog.mjs";
 import { SOURCES, KINDS, download, find } from "../media/sources.mjs";
-import { fetchMedia, loadResearch, researchSummary, reuseMedia, searchMedia, setMediaEntry } from "../media/research.mjs";
+import { dropMedia, fetchMedia, loadResearch, researchSummary, reuseMedia, searchMedia, setMediaEntry } from "../media/research.mjs";
 import { addUserAsset, usage } from "../media/userlib.mjs";
 import { FX, SFX, SOUND, buildSfx, sfxIds } from "../media/effects.mjs";
 import { buildAsset } from "../catalog/library.mjs";
@@ -15,6 +15,7 @@ const USAGE = `media find <${KINDS.filter((k) => k !== "voice").join("|")}> <eng
   media grab <n> --id <id> --project <p> [--desc "…"]     a find result → projects/<p>/media + research.yaml (with its credit)
   media fetch <p> <url> --id <id> [--from s --to s] --credit "who made it"   a direct file, or a video page (yt-dlp)
   media reuse <p> <other project>:<id> [--id new]          a file another project already has
+  media drop <p> <id>                                      a picture/clip you decided not to use: its research.yaml entry + file
   media list [words]                                       media every project has (for reuse)
   media show <p>                                           this project's research.yaml media
   media add <file> [--project p] [--id x] [--kind k] [--desc "…"] [--credit "…"] [--license "…"]
@@ -73,6 +74,13 @@ export const commands = {
           const dir = project(p);
           const e = reuseMedia(PROJECTS, dir, ref, f.id ?? undefined);
           console.log(`✓ ${e.id} -> projects/${p}/${e.file} (research.yaml)`);
+          return;
+        }
+        case "drop": {
+          const [p, id] = rest;
+          if (!p || !id) throw new Error("usage: media drop <p> <id>");
+          const r = dropMedia(project(p), id);
+          console.log(`✓ dropped ${id}${r.file ? ` (+ ${r.file})` : ""} from ${p}/research.yaml`);
           return;
         }
         case "list": {
