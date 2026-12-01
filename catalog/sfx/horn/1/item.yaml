@@ -1,0 +1,11 @@
+name: horn
+description: a car horn honk
+tags:
+  - car
+  - horn
+  - honk
+  - traffic
+file: sound.wav
+seconds: 0.6
+generated: true
+license: generated (ffmpeg lavfi), free

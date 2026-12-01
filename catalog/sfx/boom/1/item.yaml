@@ -1,0 +1,11 @@
+name: boom
+description: a deep explosion with a long rumble
+tags:
+  - explosion
+  - blast
+  - bomb
+  - rumble
+file: sound.wav
+seconds: 3.5
+generated: true
+license: generated (ffmpeg lavfi), free

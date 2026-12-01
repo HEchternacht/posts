@@ -1,0 +1,9 @@
+# stool — posts asset library. Docs: create_asset.md
+name: "Bar stool"
+tags: [stool, banqueta, bar, seat, cafe]
+description: "Tall round bar stool"
+parts:
+  - { shape: cylinder, size: [0.38, 0.06], at: [0, 0, 0.75], color: "#7b2d26", segs: 10 }
+  - { shape: cylinder, size: [0.05, 0.72], at: [0, 0, 0.36], color: metal }
+  - { shape: torus, size: [0.32, 0.32, 0.025], at: [0, 0, 0.3], color: metal }
+  - { shape: cylinder, size: [0.4, 0.03], color: metal, segs: 10 }

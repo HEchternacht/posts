@@ -1,0 +1,13 @@
+# pigeon — posts asset library. Docs: create_asset.md
+name: "Pigeon"
+tags: [pigeon, pombo, bird, passaro, pássaro, ave, city, cidade, window sill, janela, animal, mover]
+description: "Low-poly grey city pigeon 30 cm long, 25 cm tall, faces -y; stands at z=0 (put it on a sill / a head)"
+parts:
+  - { shape: sphere, size: [0.13, 0.22, 0.13], at: [0, 0.02, 0.11], color: "#8a9099", segs: 10 }
+  - { shape: sphere, size: [0.1, 0.1, 0.09], at: [0, -0.06, 0.15], color: "#5e7d74", segs: 10 }
+  - { shape: sphere, size: [0.075], at: [0, -0.1, 0.21], color: "#6d7380", segs: 10 }
+  - { shape: cone, size: [0.022, 0.04], at: [0, -0.15, 0.205], rot: [90, 0, 0], color: "#2d2d2d", segs: 6 }
+  - { shape: sphere, size: [0.016], at: [0.03, -0.125, 0.225], color: "#ff7b1c", mirror: x, segs: 6 }
+  - { shape: box, size: [0.16, 0.1, 0.02], at: [0, 0.15, 0.1], rot: [-15, 0, 0], color: "#4b4f57" }
+  - { shape: box, size: [0.025, 0.16, 0.07], at: [0.066, 0.04, 0.12], color: "#6d7380", mirror: x }
+  - { shape: cylinder, size: [0.012, 0.05], at: [0.03, 0, 0.025], color: "#d9605a", mirror: x, segs: 6 }

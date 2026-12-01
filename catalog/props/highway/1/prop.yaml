@@ -1,0 +1,12 @@
+# highway — posts asset library. Docs: create_asset.md
+name: "Highway"
+tags: [highway, rodovia, estrada, road, avenida, asphalt, lanes, faixas, traffic, transito]
+description: "Wide 4-lane road 60 m long along x, 10 m deep (y -3.5..6.5 when placed at y 1.5): dashed lane lines + edge lines"
+parts:
+  - { shape: box, size: [60, 10, 0.04], at: [0, 0, 0.02], color: asphalt, rough: 0.95 }
+  - { shape: box, size: [1.6, 0.14, 0.01], at: [-29, -1.7, 0.045], array: { count: 20, step: [3, 0, 0] }, color: "#f2efe4" }
+  - { shape: box, size: [1.6, 0.14, 0.01], at: [-29, 0.0, 0.045], array: { count: 20, step: [3, 0, 0] }, color: "#f2efe4" }
+  - { shape: box, size: [60, 0.18, 0.01], at: [0, 1.75, 0.045], color: "#f6c945" }
+  - { shape: box, size: [1.6, 0.14, 0.01], at: [-29, 3.5, 0.045], array: { count: 20, step: [3, 0, 0] }, color: "#f2efe4" }
+  - { shape: box, size: [60, 0.16, 0.01], at: [0, -4.8, 0.045], color: "#f2efe4" }
+  - { shape: box, size: [60, 0.16, 0.01], at: [0, 4.8, 0.045], color: "#f2efe4" }

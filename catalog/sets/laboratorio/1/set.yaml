@@ -1,0 +1,45 @@
+# laboratorio — posts asset library. Docs: create_asset.md
+name: "Laboratório"
+tags: [laboratorio, laboratório, lab, laboratory, science, ciencia, ciência, pesquisa, interior]
+description: "Science lab: wall screen on the back wall, quarantine door + clock on the right wall, window with plant on a stool on the left, ceiling fan, ant terrarium, work tables with laptop, plant, cool white light"
+kind: interior
+size: [8, 6]
+floor: { color: "#c9d1d6" }
+walls: { color: "#e8eef0", height: 3.2 }
+lighting: studio
+items:
+  - { asset: bookshelf, at: [-2.8, 5.7] }
+  - { asset: shelf, at: [-1.4, 5.8] }
+  - { asset: desk, at: [-3.0, 3.4] }
+  - { asset: laptop, at: [-3.0, 3.4, 0.76] }
+  - { asset: table, at: [3.0, 3.6] }
+  - { asset: plant, at: [3.6, 5.0] }
+  - { asset: microscope, at: [3.0, 3.6, 0.76] }
+  - { asset: lab_flask, at: [2.5, 3.6, 0.76] }
+  - { asset: lab_flask, at: [3.5, 3.4, 0.76], rot: 40 }
+  - { asset: lab_flask, at: [-3.5, 3.2, 0.76] }
+  - { asset: lab_flask, at: [-1.8, 5.8, 1.2] }
+  - { asset: lab_flask, at: [-1.0, 5.8, 1.2] }
+  - { asset: coffee_machine, at: [-3.9, 4.6] }
+  - { asset: coffee_cup, at: [-2.4, 3.3, 0.76] }
+  - { asset: pendant_lamp, at: [-1.5, 3.4] }
+  - { asset: pendant_lamp, at: [1.5, 3.4] }
+  - { asset: stool, at: [-2.2, 2.7] }
+  - { asset: stool, at: [2.3, 2.9] }
+  - { asset: rug, at: [0, 3.0] }
+  - { asset: trash_can, at: [-3.9, 2.4] }
+  - { asset: wall_screen, at: [1.2, 5.93], id: screen }
+  - { asset: quarantine_door, at: [3.95, 4.2], rot: 90, id: quarantine_door }
+  - { asset: wall_clock, at: [3.93, 4.2, 2.3], rot: 90, id: clock }
+  - { asset: ceiling_fan, at: [0, 3.0], id: fan }
+  - { asset: window_tree, at: [-3.95, 3.0], rot: -90, id: window }
+  - { asset: pigeon, at: [-3.84, 3.2, 1.005], rot: -60, id: pigeon }
+  - { asset: stool, at: [-3.5, 2.2], id: plant_stool }
+  - { asset: plant, at: [-3.5, 2.2, 0.75], id: bite_plant }
+  - { asset: ant_terrarium, at: [3.0, 2.6], id: terrarium }
+  - { asset: zombie_ant_jar, at: [-3.2, 3.4, 0.76] }
+  - { asset: lab_flask, at: [-2.7, 3.5, 0.76] }
+  - { asset: lab_flask, at: [3.3, 3.7, 0.76], rot: 15 }
+  - { asset: chair, at: [-2.4, 2.9], rot: 160 }
+  - { asset: cordyceps_jar, at: [-2.2, 3.5, 0.76] }
+marks: { left: [-0.8, 1.5], right: [0.8, 1.5] }

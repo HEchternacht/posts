@@ -1,0 +1,11 @@
+# coffee_machine — posts asset library. Docs: create_asset.md
+name: "Espresso machine"
+tags: [coffee machine, cafeteira, espresso, cafe, maquina]
+description: "Red espresso machine, sits on a counter (put it at z 1.06)"
+parts:
+  - { shape: box, size: [0.55, 0.42, 0.06], at: [0, 0, 0.03], color: metal, metal: 0.6, rough: 0.3 }
+  - { shape: box, size: [0.55, 0.42, 0.42], at: [0, 0.02, 0.27], color: "#c0392b", rough: 0.4 }
+  - { shape: box, size: [0.57, 0.44, 0.04], at: [0, 0.02, 0.5], color: metal, metal: 0.6, rough: 0.3 }
+  - { shape: cylinder, size: [0.08, 0.08], at: [0.12, -0.24, 0.3], color: metal, mirror: x }
+  - { shape: box, size: [0.45, 0.15, 0.02], at: [0, -0.25, 0.08], color: dark }
+  - { shape: sphere, size: [0.04], at: [0.2, -0.2, 0.42], color: "#7cfc00", glow: 2 }

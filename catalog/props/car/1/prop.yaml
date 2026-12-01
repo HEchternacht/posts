@@ -1,0 +1,13 @@
+# car — posts asset library. Docs: create_asset.md
+name: "Car"
+tags: [car, carro, vehicle, veiculo, street, rua]
+description: "Small red hatchback, 3.8 m long, pointing +x"
+parts:
+  - { shape: box, size: [3.8, 1.7, 0.62], at: [0, 0, 0.6], color: "#c0392b", rough: 0.35 }
+  - { shape: box, size: [2.1, 1.52, 0.55], at: [-0.25, 0, 1.18], color: "#2b3a4a", rough: 0.15 }
+  - { shape: box, size: [2.0, 1.56, 0.08], at: [-0.25, 0, 1.47], color: "#c0392b", rough: 0.35 }
+  - { shape: cylinder, size: [0.62, 0.26], at: [1.2, 0.8, 0.31], rot: [90, 0, 0], color: "#151515", segs: 10, mirror: x }
+  - { shape: cylinder, size: [0.62, 0.26], at: [1.2, -0.8, 0.31], rot: [90, 0, 0], color: "#151515", segs: 10, mirror: x }
+  - { shape: box, size: [0.05, 0.3, 0.14], at: [1.91, 0.55, 0.72], color: "#fff6d0", glow: 4, mirror: y }
+  - { shape: box, size: [0.05, 0.3, 0.12], at: [-1.91, 0.55, 0.74], color: "#ff3b30", glow: 3, mirror: y }
+  - { shape: box, size: [3.9, 1.72, 0.12], at: [0, 0, 0.3], color: "#2b2b2b" }

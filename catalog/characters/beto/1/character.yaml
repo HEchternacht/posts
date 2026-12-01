@@ -1,0 +1,15 @@
+# beto — posts asset library. Docs: create_asset.md
+name: "Beto"
+tags: [person, man, homem, young, jovem, casual, customer, cliente]
+description: "Young man: short black hair, goatee, open white lab coat over a blue t-shirt, jeans, phone in hand"
+look:
+  skin: "#8d5a3b"
+  hair: { style: short, color: "#1b1410" }
+  beard: goatee
+  glasses: false
+  top: jacket
+  bottom: pants
+  hold: phone
+  belly: 0.2
+  height: 1.02
+  colors: { top: "#f4f4f4", shirt: "#2e6fb5", tie: none, patch: "#f4f4f4", pants: "#3b4f73", shoes: "#e8e8e8" }

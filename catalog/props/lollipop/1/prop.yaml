@@ -1,0 +1,7 @@
+name: "Giant lollipop"
+tags: [lollipop, pirulito, candy, doce, decoration]
+description: "Giant swirl lollipop decoration, 1.6 m"
+parts:
+  - { shape: cylinder, size: [0.06, 1.0], at: [0, 0, 0.5], color: "white" }
+  - { shape: cylinder, size: [0.7, 0.1], at: [0, 0, 1.2], color: "#ff6b9d", rot: [90, 0, 0] }
+  - { shape: torus, size: [0.45, 0.45, 0.04], at: [0, -0.06, 1.2], color: "#ffffff", rot: [90, 0, 0] }

@@ -1,0 +1,16 @@
+name: "Professor (magro)"
+tags: [person, teacher, professor, old man, idoso, scientist, doce]
+description: "Professor in tweed jacket and red tie, white hair + beard, glasses; slim"
+look:
+  skin: "#e0b08f"
+  hair: { style: wild, color: "#f0f0f0" }
+  beard: full
+  brows: friendly
+  glasses: true
+  hat: none
+  top: jacket
+  bottom: pants
+  hold: pointer
+  belly: 0.1
+  height: 0.97
+  colors: { top: "#8a6a4a", shirt: "#f2efe6", tie: "#c0392b", pants: "#3a3a44", shoes: "#2a1a10", patch: "#5a4630" }

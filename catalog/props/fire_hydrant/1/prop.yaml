@@ -1,0 +1,9 @@
+# fire_hydrant — posts asset library. Docs: create_asset.md
+name: "Fire hydrant"
+tags: [hydrant, hidrante, street, rua]
+description: "Red fire hydrant, 0.75 m"
+parts:
+  - { shape: cylinder, size: [0.26, 0.6], color: "#c0392b", segs: 8 }
+  - { shape: sphere, size: [0.26, 0.26, 0.2], at: [0, 0, 0.6], color: "#c0392b" }
+  - { shape: cylinder, size: [0.1, 0.42], at: [0, 0, 0.42], rot: [0, 90, 0], color: "#a93226" }
+  - { shape: cylinder, size: [0.34, 0.06], at: [0, 0, 0.03], color: "#a93226", segs: 8 }

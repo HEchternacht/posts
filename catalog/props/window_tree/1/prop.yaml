@@ -1,0 +1,13 @@
+# window_tree — copy of window. Docs: create_asset.md
+name: "Window with tree (daylight)"
+tags: [window, janela, tree, arvore, árvore, daylight, wall, parede]
+description: "Daylight window 1.4 x 1.2 m with a leafy tree outside; sill at z 0.98 (y -0.08)"
+parts:
+  - { shape: box, size: [1.4, 0.08, 1.2], at: [0, 0, 1.6], color: "#f4f1ea" }
+  - { shape: box, size: [1.26, 0.1, 1.06], at: [0, 0, 1.6], color: "#cfe8ff", glow: 1.0 }
+  - { shape: box, size: [0.05, 0.11, 1.06], at: [0, 0, 1.6], color: "#f4f1ea" }
+  - { shape: box, size: [1.26, 0.11, 0.05], at: [0, 0, 1.6], color: "#f4f1ea" }
+  - { shape: box, size: [1.5, 0.2, 0.05], at: [0, -0.08, 0.98], color: "#f4f1ea" }
+  - { shape: sphere, size: [0.7, 0.015, 0.6], at: [-0.25, -0.065, 1.75], color: "#4f9a3a", glow: 0.6, segs: 8 }
+  - { shape: sphere, size: [0.6, 0.015, 0.5], at: [0.3, -0.062, 1.9], color: "#6bb446", glow: 0.6, segs: 8 }
+  - { shape: box, size: [0.09, 0.015, 0.55], at: [0.0, -0.06, 1.33], color: "#6b4a2b", glow: 0.3 }

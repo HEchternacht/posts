@@ -1,0 +1,11 @@
+name: riser
+description: tension rising before a reveal
+tags:
+  - tension
+  - rise
+  - suspense
+  - build
+file: sound.wav
+seconds: 2.5
+generated: true
+license: generated (ffmpeg lavfi), free

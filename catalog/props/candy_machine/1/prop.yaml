@@ -1,0 +1,8 @@
+name: "Candy machine"
+tags: [machine, maquina, factory, fabrica, candy, doce]
+description: "Big colorful candy-making machine with a glowing lamp and a pipe"
+parts:
+  - { shape: box, size: [1.6, 1.0, 1.8], at: [0, 0, 0.9], color: "#e63946" }
+  - { shape: box, size: [1.2, 0.05, 0.7], at: [0, -0.52, 1.3], color: "#ffd166", glow: 1.5 }
+  - { shape: cylinder, size: [0.25, 1.2], at: [0.5, 0, 2.3], color: "#8a939c" }
+  - { shape: sphere, size: [0.2], at: [-0.5, -0.4, 1.95], color: "#06d6a0", glow: 6 }

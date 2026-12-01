@@ -1,0 +1,15 @@
+# leo — posts asset library. Docs: create_asset.md
+name: "Léo (student)"
+tags: [person, boy, menino, teen, student, estudante, aluno, kid]
+description: "Teen student: curly hair under a yellow cap, orange t-shirt, holds a phone"
+look:
+  skin: "#a86b48"
+  hair: { style: curly, color: "#2a1a12" }
+  beard: none
+  hat: cap
+  top: tshirt
+  bottom: pants
+  hold: phone
+  belly: 0.0
+  height: 0.88
+  colors: { top: "#e67e22", pants: "#34495e", shoes: "#c0392b", hat: "#f1c40f" }

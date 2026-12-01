@@ -1,0 +1,11 @@
+name: zap
+description: a laser / energy zap
+tags:
+  - laser
+  - zap
+  - energy
+  - beam
+file: sound.wav
+seconds: 0.3
+generated: true
+license: generated (ffmpeg lavfi), free

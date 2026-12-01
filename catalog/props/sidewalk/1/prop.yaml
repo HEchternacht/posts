@@ -1,0 +1,8 @@
+# sidewalk — posts asset library. Docs: create_asset.md
+name: "Sidewalk"
+tags: [sidewalk, calcada, pavement, street, rua]
+description: "Concrete sidewalk 14 m long along x, 3 m deep, curb on its back (+y) edge; put it between the stage and a road"
+parts:
+  - { shape: box, size: [14, 3, 0.15], at: [0, 0, 0.075], color: concrete }
+  - { shape: box, size: [14, 0.2, 0.17], at: [0, 1.5, 0.085], color: "#8c887f" }
+  - { shape: box, size: [0.02, 3, 0.155], at: [-6, 0, 0.078], array: { count: 7, step: [2, 0, 0] }, color: "#8c887f" }

@@ -1,0 +1,15 @@
+# ana — posts asset library. Docs: create_asset.md
+name: "Ana (barista)"
+tags: [person, woman, mulher, barista, young, jovem, cafe]
+description: "Young barista: brown ponytail, green apron over a white shirt, holds a coffee cup"
+look:
+  skin: "#d9a07a"
+  hair: { style: ponytail, color: "#5a3420" }
+  beard: none
+  glasses: false
+  top: apron
+  bottom: pants
+  hold: cup
+  belly: 0.1
+  height: 0.94
+  colors: { top: "#f2efe6", apron: "#2e6b4f", pants: "#2b2b35", shoes: "#3a2a1a", accent: "#ffffff" }

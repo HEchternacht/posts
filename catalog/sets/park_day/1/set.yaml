@@ -1,0 +1,25 @@
+# park_day — posts asset library. Docs: create_asset.md
+name: "Park (day)"
+tags: [park, parque, praca, garden, jardim, day, dia, exterior, nature]
+description: "Sunny park: grass, stone path, trees, pine trees, bushes, bench, fence, rocks"
+kind: exterior
+size: [14, 14]
+ground: { color: grass }
+lighting: day
+items:
+  - { asset: path_tiles, at: [0, 6] }
+  - { asset: tree, at: [-3.5, 5] }
+  - { asset: tree, at: [4.5, 7] }
+  - { asset: pine_tree, at: [-6, 9] }
+  - { asset: pine_tree, at: [1.5, 11] }
+  - { asset: pine_tree, at: [7, 10] }
+  - { asset: bush, at: [-2.2, 3.4] }
+  - { asset: bush, at: [2.6, 3.0] }
+  - { asset: bush, at: [5.5, 4.0] }
+  - { asset: bench, at: [-2.6, 2.2] }
+  - { asset: street_lamp, at: [1.6, 3.6] }
+  - { asset: fence, at: [-4, 8.5] }
+  - { asset: fence, at: [4, 8.5] }
+  - { asset: rock, at: [3.6, 1.8] }
+  - { asset: trash_can, at: [-1.4, 2.6] }
+marks: { left: [-0.8, 1.5], right: [0.8, 1.5], center: [0, 1.5], bench: [-2.6, 1.6] }

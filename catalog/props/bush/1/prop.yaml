@@ -1,0 +1,8 @@
+# bush — posts asset library. Docs: create_asset.md
+name: "Bush"
+tags: [bush, arbusto, shrub, green, park, garden, jardim]
+description: "Round green bush about 1 m wide"
+parts:
+  - { shape: sphere, size: [1.0, 0.9, 0.8], at: [0, 0, 0.38], color: leaf, segs: 6 }
+  - { shape: sphere, size: [0.7], at: [0.42, 0.1, 0.42], color: "#4f9a43", segs: 6 }
+  - { shape: sphere, size: [0.62], at: [-0.4, -0.08, 0.36], color: "#2f6b2a", segs: 6 }

@@ -1,0 +1,15 @@
+# carla — posts asset library. Docs: create_asset.md
+name: "Carla (scientist)"
+tags: [person, woman, mulher, scientist, cientista, doctor, medica, professora, teacher]
+description: "Scientist: long black hair, glasses, white lab-style jacket, holds a coffee cup"
+look:
+  skin: "#c68863"
+  hair: { style: long, color: "#151010" }
+  beard: none
+  glasses: true
+  top: jacket
+  bottom: pants
+  hold: cup
+  belly: 0.1
+  height: 0.97
+  colors: { top: "#f2f2f2", shirt: "#8ecae6", tie: none, patch: "#e0e0e0", pants: "#2c3e50", shoes: "#1a1a1a", accent: "#ffffff" }

@@ -1,0 +1,9 @@
+# chair — posts asset library. Docs: create_asset.md
+name: "Wooden chair"
+tags: [chair, cadeira, seat, furniture, cafe]
+description: "Simple wooden chair with a backrest (back at +y)"
+parts:
+  - { shape: box, size: [0.42, 0.42, 0.05], at: [0, 0, 0.45], color: wood }
+  - { shape: cylinder, size: [0.04, 0.45], at: [0.18, 0.18, 0.225], color: darkwood, mirror: x }
+  - { shape: cylinder, size: [0.04, 0.45], at: [0.18, -0.18, 0.225], color: darkwood, mirror: x }
+  - { shape: box, size: [0.42, 0.04, 0.42], at: [0, 0.19, 0.69], color: wood }

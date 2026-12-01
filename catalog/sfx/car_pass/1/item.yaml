@@ -1,0 +1,13 @@
+name: car_pass
+description: a car rushing by
+tags:
+  - car
+  - pass
+  - traffic
+  - road
+  - drive
+  - by
+file: sound.wav
+seconds: 1.8
+generated: true
+license: generated (ffmpeg lavfi), free

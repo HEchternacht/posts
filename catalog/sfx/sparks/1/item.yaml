@@ -1,0 +1,11 @@
+name: sparks
+description: electric crackle
+tags:
+  - spark
+  - electric
+  - crackle
+  - short-circuit
+file: sound.wav
+seconds: 1
+generated: true
+license: generated (ffmpeg lavfi), free

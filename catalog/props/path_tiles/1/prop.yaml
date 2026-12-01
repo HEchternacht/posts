@@ -1,0 +1,6 @@
+# path_tiles — posts asset library. Docs: create_asset.md
+name: "Stone path"
+tags: [path, caminho, trilha, park, garden]
+description: "Light stone path 2 m wide, 12 m long along y (towards the back)"
+parts:
+  - { shape: box, size: [2, 12, 0.03], at: [0, 0, 0.015], color: "#cbbfa8" }

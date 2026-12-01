@@ -1,0 +1,2441 @@
+[
+ {
+  "kind": "character",
+  "id": "ana",
+  "name": "Ana (barista)",
+  "description": "Young barista: brown ponytail, green apron over a white shirt, holds a coffee cup",
+  "tags": [
+   "person",
+   "woman",
+   "mulher",
+   "barista",
+   "young",
+   "jovem",
+   "cafe"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/characters/ana/1/thumb.png",
+  "file": "catalog/characters/ana/1/character.yaml"
+ },
+ {
+  "kind": "character",
+  "id": "beto",
+  "name": "Beto",
+  "description": "Young man: short black hair, goatee, open white lab coat over a blue t-shirt, jeans, phone in hand",
+  "tags": [
+   "person",
+   "man",
+   "homem",
+   "young",
+   "jovem",
+   "casual",
+   "customer",
+   "cliente"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/characters/beto/1/thumb.png",
+  "file": "catalog/characters/beto/1/character.yaml"
+ },
+ {
+  "kind": "character",
+  "id": "carla",
+  "name": "Carla (scientist)",
+  "description": "Scientist: long black hair, glasses, white lab-style jacket, holds a coffee cup",
+  "tags": [
+   "person",
+   "woman",
+   "mulher",
+   "scientist",
+   "cientista",
+   "doctor",
+   "medica",
+   "professora",
+   "teacher"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/characters/carla/1/thumb.png",
+  "file": "catalog/characters/carla/1/character.yaml"
+ },
+ {
+  "kind": "character",
+  "id": "garoto_gordo",
+  "name": "Garoto gordo",
+  "description": "Chubby boy: green t-shirt, buzz cut, holds a phone, big belly",
+  "tags": [
+   "person",
+   "boy",
+   "menino",
+   "fat",
+   "gordo",
+   "kid",
+   "obeso"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/characters/garoto_gordo/1/thumb.png",
+  "file": "catalog/characters/garoto_gordo/1/character.yaml"
+ },
+ {
+  "kind": "character",
+  "id": "julia",
+  "name": "julia",
+  "description": "Young AI engineer: curly dark hair, round glasses, grey sweater",
+  "tags": [
+   "person",
+   "woman",
+   "mulher",
+   "engineer",
+   "engenheira",
+   "dev",
+   "tech",
+   "ia",
+   "curly",
+   "young",
+   "jovem"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/characters/julia/1/thumb.png",
+  "file": "catalog/characters/julia/1/character.yaml"
+ },
+ {
+  "kind": "character",
+  "id": "julia_dev",
+  "name": "Júlia (engenheira de IA)",
+  "description": "Young AI engineer: curly dark hair, round glasses, violet hoodie-style sweater, holds a pointer",
+  "tags": [
+   "person",
+   "woman",
+   "mulher",
+   "engineer",
+   "engenheira",
+   "dev",
+   "tech",
+   "ia",
+   "curly",
+   "young",
+   "jovem"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/characters/julia_dev/1/thumb.png",
+  "file": "catalog/characters/julia_dev/1/character.yaml"
+ },
+ {
+  "kind": "character",
+  "id": "leo",
+  "name": "Léo (student)",
+  "description": "Teen student: curly hair under a yellow cap, orange t-shirt, holds a phone",
+  "tags": [
+   "person",
+   "boy",
+   "menino",
+   "teen",
+   "student",
+   "estudante",
+   "aluno",
+   "kid"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/characters/leo/1/thumb.png",
+  "file": "catalog/characters/leo/1/character.yaml"
+ },
+ {
+  "kind": "character",
+  "id": "lucia",
+  "name": "Dona Lúcia",
+  "description": "Older woman: grey bun, glasses, purple sweater, brown skirt, carries a book",
+  "tags": [
+   "person",
+   "woman",
+   "mulher",
+   "old",
+   "idosa",
+   "grandma",
+   "avo",
+   "vizinha"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/characters/lucia/1/thumb.png",
+  "file": "catalog/characters/lucia/1/character.yaml"
+ },
+ {
+  "kind": "character",
+  "id": "marcos",
+  "name": "Marcos (office)",
+  "description": "Adult man in a navy suit: buzz cut, mustache, tie, laptop-worker look",
+  "tags": [
+   "person",
+   "man",
+   "homem",
+   "office",
+   "escritorio",
+   "boss",
+   "chefe",
+   "adult",
+   "adulto"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/characters/marcos/1/thumb.png",
+  "file": "catalog/characters/marcos/1/character.yaml"
+ },
+ {
+  "kind": "character",
+  "id": "prof_doce_1",
+  "name": "Professor (magro)",
+  "description": "Professor in tweed jacket and red tie, white hair + beard, glasses; slim",
+  "tags": [
+   "person",
+   "teacher",
+   "professor",
+   "old man",
+   "idoso",
+   "scientist",
+   "doce"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/characters/prof_doce_1/1/thumb.png",
+  "file": "catalog/characters/prof_doce_1/1/character.yaml"
+ },
+ {
+  "kind": "character",
+  "id": "prof_doce_2",
+  "name": "Professor (rechonchudo)",
+  "description": "Professor in tweed jacket and red tie, white hair + beard, glasses; a bit rounder",
+  "tags": [
+   "person",
+   "teacher",
+   "professor",
+   "old man",
+   "idoso",
+   "scientist",
+   "doce"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/characters/prof_doce_2/1/thumb.png",
+  "file": "catalog/characters/prof_doce_2/1/character.yaml"
+ },
+ {
+  "kind": "character",
+  "id": "prof_doce_3",
+  "name": "Professor (barrigudo)",
+  "description": "Professor in tweed jacket and red tie, white hair + beard, glasses; big belly",
+  "tags": [
+   "person",
+   "teacher",
+   "professor",
+   "old man",
+   "idoso",
+   "scientist",
+   "doce"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/characters/prof_doce_3/1/thumb.png",
+  "file": "catalog/characters/prof_doce_3/1/character.yaml"
+ },
+ {
+  "kind": "character",
+  "id": "seu_zeca",
+  "name": "Seu Zeca (vendedor)",
+  "description": "Cheerful street food vendor: bowler hat, big mustache, red apron, round belly",
+  "tags": [
+   "person",
+   "man",
+   "homem",
+   "vendor",
+   "vendedor",
+   "ambulante",
+   "food",
+   "comida",
+   "adult",
+   "adulto",
+   "cook"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/characters/seu_zeca/1/thumb.png",
+  "file": "catalog/characters/seu_zeca/1/character.yaml"
+ },
+ {
+  "kind": "character",
+  "id": "teacher",
+  "name": "Teacher",
+  "description": "Old teacher: white wild hair + beard, round glasses, tweed jacket, red tie, pointer stick (the original)",
+  "tags": [
+   "person",
+   "teacher",
+   "professor",
+   "old man",
+   "idoso",
+   "scientist"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/characters/teacher/1/thumb.png",
+  "file": "catalog/characters/teacher/1/character.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "ant_terrarium",
+  "name": "Ant terrarium on a lab bench (animated)",
+  "description": "Glass box 60x40x35 cm on a dark lab bench: soil, twigs, leaf pile, cream fungus garden, 15 leafcutter ants marching a loop nonstop",
+  "tags": [
+   "ant",
+   "ants",
+   "formiga",
+   "formigas",
+   "leafcutter",
+   "saúva",
+   "sauva",
+   "cortadeira",
+   "terrarium",
+   "terrario",
+   "terrário",
+   "formicario",
+   "formicário",
+   "ant farm",
+   "fungus",
+   "fungo",
+   "fungus garden",
+   "jardim de fungo",
+   "glass box",
+   "aquario",
+   "vidro",
+   "glass",
+   "lab bench",
+   "bancada",
+   "laboratorio",
+   "laboratório",
+   "lab",
+   "science",
+   "ciencia",
+   "ciência",
+   "biology",
+   "biologia",
+   "insect",
+   "inseto",
+   "animated",
+   "animado"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/ant_terrarium/1/thumb.png",
+  "file": "catalog/props/ant_terrarium/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "backpack",
+  "name": "Backpack (dropped)",
+  "description": "Old green adventurer backpack with two straps, a front pocket and a gold buckle; sits on the floor",
+  "tags": [
+   "backpack",
+   "mochila",
+   "bag",
+   "loot",
+   "school bag",
+   "props"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/backpack/1/thumb.png",
+  "file": "catalog/props/backpack/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "bench",
+  "name": "Park bench",
+  "description": "Wooden park bench 1.6 m wide (back at +y)",
+  "tags": [
+   "bench",
+   "banco",
+   "park",
+   "praca",
+   "street",
+   "seat"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/bench/1/thumb.png",
+  "file": "catalog/props/bench/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "bookshelf",
+  "name": "Bookshelf",
+  "description": "Tall bookshelf full of books, 1.2 x 2 m; against a wall",
+  "tags": [
+   "bookshelf",
+   "estante",
+   "books",
+   "livros",
+   "library",
+   "office"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/bookshelf/1/thumb.png",
+  "file": "catalog/props/bookshelf/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "building",
+  "name": "City building",
+  "description": "Three-storey brick building 6 m wide, 9 m tall, shop front + lit windows; face at -y",
+  "tags": [
+   "building",
+   "predio",
+   "city",
+   "cidade",
+   "street",
+   "facade",
+   "loja"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/building/1/thumb.png",
+  "file": "catalog/props/building/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "bush",
+  "name": "Bush",
+  "description": "Round green bush about 1 m wide",
+  "tags": [
+   "bush",
+   "arbusto",
+   "shrub",
+   "green",
+   "park",
+   "garden",
+   "jardim"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/bush/1/thumb.png",
+  "file": "catalog/props/bush/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "candy_jar",
+  "name": "Candy jar",
+  "description": "Big glass jar full of colorful candies",
+  "tags": [
+   "candy",
+   "doce",
+   "jar",
+   "pote",
+   "balas"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/candy_jar/1/thumb.png",
+  "file": "catalog/props/candy_jar/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "candy_machine",
+  "name": "Candy machine",
+  "description": "Big colorful candy-making machine with a glowing lamp and a pipe",
+  "tags": [
+   "machine",
+   "maquina",
+   "factory",
+   "fabrica",
+   "candy",
+   "doce"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/candy_machine/1/thumb.png",
+  "file": "catalog/props/candy_machine/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "car",
+  "name": "Car",
+  "description": "Small red hatchback, 3.8 m long, pointing +x",
+  "tags": [
+   "car",
+   "carro",
+   "vehicle",
+   "veiculo",
+   "street",
+   "rua"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/car/1/thumb.png",
+  "file": "catalog/props/car/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "carrinho_lanche",
+  "name": "Carrinho de lanche",
+  "description": "Street food cart 1.6 m wide with striped umbrella, wheels, sandwiches and juice on top",
+  "tags": [
+   "cart",
+   "carrinho",
+   "food cart",
+   "vendor",
+   "vendedor",
+   "ambulante",
+   "lanche",
+   "comida",
+   "food",
+   "street",
+   "rua",
+   "park",
+   "parque"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/carrinho_lanche/1/thumb.png",
+  "file": "catalog/props/carrinho_lanche/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "cat",
+  "name": "Cat",
+  "description": "Orange tabby cat sitting, facing the camera, 0.45 m tall; tail curled",
+  "tags": [
+   "cat",
+   "gato",
+   "pet",
+   "animal",
+   "bichano",
+   "street",
+   "rua"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/cat/1/thumb.png",
+  "file": "catalog/props/cat/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "ceiling_fan",
+  "name": "Ceiling fan",
+  "description": "White/metal 4-blade ceiling fan (1.2 m span) on a short down-rod, mounted at a 3.2 m ceiling; spins 1 rev/s forever",
+  "tags": [
+   "ceiling fan",
+   "fan",
+   "ventilador",
+   "ventilador de teto",
+   "ceiling",
+   "teto",
+   "lab",
+   "laboratorio",
+   "office",
+   "escritorio",
+   "mover",
+   "animated",
+   "animado"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/ceiling_fan/1/thumb.png",
+  "file": "catalog/props/ceiling_fan/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "chair",
+  "name": "Wooden chair",
+  "description": "Simple wooden chair with a backrest (back at +y)",
+  "tags": [
+   "chair",
+   "cadeira",
+   "seat",
+   "furniture",
+   "cafe"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/chair/1/thumb.png",
+  "file": "catalog/props/chair/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "chalkboard",
+  "name": "Wall chalkboard",
+  "description": "Big green wall chalkboard 3 x 1.3 m; on a back wall, centre 1.6 m high",
+  "tags": [
+   "chalkboard",
+   "quadro",
+   "lousa",
+   "blackboard",
+   "classroom",
+   "school"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/chalkboard/1/thumb.png",
+  "file": "catalog/props/chalkboard/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "coffee_cup",
+  "name": "Coffee cup",
+  "description": "White coffee cup on a saucer, 10 cm",
+  "tags": [
+   "cup",
+   "xicara",
+   "caneca",
+   "coffee",
+   "cafe",
+   "mug"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/coffee_cup/1/thumb.png",
+  "file": "catalog/props/coffee_cup/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "coffee_machine",
+  "name": "Espresso machine",
+  "description": "Red espresso machine, sits on a counter (put it at z 1.06)",
+  "tags": [
+   "coffee machine",
+   "cafeteira",
+   "espresso",
+   "cafe",
+   "maquina"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/coffee_machine/1/thumb.png",
+  "file": "catalog/props/coffee_machine/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "conveyor",
+  "name": "Conveyor belt",
+  "description": "Factory conveyor belt with pink candies on top",
+  "tags": [
+   "conveyor",
+   "esteira",
+   "factory",
+   "fabrica"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/conveyor/1/thumb.png",
+  "file": "catalog/props/conveyor/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "cordyceps_jar",
+  "name": "Cordyceps supplement jar",
+  "description": "14 cm orange plastic supplement bottle, cream CORDYCEPS label with a brown mushroom, white screw cap (group cap, pose open) and orange capsules inside; hand-held",
+  "tags": [
+   "cordyceps",
+   "supplement",
+   "suplemento",
+   "bottle",
+   "frasco",
+   "pote",
+   "jar",
+   "pills",
+   "capsules",
+   "capsulas",
+   "cápsulas",
+   "vitamin",
+   "vitamina",
+   "mushroom",
+   "cogumelo",
+   "fungus",
+   "fungo",
+   "pharmacy",
+   "farmacia",
+   "farmácia",
+   "hand-held",
+   "mao"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/cordyceps_jar/1/thumb.png",
+  "file": "catalog/props/cordyceps_jar/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "counter",
+  "name": "Shop counter",
+  "description": "2.4 m long service counter, 1.05 m tall; things on it go at z 1.06",
+  "tags": [
+   "counter",
+   "balcao",
+   "bar",
+   "cafe",
+   "shop",
+   "loja"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/counter/1/thumb.png",
+  "file": "catalog/props/counter/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "crate",
+  "name": "Wooden crate",
+  "description": "Wooden crate 0.6 m",
+  "tags": [
+   "crate",
+   "caixa",
+   "box",
+   "storage",
+   "warehouse"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/crate/1/thumb.png",
+  "file": "catalog/props/crate/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "desk",
+  "name": "Desk",
+  "description": "Rectangular desk 1.2 x 0.6 m, 0.75 m tall",
+  "tags": [
+   "desk",
+   "mesa",
+   "escrivaninha",
+   "office",
+   "school",
+   "classroom"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/desk/1/thumb.png",
+  "file": "catalog/props/desk/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "dog",
+  "name": "Small dog",
+  "description": "Small brown street dog (vira-lata): standing, tail up, red collar; low poly",
+  "tags": [
+   "dog",
+   "cachorro",
+   "pet",
+   "animal",
+   "pet",
+   "brown dog",
+   "vira-lata"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/dog/1/thumb.png",
+  "file": "catalog/props/dog/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "door",
+  "name": "Door",
+  "description": "Wooden door with frame, 1 x 2.1 m, for a wall",
+  "tags": [
+   "door",
+   "porta",
+   "entrance",
+   "entrada",
+   "wall"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/door/1/thumb.png",
+  "file": "catalog/props/door/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "fence",
+  "name": "Picket fence",
+  "description": "White picket fence section 4 m long along x",
+  "tags": [
+   "fence",
+   "cerca",
+   "grade",
+   "garden",
+   "park"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/fence/1/thumb.png",
+  "file": "catalog/props/fence/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "fire_hydrant",
+  "name": "Fire hydrant",
+  "description": "Red fire hydrant, 0.75 m",
+  "tags": [
+   "hydrant",
+   "hidrante",
+   "street",
+   "rua"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/fire_hydrant/1/thumb.png",
+  "file": "catalog/props/fire_hydrant/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "highway",
+  "name": "Highway",
+  "description": "Wide 4-lane road 60 m long along x, 10 m deep (y -3.5..6.5 when placed at y 1.5): dashed lane lines + edge lines",
+  "tags": [
+   "highway",
+   "rodovia",
+   "estrada",
+   "road",
+   "avenida",
+   "asphalt",
+   "lanes",
+   "faixas",
+   "traffic",
+   "transito"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/highway/1/thumb.png",
+  "file": "catalog/props/highway/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "lab_flask",
+  "name": "lab_flask",
+  "description": "describe it in one line",
+  "tags": [
+   "lab_flask"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/lab_flask/1/thumb.png",
+  "file": "catalog/props/lab_flask/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "laptop",
+  "name": "Laptop",
+  "description": "Open laptop with a glowing screen, for a desk top (z 0.76)",
+  "tags": [
+   "laptop",
+   "notebook",
+   "computer",
+   "computador",
+   "office"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/laptop/1/thumb.png",
+  "file": "catalog/props/laptop/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "lollipop",
+  "name": "Giant lollipop",
+  "description": "Giant swirl lollipop decoration, 1.6 m",
+  "tags": [
+   "lollipop",
+   "pirulito",
+   "candy",
+   "doce",
+   "decoration"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/lollipop/1/thumb.png",
+  "file": "catalog/props/lollipop/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "menu_board",
+  "name": "Chalk menu board",
+  "description": "A-frame chalkboard sign on the floor, 1 m tall",
+  "tags": [
+   "menu",
+   "cardapio",
+   "chalkboard",
+   "sign",
+   "placa",
+   "cafe"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/menu_board/1/thumb.png",
+  "file": "catalog/props/menu_board/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "microscope",
+  "name": "microscope",
+  "description": "describe it in one line",
+  "tags": [
+   "microscope"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/microscope/1/thumb.png",
+  "file": "catalog/props/microscope/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "mini_plane",
+  "name": "Mini Airplane",
+  "description": "Stylized low-poly white commercial passenger jet with blue tail and wings",
+  "tags": [
+   "airplane",
+   "aviao",
+   "plane",
+   "jet",
+   "jato",
+   "flight"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/mini_plane/1/thumb.png",
+  "file": "catalog/props/mini_plane/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "path_tiles",
+  "name": "Stone path",
+  "description": "Light stone path 2 m wide, 12 m long along y (towards the back)",
+  "tags": [
+   "path",
+   "caminho",
+   "trilha",
+   "park",
+   "garden"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/path_tiles/1/thumb.png",
+  "file": "catalog/props/path_tiles/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "pendant_lamp",
+  "name": "Pendant lamp",
+  "description": "Ceiling lamp hanging at 2.2 m with a warm bulb (emits light)",
+  "tags": [
+   "lamp",
+   "luminaria",
+   "light",
+   "pendant",
+   "ceiling",
+   "cafe"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/pendant_lamp/1/thumb.png",
+  "file": "catalog/props/pendant_lamp/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "pigeon",
+  "name": "Pigeon",
+  "description": "Low-poly grey city pigeon 30 cm long, 25 cm tall, faces -y; stands at z=0 (put it on a sill / a head)",
+  "tags": [
+   "pigeon",
+   "pombo",
+   "bird",
+   "passaro",
+   "pássaro",
+   "ave",
+   "city",
+   "cidade",
+   "window sill",
+   "janela",
+   "animal",
+   "mover"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/pigeon/1/thumb.png",
+  "file": "catalog/props/pigeon/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "pine_tree",
+  "name": "Pine tree",
+  "description": "Low-poly pine tree about 4.5 m tall",
+  "tags": [
+   "pine",
+   "pinheiro",
+   "tree",
+   "arvore",
+   "forest",
+   "floresta",
+   "nature"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/pine_tree/1/thumb.png",
+  "file": "catalog/props/pine_tree/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "plant",
+  "name": "Potted plant",
+  "description": "Leafy plant in a terracotta pot, about 1 m tall",
+  "tags": [
+   "plant",
+   "planta",
+   "vaso",
+   "green",
+   "decor"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/plant/1/thumb.png",
+  "file": "catalog/props/plant/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "quarantine_door",
+  "name": "Quarantine lab door",
+  "description": "Pale lab door 1 x 2.1 m with a see-through glass window, yellow-black hazard tape in an X, biohazard sign and red QUARENTENA sign above (Last of Us parody)",
+  "tags": [
+   "door",
+   "porta",
+   "quarantine",
+   "quarentena",
+   "lab",
+   "laboratorio",
+   "laboratório",
+   "biohazard",
+   "risco biologico",
+   "risco biológico",
+   "hazard tape",
+   "fita zebrada",
+   "last of us",
+   "zombie",
+   "zumbi",
+   "fungus",
+   "fungo",
+   "hospital",
+   "glass door",
+   "porta de vidro"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/quarantine_door/1/thumb.png",
+  "file": "catalog/props/quarantine_door/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "road",
+  "name": "Road segment",
+  "description": "Straight two-lane road 14 m long along x, 5 m wide, with lane marks",
+  "tags": [
+   "road",
+   "rua",
+   "street",
+   "asphalt",
+   "estrada",
+   "avenida"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/road/1/thumb.png",
+  "file": "catalog/props/road/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "rock",
+  "name": "Rock",
+  "description": "Grey boulder about 0.8 m",
+  "tags": [
+   "rock",
+   "pedra",
+   "stone",
+   "nature",
+   "park"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/rock/1/thumb.png",
+  "file": "catalog/props/rock/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "rug",
+  "name": "Rug",
+  "description": "Rectangular rug 2.4 x 1.6 m",
+  "tags": [
+   "rug",
+   "tapete",
+   "carpet",
+   "floor"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/rug/1/thumb.png",
+  "file": "catalog/props/rug/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "sandwich",
+  "name": "Sandwich (ham and cheese)",
+  "description": "Hand-held half ham-and-cheese sandwich on white bread, cut diagonally, top corner bitten, lettuce peeking out (8 cm tall, stands on its cut edge)",
+  "tags": [
+   "sandwich",
+   "sanduiche",
+   "sanduíche",
+   "misto",
+   "misto quente",
+   "ham",
+   "presunto",
+   "cheese",
+   "queijo",
+   "bread",
+   "pao",
+   "pão",
+   "food",
+   "comida",
+   "lanche",
+   "snack",
+   "bitten",
+   "mordido",
+   "hand prop"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/sandwich/1/thumb.png",
+  "file": "catalog/props/sandwich/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "shelf",
+  "name": "Wall shelf with jars",
+  "description": "Three wall shelves with jars; against a back wall (y = wall - 0.2), at z 1.2",
+  "tags": [
+   "shelf",
+   "prateleira",
+   "jars",
+   "potes",
+   "cafe",
+   "kitchen"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/shelf/1/thumb.png",
+  "file": "catalog/props/shelf/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "sidewalk",
+  "name": "Sidewalk",
+  "description": "Concrete sidewalk 14 m long along x, 3 m deep, curb on its back (+y) edge; put it between the stage and a road",
+  "tags": [
+   "sidewalk",
+   "calcada",
+   "pavement",
+   "street",
+   "rua"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/sidewalk/1/thumb.png",
+  "file": "catalog/props/sidewalk/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "sofa",
+  "name": "Sofa",
+  "description": "Three-seat sofa 2 m wide (back at +y)",
+  "tags": [
+   "sofa",
+   "couch",
+   "living room",
+   "sala"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/sofa/1/thumb.png",
+  "file": "catalog/props/sofa/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "stool",
+  "name": "Bar stool",
+  "description": "Tall round bar stool",
+  "tags": [
+   "stool",
+   "banqueta",
+   "bar",
+   "seat",
+   "cafe"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/stool/1/thumb.png",
+  "file": "catalog/props/stool/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "street_lamp",
+  "name": "Street lamp",
+  "description": "4 m street lamp; the head reaches +x; emits warm light (great at night)",
+  "tags": [
+   "street lamp",
+   "poste",
+   "lamp",
+   "light",
+   "luz",
+   "street",
+   "rua",
+   "park"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/street_lamp/1/thumb.png",
+  "file": "catalog/props/street_lamp/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "table",
+  "name": "Round café table",
+  "description": "Small round bistro table on one pole, 0.75 m tall",
+  "tags": [
+   "table",
+   "mesa",
+   "cafe",
+   "furniture"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/table/1/thumb.png",
+  "file": "catalog/props/table/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "traffic_light",
+  "name": "Traffic light",
+  "description": "Traffic light on a pole, 3.8 m, showing green",
+  "tags": [
+   "traffic light",
+   "semaforo",
+   "street",
+   "rua",
+   "sinal"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/traffic_light/1/thumb.png",
+  "file": "catalog/props/traffic_light/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "trash_bags",
+  "name": "Trash bags",
+  "description": "Pile of three black garbage bags, one torn with spilled trash",
+  "tags": [
+   "trash",
+   "bags",
+   "sacos",
+   "lixo",
+   "saco de lixo",
+   "garbage",
+   "street",
+   "rua"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/trash_bags/1/thumb.png",
+  "file": "catalog/props/trash_bags/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "trash_can",
+  "name": "Trash can",
+  "description": "Green street trash can, 0.9 m",
+  "tags": [
+   "trash",
+   "lixeira",
+   "lixo",
+   "bin",
+   "street",
+   "park"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/trash_can/1/thumb.png",
+  "file": "catalog/props/trash_can/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "tree",
+  "name": "Tree",
+  "description": "Leafy round tree about 4 m tall",
+  "tags": [
+   "tree",
+   "arvore",
+   "park",
+   "street",
+   "nature",
+   "green"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/tree/1/thumb.png",
+  "file": "catalog/props/tree/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "wall_clock",
+  "name": "Wall clock (animated)",
+  "description": "Round 30 cm wall clock: white face, black numbers, black hour/minute hands, red ticking second hand; the time is set per scene (clock: \"11:58\") and can jump on a beat. Bottom at z=0: hang it with at [x, wall-0.05, height]",
+  "tags": [
+   "clock",
+   "wall clock",
+   "relogio",
+   "rel�gio",
+   "relogio de parede",
+   "rel�gio de parede",
+   "time",
+   "tempo",
+   "hora",
+   "hour",
+   "noon",
+   "meio-dia",
+   "office",
+   "escritorio",
+   "escrit�rio",
+   "school",
+   "escola",
+   "lab",
+   "laboratorio",
+   "laborat�rio",
+   "kitchen",
+   "cozinha",
+   "animated",
+   "animado"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/wall_clock/1/thumb.png",
+  "file": "catalog/props/wall_clock/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "wall_screen",
+  "name": "Wall screen (big display)",
+  "description": "Wall-mounted screen 3.2 x 1.8 m, centre 1.7 m high, thin black frame; glowing animated idle (teal with drifting orange/green spores). Set item screen: '#hex' | picture/clip path | off",
+  "tags": [
+   "screen",
+   "tela",
+   "wall screen",
+   "telao",
+   "telão",
+   "display",
+   "monitor",
+   "tv",
+   "televisao",
+   "televisão",
+   "board",
+   "quadro",
+   "lab",
+   "laboratorio",
+   "presentation",
+   "apresentacao"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/wall_screen/1/thumb.png",
+  "file": "catalog/props/wall_screen/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "window",
+  "name": "Window (daylight)",
+  "description": "Bright daylight window 1.4 x 1.2 m for a wall (y = wall - 0.05), centre 1.6 m high",
+  "tags": [
+   "window",
+   "janela",
+   "daylight",
+   "wall"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/window/1/thumb.png",
+  "file": "catalog/props/window/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "window_night",
+  "name": "Window (night)",
+  "description": "Dark-blue night window 1.4 x 1.2 m for a wall, centre 1.6 m high",
+  "tags": [
+   "window",
+   "janela",
+   "night",
+   "noite",
+   "wall"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/window_night/1/thumb.png",
+  "file": "catalog/props/window_night/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "window_tree",
+  "name": "Window with tree (daylight)",
+  "description": "Daylight window 1.4 x 1.2 m with a leafy tree outside; sill at z 0.98 (y -0.08)",
+  "tags": [
+   "window",
+   "janela",
+   "tree",
+   "arvore",
+   "árvore",
+   "daylight",
+   "wall",
+   "parede"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/window_tree/1/thumb.png",
+  "file": "catalog/props/window_tree/1/prop.yaml"
+ },
+ {
+  "kind": "prop",
+  "id": "zombie_ant_jar",
+  "name": "Zombie ant specimen jar",
+  "description": "20 cm glass specimen jar with metal lid: black carpenter ant clamped on a leaf vein, orange Ophiocordyceps stalk out of its head",
+  "tags": [
+   "zombie ant",
+   "formiga zumbi",
+   "ant",
+   "formiga",
+   "carpenter ant",
+   "formiga carpinteira",
+   "fungus",
+   "fungo",
+   "cordyceps",
+   "ophiocordyceps",
+   "jar",
+   "pote",
+   "frasco",
+   "specimen",
+   "especime",
+   "amostra",
+   "glass",
+   "vidro",
+   "leaf",
+   "folha",
+   "parasite",
+   "parasita",
+   "biology",
+   "biologia",
+   "lab",
+   "laboratorio"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/props/zombie_ant_jar/1/thumb.png",
+  "file": "catalog/props/zombie_ant_jar/1/prop.yaml"
+ },
+ {
+  "kind": "set",
+  "id": "cafe",
+  "name": "Café (interior)",
+  "description": "Cosy café: counter with espresso machine at the back, shelves, windows, tables, plants, pendant lamps",
+  "tags": [
+   "cafe",
+   "cafeteria",
+   "coffee shop",
+   "padaria",
+   "interior",
+   "warm"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/sets/cafe/1/thumb.png",
+  "spots": [
+   "left",
+   "right",
+   "center",
+   "counter"
+  ],
+  "file": "catalog/sets/cafe/1/set.yaml"
+ },
+ {
+  "kind": "set",
+  "id": "candy_factory",
+  "name": "Candy factory",
+  "description": "Colorful candy factory: conveyor belt with candies, big machine, candy jars, giant lollipops",
+  "tags": [
+   "candy",
+   "factory",
+   "fabrica",
+   "doces",
+   "doce",
+   "chocolate",
+   "interior",
+   "sweets"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/sets/candy_factory/1/thumb.png",
+  "spots": [
+   "left",
+   "right",
+   "center",
+   "esteira"
+  ],
+  "file": "catalog/sets/candy_factory/1/set.yaml"
+ },
+ {
+  "kind": "set",
+  "id": "classroom",
+  "name": "Classroom",
+  "description": "Classroom: big chalkboard on the back wall, bookshelf, desks, windows, plant",
+  "tags": [
+   "classroom",
+   "sala de aula",
+   "school",
+   "escola",
+   "aula",
+   "interior"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/sets/classroom/1/thumb.png",
+  "spots": [
+   "left",
+   "right",
+   "center",
+   "board"
+  ],
+  "file": "catalog/sets/classroom/1/set.yaml"
+ },
+ {
+  "kind": "set",
+  "id": "highway_day",
+  "name": "Busy highway (day)",
+  "description": "Wide multi-lane highway in daylight; people stand on the centre line (y 1.5); trees, lamps and buildings far behind. Use with traffic: true",
+  "tags": [
+   "highway",
+   "rodovia",
+   "estrada",
+   "road",
+   "traffic",
+   "transito",
+   "carros",
+   "cars",
+   "exterior",
+   "day",
+   "dia"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/sets/highway_day/1/thumb.png",
+  "spots": [
+   "left",
+   "right",
+   "center",
+   "far_left",
+   "far_right"
+  ],
+  "file": "catalog/sets/highway_day/1/set.yaml"
+ },
+ {
+  "kind": "set",
+  "id": "laboratorio",
+  "name": "Laboratório",
+  "description": "Science lab: wall screen on the back wall, quarantine door + clock on the right wall, window with plant on a stool on the left, ceiling fan, ant terrarium, work tables with laptop, plant, cool white light",
+  "tags": [
+   "laboratorio",
+   "laboratório",
+   "lab",
+   "laboratory",
+   "science",
+   "ciencia",
+   "ciência",
+   "pesquisa",
+   "interior"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/sets/laboratorio/1/thumb.png",
+  "spots": [
+   "left",
+   "right",
+   "screen",
+   "quarantine_door",
+   "clock",
+   "fan",
+   "window",
+   "pigeon",
+   "plant_stool",
+   "bite_plant",
+   "terrarium"
+  ],
+  "file": "catalog/sets/laboratorio/1/set.yaml"
+ },
+ {
+  "kind": "set",
+  "id": "office",
+  "name": "Office",
+  "description": "Modern office: desks with laptops, bookshelf, sofa, rug, plants, daylight windows",
+  "tags": [
+   "office",
+   "escritorio",
+   "work",
+   "trabalho",
+   "startup",
+   "interior"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/sets/office/1/thumb.png",
+  "spots": [
+   "left",
+   "right",
+   "center",
+   "desk"
+  ],
+  "file": "catalog/sets/office/1/set.yaml"
+ },
+ {
+  "kind": "set",
+  "id": "park_day",
+  "name": "Park (day)",
+  "description": "Sunny park: grass, stone path, trees, pine trees, bushes, bench, fence, rocks",
+  "tags": [
+   "park",
+   "parque",
+   "praca",
+   "garden",
+   "jardim",
+   "day",
+   "dia",
+   "exterior",
+   "nature"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/sets/park_day/1/thumb.png",
+  "spots": [
+   "left",
+   "right",
+   "center",
+   "bench"
+  ],
+  "file": "catalog/sets/park_day/1/set.yaml"
+ },
+ {
+  "kind": "set",
+  "id": "park_piquenique",
+  "name": "park_piquenique",
+  "description": "Sunny park with a picnic rug and a food cart",
+  "tags": [
+   "piquenique",
+   "picnic",
+   "cart",
+   "park",
+   "parque",
+   "praca",
+   "garden",
+   "jardim",
+   "day",
+   "dia",
+   "exterior",
+   "nature"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/sets/park_piquenique/1/thumb.png",
+  "spots": [
+   "left",
+   "right",
+   "center",
+   "manta",
+   "vendedor",
+   "longe",
+   "manta",
+   "carrinho"
+  ],
+  "file": "catalog/sets/park_piquenique/1/set.yaml"
+ },
+ {
+  "kind": "set",
+  "id": "rua_gato",
+  "name": "Street at night (rua_gato)",
+  "description": "Night street with trash bags piled on the sidewalk and an orange cat",
+  "tags": [
+   "lixo",
+   "trash",
+   "vizinhos",
+   "street",
+   "rua",
+   "city",
+   "cidade",
+   "night",
+   "noite",
+   "exterior",
+   "urban"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/sets/rua_gato/1/thumb.png",
+  "spots": [
+   "left",
+   "right",
+   "center",
+   "bench",
+   "gato"
+  ],
+  "file": "catalog/sets/rua_gato/1/set.yaml"
+ },
+ {
+  "kind": "set",
+  "id": "rua_lixo",
+  "name": "Street at night (rua_lixo)",
+  "description": "Night street with trash bags piled on the sidewalk",
+  "tags": [
+   "lixo",
+   "trash",
+   "vizinhos",
+   "street",
+   "rua",
+   "city",
+   "cidade",
+   "night",
+   "noite",
+   "exterior",
+   "urban"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/sets/rua_lixo/1/thumb.png",
+  "spots": [
+   "left",
+   "right",
+   "center",
+   "bench"
+  ],
+  "file": "catalog/sets/rua_lixo/1/set.yaml"
+ },
+ {
+  "kind": "set",
+  "id": "street_night",
+  "name": "Street at night",
+  "description": "City street at night: sidewalk, road with a parked car, brick buildings, street lamps, trees and bushes",
+  "tags": [
+   "street",
+   "rua",
+   "city",
+   "cidade",
+   "night",
+   "noite",
+   "exterior",
+   "urban"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/sets/street_night/1/thumb.png",
+  "spots": [
+   "left",
+   "right",
+   "center",
+   "bench"
+  ],
+  "file": "catalog/sets/street_night/1/set.yaml"
+ },
+ {
+  "kind": "set",
+  "id": "terminal_gate",
+  "name": "Terminal Gate (Aeroporto)",
+  "description": "Modern airport gate: floor-to-ceiling windows showing runway, boarding counter, benches, plants",
+  "tags": [
+   "airport",
+   "aeroporto",
+   "gate",
+   "terminal",
+   "aviao",
+   "flight",
+   "interior",
+   "day"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": "catalog/sets/terminal_gate/1/thumb.png",
+  "spots": [
+   "left",
+   "right",
+   "center",
+   "counter",
+   "window"
+  ],
+  "file": "catalog/sets/terminal_gate/1/set.yaml"
+ },
+ {
+  "kind": "widget",
+  "id": "example_count",
+  "name": "example_count",
+  "description": "example widget: a number counting up (copy it to start a new widget)",
+  "tags": [
+   "example",
+   "number",
+   "counter"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": null,
+  "props": [
+   "label"
+  ],
+  "file": "catalog/widgets/example_count/1/widget.tsx"
+ },
+ {
+  "kind": "motion",
+  "id": "example_spin",
+  "name": "example_spin",
+  "description": "example motion: spins a prop (copy it to start a new motion)",
+  "tags": [
+   "example",
+   "spin"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": null,
+  "args": [
+   "prop",
+   "turns"
+  ],
+  "file": "catalog/motions/example_spin/1/motion.py"
+ },
+ {
+  "kind": "sfx",
+  "id": "applause",
+  "name": "applause",
+  "description": "a short crowd applause",
+  "tags": [
+   "applause",
+   "clap",
+   "celebration",
+   "crowd"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": null,
+  "file": "catalog/sfx/applause/1/item.yaml"
+ },
+ {
+  "kind": "sfx",
+  "id": "batida_carro",
+  "name": "batida_carro",
+  "description": "car crash with metal, for collisions",
+  "tags": [],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": null,
+  "file": "catalog/sfx/batida_carro/1/item.yaml"
+ },
+ {
+  "kind": "sfx",
+  "id": "boom",
+  "name": "boom",
+  "description": "a deep explosion with a long rumble",
+  "tags": [
+   "explosion",
+   "blast",
+   "bomb",
+   "rumble"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": null,
+  "file": "catalog/sfx/boom/1/item.yaml"
+ },
+ {
+  "kind": "sfx",
+  "id": "car_pass",
+  "name": "car_pass",
+  "description": "a car rushing by",
+  "tags": [
+   "car",
+   "pass",
+   "traffic",
+   "road",
+   "drive",
+   "by"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": null,
+  "file": "catalog/sfx/car_pass/1/item.yaml"
+ },
+ {
+  "kind": "sfx",
+  "id": "click",
+  "name": "click",
+  "description": "a small UI click",
+  "tags": [
+   "click",
+   "tick",
+   "button"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": null,
+  "file": "catalog/sfx/click/1/item.yaml"
+ },
+ {
+  "kind": "sfx",
+  "id": "crash",
+  "name": "crash",
+  "description": "metal crash: a car accident",
+  "tags": [
+   "crash",
+   "car",
+   "metal",
+   "impact"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": null,
+  "file": "catalog/sfx/crash/1/item.yaml"
+ },
+ {
+  "kind": "sfx",
+  "id": "ding",
+  "name": "ding",
+  "description": "a bright bell: correct, a fact lands",
+  "tags": [
+   "correct",
+   "bell",
+   "notification"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": null,
+  "file": "catalog/sfx/ding/1/item.yaml"
+ },
+ {
+  "kind": "sfx",
+  "id": "flash",
+  "name": "flash",
+  "description": "a camera-flash zap",
+  "tags": [
+   "flash",
+   "camera",
+   "zap"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": null,
+  "file": "catalog/sfx/flash/1/item.yaml"
+ },
+ {
+  "kind": "sfx",
+  "id": "horn",
+  "name": "horn",
+  "description": "a car horn honk",
+  "tags": [
+   "car",
+   "horn",
+   "honk",
+   "traffic"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": null,
+  "file": "catalog/sfx/horn/1/item.yaml"
+ },
+ {
+  "kind": "sfx",
+  "id": "poof",
+  "name": "poof",
+  "description": "a soft puff of air",
+  "tags": [
+   "puff",
+   "smoke",
+   "poof",
+   "disappear"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": null,
+  "file": "catalog/sfx/poof/1/item.yaml"
+ },
+ {
+  "kind": "sfx",
+  "id": "pop",
+  "name": "pop",
+  "description": "a short bubble pop: something appears",
+  "tags": [
+   "appear",
+   "pop",
+   "bubble"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": null,
+  "file": "catalog/sfx/pop/1/item.yaml"
+ },
+ {
+  "kind": "sfx",
+  "id": "riser",
+  "name": "riser",
+  "description": "tension rising before a reveal",
+  "tags": [
+   "tension",
+   "rise",
+   "suspense",
+   "build"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": null,
+  "file": "catalog/sfx/riser/1/item.yaml"
+ },
+ {
+  "kind": "sfx",
+  "id": "shimmer",
+  "name": "shimmer",
+  "description": "a magic sparkle shimmer",
+  "tags": [
+   "magic",
+   "sparkle",
+   "glow",
+   "energy"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": null,
+  "file": "catalog/sfx/shimmer/1/item.yaml"
+ },
+ {
+  "kind": "sfx",
+  "id": "sparks",
+  "name": "sparks",
+  "description": "electric crackle",
+  "tags": [
+   "spark",
+   "electric",
+   "crackle",
+   "short-circuit"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": null,
+  "file": "catalog/sfx/sparks/1/item.yaml"
+ },
+ {
+  "kind": "sfx",
+  "id": "thud",
+  "name": "thud",
+  "description": "a dull heavy impact",
+  "tags": [
+   "impact",
+   "hit",
+   "fall",
+   "landing"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": null,
+  "file": "catalog/sfx/thud/1/item.yaml"
+ },
+ {
+  "kind": "sfx",
+  "id": "whoosh",
+  "name": "whoosh",
+  "description": "air swish: a fast move, a transition",
+  "tags": [
+   "move",
+   "transition",
+   "swish"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": null,
+  "file": "catalog/sfx/whoosh/1/item.yaml"
+ },
+ {
+  "kind": "sfx",
+  "id": "zap",
+  "name": "zap",
+  "description": "a laser / energy zap",
+  "tags": [
+   "laser",
+   "zap",
+   "energy",
+   "beam"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": null,
+  "file": "catalog/sfx/zap/1/item.yaml"
+ },
+ {
+  "kind": "music",
+  "id": "itty_bitty_8bit",
+  "name": "itty_bitty_8bit",
+  "description": "chiptune alegre, games",
+  "tags": [],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": null,
+  "file": "catalog/music/itty_bitty_8bit/1/item.yaml"
+ },
+ {
+  "kind": "voice",
+  "id": "silvio",
+  "name": "silvio",
+  "description": "custom phonon voice silvio",
+  "tags": [
+   "voice",
+   "phonon"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": null,
+  "file": "catalog/voices/silvio/1/item.yaml"
+ },
+ {
+  "kind": "voice",
+  "id": "silvio_v2",
+  "name": "silvio_v2",
+  "description": "custom phonon voice silvio_v2",
+  "tags": [
+   "voice",
+   "phonon"
+  ],
+  "source": "catalog",
+  "version": 1,
+  "versions": [
+   1
+  ],
+  "thumb": null,
+  "file": "catalog/voices/silvio_v2/1/item.yaml"
+ }
+]

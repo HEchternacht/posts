@@ -1,0 +1,16 @@
+name: "Garoto gordo"
+tags: [person, boy, menino, fat, gordo, kid, obeso]
+description: "Chubby boy: green t-shirt, buzz cut, holds a phone, big belly"
+look:
+  skin: "#d9a07a"
+  hair: { style: buzz, color: "#2a1a12" }
+  beard: none
+  brows: friendly
+  glasses: false
+  hat: none
+  top: tshirt
+  bottom: pants
+  hold: phone
+  belly: 3.0
+  height: 0.88
+  colors: { top: "#2a9d8f", pants: "#34495e", shoes: "#eeeeee" }

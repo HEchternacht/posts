@@ -1,0 +1,16 @@
+name: "Júlia (engenheira de IA)"
+tags: [person, woman, mulher, engineer, engenheira, dev, tech, ia, curly, young, jovem]
+description: "Young AI engineer: curly dark hair, round glasses, violet hoodie-style sweater, holds a pointer"
+look:
+  skin: "#a86b48"
+  hair: { style: curly, color: "#1f1410" }
+  beard: none
+  brows: friendly
+  glasses: true
+  hat: none
+  top: sweater
+  bottom: pants
+  hold: pointer
+  belly: 0.1
+  height: 0.95
+  colors: { top: "#7c3aed", pants: "#1f2937", shoes: "#e5e7eb" }

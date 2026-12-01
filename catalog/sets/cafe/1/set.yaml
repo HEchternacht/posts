@@ -1,0 +1,31 @@
+# cafe — posts asset library. Docs: create_asset.md
+name: "Café (interior)"
+tags: [cafe, cafeteria, coffee shop, padaria, interior, warm]
+description: "Cosy café: counter with espresso machine at the back, shelves, windows, tables, plants, pendant lamps"
+kind: interior
+size: [9, 6]
+floor: { color: "#8b5a3c" }
+walls: { color: "#e9d8b8", height: 3.2 }
+lighting: interior
+items:
+  - { asset: counter, at: [0.4, 4.6] }
+  - { asset: coffee_machine, at: [0.9, 4.65, 1.06] }
+  - { asset: coffee_cup, at: [-0.3, 4.4, 1.06] }
+  - { asset: shelf, at: [0.4, 5.75, 1.25] }
+  - { asset: window, at: [-3, 5.95] }
+  - { asset: window, at: [3.2, 5.95] }
+  - { asset: stool, at: [-0.4, 3.9] }
+  - { asset: stool, at: [1.3, 3.9] }
+  - { asset: table, at: [-3.0, 2.6] }
+  - { asset: chair, at: [-3.0, 3.2], rot: 0 }
+  - { asset: chair, at: [-3.6, 2.4], rot: -90 }
+  - { asset: table, at: [3.1, 2.2] }
+  - { asset: chair, at: [3.1, 2.8] }
+  - { asset: chair, at: [3.7, 2.0], rot: 90 }
+  - { asset: plant, at: [-4.0, 5.3] }
+  - { asset: plant, at: [4.0, 4.9] }
+  - { asset: menu_board, at: [-1.9, 3.6], rot: 20 }
+  - { asset: pendant_lamp, at: [-1.6, 3.4] }
+  - { asset: pendant_lamp, at: [1.6, 3.4] }
+  - { asset: pendant_lamp, at: [0.4, 4.2] }
+marks: { left: [-0.8, 1.6], right: [0.8, 1.6], center: [0, 1.6], counter: [0.4, 3.6] }

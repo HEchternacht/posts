@@ -1,0 +1,12 @@
+name: "Backpack (dropped)"
+tags: [backpack, mochila, bag, loot, school bag, props]
+description: "Old green adventurer backpack with two straps, a front pocket and a gold buckle; sits on the floor"
+parts:
+  - { shape: box, size: [0.34, 0.20, 0.42], at: [0, 0, 0.21], color: "#2e6b4f" }
+  - { shape: box, size: [0.36, 0.16, 0.10], at: [0, 0.03, 0.44], color: "#265a42" }
+  - { shape: box, size: [0.26, 0.06, 0.18], at: [0, -0.12, 0.22], color: "#3b7f5e" }
+  - { shape: box, size: [0.28, 0.02, 0.10], at: [0, -0.155, 0.28], color: "#265a42" }
+  - { shape: box, size: [0.05, 0.03, 0.05], at: [0, -0.165, 0.19], color: "#f4c95d", metal: 0.8, glow: 0.4 }
+  - { shape: box, size: [0.06, 0.04, 0.34], at: [0.11, 0.12, 0.22], rot: [0, 0, -8], color: "#7a5c2e", mirror: x }
+  - { shape: cylinder, size: [0.10, 0.26], at: [0, 0.16, 0.30], rot: [0, 0, 90], color: "#c9a227" }
+  - { shape: box, size: [0.10, 0.06, 0.06], at: [0.06, 0.12, 0.13], rot: [0, 0, 22], color: "#e9e3d1" }

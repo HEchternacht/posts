@@ -1,0 +1,31 @@
+name: "Candy factory"
+tags: [candy, factory, fabrica, doces, doce, chocolate, interior, sweets]
+description: "Colorful candy factory: conveyor belt with candies, big machine, candy jars, giant lollipops"
+kind: interior
+size: [9, 6]
+floor: { color: "#f1d7e0" }
+walls: { color: "#ffb3c9", height: 3.4, trim_color: "#e63946" }
+lighting: interior
+items:
+  - { asset: candy_machine, at: [-2.8, 5.2] }
+  - { asset: conveyor, at: [1.0, 4.6] }
+  - { asset: candy_jar, at: [3.6, 4.6] }
+  - { asset: candy_jar, at: [3.6, 3.6] }
+  - { asset: lollipop, at: [-3.9, 3.0] }
+  - { asset: lollipop, at: [3.9, 2.4], rot: 20 }
+  - { asset: window, at: [1.2, 5.95] }
+  - { asset: crate, at: [-3.8, 4.0] }
+  - { asset: crate, at: [-3.8, 4.0, 0.5], rot: 15 }
+  - { asset: crate, at: [-3.3, 3.2], rot: -10 }
+  - { asset: candy_jar, at: [2.6, 5.2] }
+  - { asset: candy_jar, at: [4.2, 3.6] }
+  - { asset: candy_jar, at: [4.2, 5.2] }
+  - { asset: lollipop, at: [-1.0, 5.6], rot: -15 }
+  - { asset: lollipop, at: [4.1, 1.4], rot: 35 }
+  - { asset: pendant_lamp, at: [-1.5, 3.8] }
+  - { asset: pendant_lamp, at: [1.5, 3.8] }
+  - { asset: shelf, at: [-1.2, 5.8] }
+  - { asset: rug, at: [0, 2.6] }
+  - { asset: window, at: [-4.2, 5.95] }
+  - { asset: trash_can, at: [-4.2, 2.0] }
+marks: { left: [-0.8, 1.6], right: [0.8, 1.6], center: [0, 1.6], esteira: [0.5, 3.5] }

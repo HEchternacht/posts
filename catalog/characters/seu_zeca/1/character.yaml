@@ -1,0 +1,16 @@
+name: "Seu Zeca (vendedor)"
+tags: [person, man, homem, vendor, vendedor, ambulante, food, comida, adult, adulto, cook]
+description: "Cheerful street food vendor: bowler hat, big mustache, red apron, round belly"
+look:
+  skin: "#a86b48"
+  hair: { style: short, color: "#3a3a3a" }
+  beard: mustache
+  brows: friendly
+  glasses: false
+  hat: bowler
+  top: apron
+  bottom: pants
+  hold: none
+  belly: 0.7
+  height: 0.97
+  colors: { top: "#f2efe6", apron: "#c0392b", pants: "#3b3f58", shoes: "#2a1d12", hat: "#f4d03f" }

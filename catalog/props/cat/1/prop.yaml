@@ -1,0 +1,16 @@
+# cat — posts asset library. Docs: create_asset.md
+name: "Cat"
+tags: [cat, gato, pet, animal, bichano, street, rua]
+description: "Orange tabby cat sitting, facing the camera, 0.45 m tall; tail curled"
+parts:
+  - { shape: sphere, size: [0.3, 0.34, 0.36], at: [0, 0.02, 0.18], color: "#e08a2e" }
+  - { shape: sphere, size: [0.2, 0.2, 0.17], at: [0, -0.08, 0.38], color: "#e08a2e" }
+  - { shape: cone, size: [0.06, 0.09], at: [0.07, -0.06, 0.5], color: "#e08a2e", segs: 4 }
+  - { shape: cone, size: [0.06, 0.09], at: [-0.07, -0.06, 0.5], color: "#e08a2e", segs: 4 }
+  - { shape: sphere, size: [0.035, 0.02, 0.04], at: [0.05, -0.18, 0.4], color: "#aaff66", glow: 3 }
+  - { shape: sphere, size: [0.035, 0.02, 0.04], at: [-0.05, -0.18, 0.4], color: "#aaff66", glow: 3 }
+  - { shape: sphere, size: [0.03, 0.02, 0.02], at: [0, -0.185, 0.36], color: "#ff8fa3" }
+  - { shape: cylinder, size: [0.07, 0.18], at: [0.07, -0.1, 0.09], color: "#f2d9b0", segs: 6 }
+  - { shape: cylinder, size: [0.07, 0.18], at: [-0.07, -0.1, 0.09], color: "#f2d9b0", segs: 6 }
+  - { shape: cylinder, size: [0.06, 0.4], at: [0.2, 0.15, 0.2], rot: [0, 25, 0], color: "#b86a1c", segs: 6 }
+  - { shape: box, size: [0.18, 0.01, 0.015], at: [0, -0.01, 0.3], color: "#b86a1c" }

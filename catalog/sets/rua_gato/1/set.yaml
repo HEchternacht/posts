@@ -1,0 +1,28 @@
+# rua_gato — posts asset library. Docs: create_asset.md
+name: "Street at night (rua_gato)"
+tags: [lixo, trash, vizinhos, street, rua, city, cidade, night, noite, exterior, urban]
+description: "Night street with trash bags piled on the sidewalk and an orange cat"
+kind: exterior
+size: [14, 14]
+ground: { color: "#2a2d33" }
+lighting: night
+items:
+  - { asset: sidewalk, at: [0, 1.5] }
+  - { asset: road, at: [0, 5.5] }
+  - { asset: sidewalk, at: [0, 9.5] }
+  - { asset: building, at: [-4, 13.2] }
+  - { asset: building, at: [3, 13.2] }
+  - { asset: building, at: [9.5, 13.2] }
+  - { asset: street_lamp, at: [-3.5, 2.7, 0.15] }
+  - { asset: street_lamp, at: [3.5, 2.7, 0.15] }
+  - { asset: car, at: [2.4, 4.5] }
+  - { asset: tree, at: [-6, 2.6, 0.15] }
+  - { asset: bush, at: [5.5, 2.5, 0.15] }
+  - { asset: bench, at: [-1.8, 2.5, 0.15] }
+  - { asset: trash_can, at: [1.5, 2.6, 0.15] }
+  - { asset: fire_hydrant, at: [-4.5, 0.6, 0.15] }
+  - { asset: traffic_light, at: [6.8, 2.8, 0.15] }
+  - { asset: trash_bags, at: [2.4, 2.2, 0.15] }
+  - { asset: cat, at: [0.0, 2.0, 0.15], id: gato }
+marks: { left: [-0.8, 1.4], right: [0.8, 1.4], center: [0, 1.4], bench: [-1.8, 1.9] }
+

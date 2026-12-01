@@ -1,0 +1,23 @@
+# park_piquenique — copy of park_day. Docs: create_asset.md
+name: "park_piquenique"
+tags: [piquenique, picnic, cart, park, parque, praca, garden, jardim, day, dia, exterior, nature]
+description: "Sunny park with a picnic rug and a food cart"
+kind: exterior
+size: [14, 14]
+ground: { color: grass }
+lighting: day
+items:
+  - { asset: tree, at: [-3.5, 5] }
+  - { asset: tree, at: [4.5, 7] }
+  - { asset: pine_tree, at: [-6, 9] }
+  - { asset: pine_tree, at: [1.5, 11] }
+  - { asset: pine_tree, at: [7, 10] }
+  - { asset: bush, at: [-2.2, 3.4] }
+  - { asset: bush, at: [2.6, 3.0] }
+  - { asset: bush, at: [5.5, 4.0] }
+  - { asset: rug, at: [-0.5, 2.0], id: manta }
+  - { asset: carrinho_lanche, at: [2.0, 3.2], id: carrinho }
+  - { asset: fence, at: [-4, 8.5] }
+  - { asset: fence, at: [4, 8.5] }
+  - { asset: rock, at: [3.6, 1.8] }
+marks: { left: [-0.8, 1.5], right: [0.8, 1.5], center: [0, 1.5], manta: [-0.5, 1.7], vendedor: [1.3, 2.3], longe: [4.0, 1.4] }

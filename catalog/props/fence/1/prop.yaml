@@ -1,0 +1,7 @@
+# fence — posts asset library. Docs: create_asset.md
+name: "Picket fence"
+tags: [fence, cerca, grade, garden, park]
+description: "White picket fence section 4 m long along x"
+parts:
+  - { shape: box, size: [0.09, 0.04, 0.9], at: [-1.9, 0, 0.45], array: { count: 20, step: [0.2, 0, 0] }, color: white }
+  - { shape: box, size: [4.0, 0.03, 0.07], at: [0, 0.03, 0.3], array: { count: 2, step: [0, 0, 0.4] }, color: white }

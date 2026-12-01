@@ -1,0 +1,18 @@
+# highway_day — posts asset library. Docs: create_asset.md
+name: "Busy highway (day)"
+tags: [highway, rodovia, estrada, road, traffic, transito, carros, cars, exterior, day, dia]
+description: "Wide multi-lane highway in daylight; people stand on the centre line (y 1.5); trees, lamps and buildings far behind. Use with traffic: true"
+kind: exterior
+size: [60, 30]
+ground: { color: "#6f9a52" }
+lighting: day
+items:
+  - { asset: highway, at: [0, 1.5] }
+  - { asset: sidewalk, at: [-7, 7.4] }
+  - { asset: sidewalk, at: [7, 7.4] }
+  - { asset: street_lamp, at: [-6, 7.0, 0.15], repeat: { count: 4, step: [6, 0] } }
+  - { asset: tree, at: [-11, 9.5], repeat: { count: 6, step: [4.5, 0] } }
+  - { asset: building, at: [-9, 15], repeat: { count: 4, step: [7, 0] } }
+  - { asset: pine_tree, at: [-14, 11] }
+  - { asset: pine_tree, at: [14, 11] }
+marks: { left: [-0.8, 1.5], right: [0.8, 1.5], center: [0, 1.5], far_left: [-3, 1.5], far_right: [3, 1.5] }

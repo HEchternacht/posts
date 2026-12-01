@@ -1,0 +1,11 @@
+name: thud
+description: a dull heavy impact
+tags:
+  - impact
+  - hit
+  - fall
+  - landing
+file: sound.wav
+seconds: 0.5
+generated: true
+license: generated (ffmpeg lavfi), free

@@ -1,0 +1,17 @@
+name: "Carrinho de lanche"
+tags: [cart, carrinho, food cart, vendor, vendedor, ambulante, lanche, comida, food, street, rua, park, parque]
+description: "Street food cart 1.6 m wide with striped umbrella, wheels, sandwiches and juice on top"
+parts:
+  - { shape: box, size: [1.6, 0.8, 0.7], at: [0, 0, 0.75], color: "#f2efe6" }
+  - { shape: box, size: [1.66, 0.86, 0.06], at: [0, 0, 1.13], color: wood }
+  - { shape: box, size: [1.2, 0.04, 0.25], at: [0, -0.42, 0.9], color: "#c0392b" }
+  - { shape: cylinder, size: [0.6, 0.08], at: [0.9, 0, 0.4], rot: [90, 0, 0], color: dark, mirror: x, segs: 10 }
+  - { shape: cylinder, size: [0.05, 1.6], at: [0, 0.3, 1.9], color: "#bdc3c7" }
+  - { shape: cone, size: [2.2, 0.45], at: [0, 0.3, 2.75], top: 0.05, color: "#e74c3c", segs: 8 }
+  - { shape: cone, size: [0.8, 0.46], at: [0, 0.3, 2.76], top: 0.05, color: white, segs: 8 }
+  - { shape: box, size: [0.3, 0.2, 0.1], at: [-0.5, -0.1, 1.21], color: "#e8b04a" }
+  - { shape: box, size: [0.3, 0.2, 0.08], at: [-0.5, -0.1, 1.28], color: "#6ab04c" }
+  - { shape: box, size: [0.3, 0.2, 0.1], at: [-0.5, -0.1, 1.35], color: "#e8b04a" }
+  - { shape: cylinder, size: [0.18, 0.35], at: [0.3, -0.1, 1.33], color: "#f39c12", segs: 8 }
+  - { shape: cylinder, size: [0.18, 0.35], at: [0.55, -0.1, 1.33], color: "#8e44ad", segs: 8 }
+  - { shape: sphere, size: [0.25], at: [0.1, 0.1, 1.28], color: "#e74c3c" }

@@ -1,0 +1,8 @@
+# table — posts asset library. Docs: create_asset.md
+name: "Round café table"
+tags: [table, mesa, cafe, furniture]
+description: "Small round bistro table on one pole, 0.75 m tall"
+parts:
+  - { shape: cylinder, size: [0.8, 0.04], at: [0, 0, 0.74], color: darkwood, segs: 12 }
+  - { shape: cylinder, size: [0.07, 0.72], at: [0, 0, 0.36], color: dark }
+  - { shape: cylinder, size: [0.45, 0.03], color: dark, segs: 10 }

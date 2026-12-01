@@ -1,0 +1,10 @@
+# pendant_lamp — posts asset library. Docs: create_asset.md
+name: "Pendant lamp"
+tags: [lamp, luminaria, light, pendant, ceiling, cafe]
+description: "Ceiling lamp hanging at 2.2 m with a warm bulb (emits light)"
+parts:
+  - { shape: cylinder, size: [0.015, 1.0], at: [0, 0, 2.7], color: dark }
+  - { shape: cylinder, size: [0.42, 0.28], at: [0, 0, 2.2], top: 0.25, color: "#1f3a33", segs: 10 }
+  - { shape: sphere, size: [0.14], at: [0, 0, 2.06], color: "#fff1c4", glow: 8 }
+lights:
+  - { at: [0, 0, 1.95], power: 70, color: "#ffd59e", size: 0.1 }

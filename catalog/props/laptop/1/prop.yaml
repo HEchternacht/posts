@@ -1,0 +1,8 @@
+# laptop — posts asset library. Docs: create_asset.md
+name: "Laptop"
+tags: [laptop, notebook, computer, computador, office]
+description: "Open laptop with a glowing screen, for a desk top (z 0.76)"
+parts:
+  - { shape: box, size: [0.34, 0.24, 0.02], at: [0, 0, 0.01], color: "#b0b6bc", metal: 0.4 }
+  - { shape: box, size: [0.34, 0.02, 0.23], at: [0, 0.12, 0.12], rot: [-15, 0, 0], color: "#b0b6bc", metal: 0.4 }
+  - { shape: box, size: [0.31, 0.022, 0.2], at: [0, 0.117, 0.12], rot: [-15, 0, 0], color: "#8ecae6", glow: 2 }

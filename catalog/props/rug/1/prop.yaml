@@ -1,0 +1,7 @@
+# rug — posts asset library. Docs: create_asset.md
+name: "Rug"
+tags: [rug, tapete, carpet, floor]
+description: "Rectangular rug 2.4 x 1.6 m"
+parts:
+  - { shape: box, size: [2.4, 1.6, 0.012], color: "#b5543c" }
+  - { shape: box, size: [2.0, 1.2, 0.014], color: "#e3b04b" }

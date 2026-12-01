@@ -1,0 +1,10 @@
+name: flash
+description: a camera-flash zap
+tags:
+  - flash
+  - camera
+  - zap
+file: sound.wav
+seconds: 0.25
+generated: true
+license: generated (ffmpeg lavfi), free

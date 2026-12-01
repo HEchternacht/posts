@@ -1,0 +1,7 @@
+# road — posts asset library. Docs: create_asset.md
+name: "Road segment"
+tags: [road, rua, street, asphalt, estrada, avenida]
+description: "Straight two-lane road 14 m long along x, 5 m wide, with lane marks"
+parts:
+  - { shape: box, size: [14, 5, 0.04], at: [0, 0, 0.02], color: asphalt, rough: 0.95 }
+  - { shape: box, size: [0.9, 0.14, 0.01], at: [-6.3, 0, 0.045], array: { count: 8, step: [1.8, 0, 0] }, color: "#e8e4d8" }

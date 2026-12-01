@@ -1,0 +1,9 @@
+# plant — posts asset library. Docs: create_asset.md
+name: "Potted plant"
+tags: [plant, planta, vaso, green, decor]
+description: "Leafy plant in a terracotta pot, about 1 m tall"
+parts:
+  - { shape: cylinder, size: [0.36, 0.38], top: 1.25, color: "#b5603a", segs: 8 }
+  - { shape: sphere, size: [0.55, 0.55, 0.5], at: [0, 0, 0.62], color: leaf, segs: 6 }
+  - { shape: sphere, size: [0.4], at: [0.15, 0.05, 0.88], color: "#4f9a43", segs: 6 }
+  - { shape: sphere, size: [0.35], at: [-0.14, -0.06, 0.82], color: "#2f6b2a", segs: 6 }

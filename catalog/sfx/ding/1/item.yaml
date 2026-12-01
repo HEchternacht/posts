@@ -1,0 +1,10 @@
+name: ding
+description: "a bright bell: correct, a fact lands"
+tags:
+  - correct
+  - bell
+  - notification
+file: sound.wav
+seconds: 1.2
+generated: true
+license: generated (ffmpeg lavfi), free

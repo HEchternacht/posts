@@ -1,0 +1,10 @@
+# traffic_light — posts asset library. Docs: create_asset.md
+name: "Traffic light"
+tags: [traffic light, semaforo, street, rua, sinal]
+description: "Traffic light on a pole, 3.8 m, showing green"
+parts:
+  - { shape: cylinder, size: [0.12, 3.0], at: [0, 0, 1.5], color: "#2d3436" }
+  - { shape: box, size: [0.36, 0.3, 0.95], at: [0, 0, 3.3], color: "#1e1e1e" }
+  - { shape: sphere, size: [0.2, 0.08, 0.2], at: [0, -0.16, 3.6], color: "#5a1a1a" }
+  - { shape: sphere, size: [0.2, 0.08, 0.2], at: [0, -0.16, 3.3], color: "#5a4a1a" }
+  - { shape: sphere, size: [0.2, 0.08, 0.2], at: [0, -0.16, 3.0], color: "#2ecc71", glow: 6 }

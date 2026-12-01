@@ -1,0 +1,8 @@
+# desk — posts asset library. Docs: create_asset.md
+name: "Desk"
+tags: [desk, mesa, escrivaninha, office, school, classroom]
+description: "Rectangular desk 1.2 x 0.6 m, 0.75 m tall"
+parts:
+  - { shape: box, size: [1.2, 0.6, 0.04], at: [0, 0, 0.74], color: "#c49a6c" }
+  - { shape: box, size: [0.05, 0.05, 0.72], at: [0.55, 0.25, 0.36], color: dark, mirror: x }
+  - { shape: box, size: [0.05, 0.05, 0.72], at: [0.55, -0.25, 0.36], color: dark, mirror: x }

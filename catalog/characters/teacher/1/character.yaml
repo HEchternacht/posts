@@ -1,0 +1,6 @@
+# teacher — posts asset library. Docs: create_asset.md
+name: "Teacher"
+tags: [person, teacher, professor, old man, idoso, scientist]
+description: "Old teacher: white wild hair + beard, round glasses, tweed jacket, red tie, pointer stick (the original)"
+blend: teacher.blend
+collection: Teacher

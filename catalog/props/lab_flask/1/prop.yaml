@@ -1,0 +1,8 @@
+# lab_flask — a prop for the posts asset library. Docs: create_asset.md
+# Units: metres. The prop stands on the floor at (0, 0); x = width, y = depth, z = up. The camera looks from -y.
+name: "lab_flask"
+tags: [lab_flask]
+description: "describe it in one line"
+parts:
+  - { shape: box, size: [0.8, 0.5, 0.75], color: wood }            # no "at" = resting on the floor, centred
+  - { shape: cylinder, size: [0.06, 0.7], at: [0.33, 0.2, 0.35], color: darkwood, mirror: x }   # [diameter, height]

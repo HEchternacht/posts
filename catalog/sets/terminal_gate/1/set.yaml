@@ -1,0 +1,26 @@
+# terminal_gate — posts asset library
+name: "Terminal Gate (Aeroporto)"
+tags: [airport, aeroporto, gate, terminal, aviao, flight, interior, day]
+description: "Modern airport gate: floor-to-ceiling windows showing runway, boarding counter, benches, plants"
+kind: interior
+size: [10, 6]
+floor: { color: "#95a5a6", rough: 0.1 }
+walls: { color: "#ecf0f1", height: 3.5, trim_color: "#7f8c8d" }
+lighting: day
+items:
+  - { asset: window, at: [-3.2, 5.95] }
+  - { asset: window, at: [-1.1, 5.95] }
+  - { asset: window, at: [1.1, 5.95] }
+  - { asset: window, at: [3.2, 5.95] }
+  - { asset: counter, at: [1.2, 4.5] }
+  - { asset: coffee_cup, at: [1.0, 4.4, 1.06] }
+  - { asset: bench, at: [-2.6, 3.6] }
+  - { asset: backpack, at: [-3.2, 2.8] }
+  - { asset: plant, at: [4.2, 5.2] }
+  - { asset: plant, at: [-4.2, 5.2] }
+marks:
+  left: [-1.0, 1.6]
+  right: [1.2, 1.6]
+  center: [0.0, 1.6]
+  counter: [1.2, 3.3]
+  window: [-1.8, 3.6]

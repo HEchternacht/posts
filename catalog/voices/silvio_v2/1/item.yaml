@@ -1,0 +1,8 @@
+name: silvio_v2
+description: custom phonon voice silvio_v2
+tags:
+  - voice
+  - phonon
+file: voice.safetensors
+provider: phonon
+language: pt

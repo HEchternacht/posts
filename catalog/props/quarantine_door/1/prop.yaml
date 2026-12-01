@@ -1,0 +1,36 @@
+# quarantine_door — posts asset library. Docs: create_asset.md   (adapted from: door)
+name: "Quarantine lab door"
+tags: [door, porta, quarantine, quarentena, lab, laboratorio, laboratório, biohazard, risco biologico, risco biológico, hazard tape, fita zebrada, last of us, zombie, zumbi, fungus, fungo, hospital, glass door, porta de vidro]
+description: "Pale lab door 1 x 2.1 m with a see-through glass window, yellow-black hazard tape in an X, biohazard sign and red QUARENTENA sign above (Last of Us parody)"
+parts:
+  # frame (open in the middle so the window stays see-through)
+  - { shape: box, size: [0.085, 0.12, 2.18], at: [-0.5175, 0, 1.09], color: "#6f7a80", metal: 0.5, rough: 0.4, mirror: x }
+  - { shape: box, size: [1.12, 0.12, 0.1], at: [0, 0, 2.13], color: "#6f7a80", metal: 0.5, rough: 0.4 }
+  # door slab around the window hole
+  - { shape: box, size: [0.95, 0.08, 1.1], at: [0, 0, 0.55], color: "#c8d2cf", metal: 0.3, rough: 0.5 }
+  - { shape: box, size: [0.95, 0.08, 0.28], at: [0, 0, 1.94], color: "#c8d2cf", metal: 0.3, rough: 0.5 }
+  - { shape: box, size: [0.175, 0.08, 0.7], at: [-0.3875, 0, 1.45], color: "#c8d2cf", metal: 0.3, rough: 0.5, mirror: x }
+  # window: glass + metal rim
+  - { shape: box, size: [0.6, 0.02, 0.7], at: [0, 0, 1.45], color: "#bfe6f2", alpha: 0.18, rough: 0.05 }
+  - { shape: box, size: [0.68, 0.03, 0.04], at: [0, -0.045, 1.08], color: "#4a5257", metal: 0.7, rough: 0.3, array: { count: 2, step: [0, 0, 0.74] } }
+  - { shape: box, size: [0.04, 0.03, 0.78], at: [-0.32, -0.045, 1.45], color: "#4a5257", metal: 0.7, rough: 0.3, mirror: x }
+  # kick plate + push handle
+  - { shape: box, size: [0.95, 0.01, 0.22], at: [0, -0.045, 0.13], color: "#8e979c", metal: 0.8, rough: 0.35 }
+  - { shape: box, size: [0.04, 0.06, 0.3], at: [0.38, -0.07, 1.0], color: "#b0b8bd", metal: 0.9, rough: 0.25 }
+  # hazard tape X (mirror x makes the second diagonal)
+  - { shape: box, size: [2.33, 0.006, 0.09], at: [0, -0.1, 1.09], rot: [0, -63.43, 0], color: "#f5c518", rough: 0.6, mirror: x }
+  - { shape: box, size: [0.045, 0.008, 0.092], at: [-0.489, -0.102, 0.112], rot: [0, -63.43, 0], color: "#111111", array: { count: 24, step: [0.0425, 0, 0.085] }, mirror: x }
+  # biohazard sign (low on the door, between the tape legs)
+  - { shape: box, size: [0.3, 0.01, 0.34], at: [0, -0.05, 0.42], color: "#f5c518", rough: 0.5 }
+  - { shape: box, size: [0.27, 0.012, 0.31], at: [0, -0.052, 0.42], color: "#151515" }
+  - { shape: box, size: [0.25, 0.014, 0.29], at: [0, -0.054, 0.42], color: "#f5c518", rough: 0.5 }
+  - { shape: torus, size: [0.1, 0.1, 0.016], at: [0, -0.062, 0.505], rot: [90, 0, 0], color: "#151515", segs: 16 }
+  - { shape: torus, size: [0.1, 0.1, 0.016], at: [-0.043, -0.062, 0.43], rot: [90, 0, 0], color: "#151515", segs: 16 }
+  - { shape: torus, size: [0.1, 0.1, 0.016], at: [0.043, -0.062, 0.43], rot: [90, 0, 0], color: "#151515", segs: 16 }
+  - { shape: torus, size: [0.055, 0.055, 0.014], at: [0, -0.064, 0.455], rot: [90, 0, 0], color: "#151515", segs: 16 }
+  - { shape: text, text: "RISCO BIOLÓGICO", size: [0.22, 0.006, 0.035], at: [0, -0.062, 0.315], color: "#151515" }
+  # QUARENTENA sign above the door
+  - { shape: box, size: [1.0, 0.04, 0.24], at: [0, -0.08, 2.34], color: "#b3201b", rough: 0.5 }
+  - { shape: box, size: [0.96, 0.042, 0.2], at: [0, -0.081, 2.34], color: "#d12a22", rough: 0.5 }
+  - { shape: text, text: "QUARENTENA", size: [0.84, 0.02, 0.13], at: [0, -0.105, 2.34], color: "#fff4e0", glow: 0.6 }
+  - { shape: box, size: [0.03, 0.03, 0.12], at: [-0.35, -0.03, 2.47], color: "#4a5257", mirror: x }

@@ -1,0 +1,93 @@
+# ant_terrarium — posts asset library. Docs: create_asset.md
+# Units: metres. Stands on the floor at (0, 0); x = width, y = depth, z = up. The camera looks from -y.
+# Animated: "march" = 15 leafcutter ants walking an endless loop on the soil (driver-based, seamless, any take length).
+name: "Ant terrarium on a lab bench (animated)"
+tags: [ant, ants, formiga, formigas, leafcutter, saúva, sauva, cortadeira, terrarium, terrario, terrário, formicario,
+       formicário, ant farm, fungus, fungo, fungus garden, jardim de fungo, glass box, aquario, vidro, glass, lab bench,
+       bancada, laboratorio, laboratório, lab, science, ciencia, ciência, biology, biologia, insect, inseto, animated, animado]
+description: "Glass box 60x40x35 cm on a dark lab bench: soil, twigs, leaf pile, cream fungus garden, 15 leafcutter ants marching a loop nonstop"
+parts:
+  # --- lab bench (top at z = 0.90)
+  - { shape: box, size: [1.3, 0.7, 0.04], at: [0, 0, 0.88], color: "#37424a", rough: 0.4 }
+  - { shape: box, size: [0.05, 0.05, 0.86], at: [0.6, 0.29, 0.43], color: "#9aa4ab", metal: 0.6, rough: 0.4, mirror: xy }
+  - { shape: box, size: [1.2, 0.6, 0.025], at: [0, 0, 0.2], color: "#5b666e" }
+  - { shape: box, size: [0.34, 0.26, 0.2], at: [-0.35, 0.05, 0.31], color: "#b8875a" }           # storage box on the shelf
+  # bench dressing: petri dishes, notebook, a little jar
+  - { shape: cylinder, size: [0.1, 0.014], at: [0.5, -0.17, 0.907], color: "#dfeff2", alpha: 0.5, rough: 0.1, segs: 14 }
+  - { shape: cylinder, size: [0.1, 0.014], at: [0.52, -0.16, 0.921], color: "#e8f1d8", alpha: 0.6, rough: 0.1, segs: 14 }
+  - { shape: box, size: [0.16, 0.22, 0.018], at: [-0.5, -0.12, 0.909], rot: [0, 0, 12], color: "#e94f37" }
+  - { shape: box, size: [0.15, 0.21, 0.004], at: [-0.5, -0.12, 0.92], rot: [0, 0, 12], color: "#f4efe3" }
+  - { shape: cylinder, size: [0.06, 0.1], at: [0.5, 0.15, 0.95], color: "#a7d3dc", alpha: 0.55, rough: 0.1, segs: 10 }
+  - { shape: cylinder, size: [0.065, 0.02], at: [0.5, 0.15, 1.01], color: "#2d3436", segs: 10 }
+  # --- glass box 60 x 40 x 35 cm
+  - { shape: box, size: [0.6, 0.4, 0.006], at: [0, 0, 0.903], color: "#cfe8ef", alpha: 0.35, rough: 0.05 }
+  - { shape: box, size: [0.6, 0.006, 0.35], at: [0, 0.197, 1.075], color: "#cfe8ef", alpha: 0.09, rough: 0.05, mirror: y }
+  - { shape: box, size: [0.006, 0.4, 0.35], at: [0.297, 0, 1.075], color: "#cfe8ef", alpha: 0.09, rough: 0.05, mirror: x }
+  - { shape: box, size: [0.014, 0.014, 0.35], at: [0.3, 0.2, 1.075], color: "#2b2f33", metal: 0.5, rough: 0.4, mirror: xy }
+  - { shape: box, size: [0.614, 0.014, 0.014], at: [0, 0.2, 1.25], color: "#2b2f33", metal: 0.5, rough: 0.4, mirror: y }
+  - { shape: box, size: [0.014, 0.4, 0.014], at: [0.3, 0, 1.25], color: "#2b2f33", metal: 0.5, rough: 0.4, mirror: x }
+  - { shape: box, size: [0.614, 0.014, 0.014], at: [0, 0.2, 0.907], color: "#2b2f33", metal: 0.5, rough: 0.4, mirror: y }
+  - { shape: box, size: [0.014, 0.4, 0.014], at: [0.3, 0, 0.907], color: "#2b2f33", metal: 0.5, rough: 0.4, mirror: x }
+  # --- soil (top at z = 0.976) + mounds
+  - { shape: box, size: [0.585, 0.385, 0.07], at: [0, 0, 0.941], color: "#5a3a22" }
+  - { shape: sphere, size: [0.16, 0.12, 0.05], at: [-0.2, 0.12, 0.976], color: "#4a2f1b", segs: 8 }
+  - { shape: sphere, size: [0.1, 0.08, 0.03], at: [0.05, 0.13, 0.976], color: "#6b4529", segs: 7 }
+  - { shape: sphere, size: [0.06, 0.05, 0.025], at: [-0.05, -0.05, 0.976], color: "#6b4529", segs: 6 }
+  - { shape: sphere, size: [0.03, 0.025, 0.02], at: [0.25, -0.15, 0.98], color: "#8d8a84", segs: 5 }   # pebbles
+  - { shape: sphere, size: [0.022, 0.02, 0.016], at: [-0.25, -0.14, 0.98], color: "#a19d96", segs: 5 }
+  # --- fungus garden (the ants' farm): cream spongy blobs, right-back
+  - { shape: sphere, size: [0.12, 0.09, 0.07], at: [0.19, 0.11, 0.99], color: "#efe6cf", segs: 7 }
+  - { shape: sphere, size: [0.07, 0.06, 0.05], at: [0.13, 0.14, 1.0], color: "#f6f0de", segs: 6 }
+  - { shape: sphere, size: [0.06, 0.05, 0.05], at: [0.24, 0.07, 1.01], color: "#e4d8b8", segs: 6 }
+  - { shape: sphere, size: [0.04, 0.04, 0.035], at: [0.19, 0.12, 1.03], color: "#fbf7ea", segs: 6 }
+  - { shape: sphere, size: [0.035, 0.03, 0.03], at: [0.15, 0.08, 1.015], color: "#d9cba4", segs: 5 }
+  - { shape: sphere, size: [0.03, 0.03, 0.028], at: [0.22, 0.13, 1.035], color: "#f1e9d2", segs: 5 }
+  - { shape: sphere, size: [0.028, 0.025, 0.025], at: [0.1, 0.12, 1.0], color: "#e9dfc3", segs: 5 }
+  - { shape: sphere, size: [0.025, 0.025, 0.022], at: [0.25, 0.12, 1.0], color: "#d2c296", segs: 5 }
+  # --- leaf pile (left-back) + leaves around
+  - { shape: sphere, size: [0.07, 0.03, 0.006], at: [-0.21, 0.1, 1.0], rot: [0, 8, 25], color: "#4f9a3a", segs: 6 }
+  - { shape: sphere, size: [0.06, 0.028, 0.006], at: [-0.17, 0.13, 0.995], rot: [0, -6, -40], color: "#6dbb48", segs: 6 }
+  - { shape: sphere, size: [0.065, 0.03, 0.006], at: [-0.24, 0.14, 0.997], rot: [5, 0, 70], color: "#3f8a35", segs: 6 }
+  - { shape: sphere, size: [0.05, 0.024, 0.005], at: [-0.2, 0.08, 1.006], rot: [0, 0, -10], color: "#86c95a", segs: 6 }
+  - { shape: sphere, size: [0.05, 0.022, 0.005], at: [0.1, -0.03, 0.979], rot: [0, 0, 50], color: "#b3a23e", segs: 6 }
+  # --- twigs: one lying across the ant trail (they climb over it), one along the back, one leaning stick with a leaf
+  - { shape: cylinder, size: [0.011, 0.13], at: [0, -0.123, 0.982], rot: [90, 0, 8], color: "#6d4c2f", segs: 6 }
+  - { shape: cylinder, size: [0.01, 0.32], at: [-0.02, 0.15, 0.982], rot: [0, 90, -12], color: "#7a5636", segs: 6 }
+  - { shape: cylinder, size: [0.012, 0.3], at: [-0.05, 0.14, 1.1], rot: [-10, 28, 0], color: "#6d4c2f", segs: 6 }
+  - { shape: cylinder, size: [0.007, 0.08], at: [-0.02, 0.135, 1.17], rot: [0, -40, 0], color: "#6d4c2f", segs: 5 }
+  - { shape: sphere, size: [0.06, 0.028, 0.005], at: [0.015, 0.13, 1.19], rot: [0, -30, 15], color: "#5aa83f", segs: 6 }
+march:
+  # leafcutters carrying green leaf bits from the leaf pile to the fungus garden
+  - path: [[-0.21, 0.03, 0.976], [-0.19, -0.07, 0.976], [-0.11, -0.12, 0.976], [-0.025, -0.125, 0.98], [0, -0.123, 0.999],
+           [0.025, -0.12, 0.98], [0.11, -0.11, 0.976], [0.19, -0.07, 0.976], [0.22, 0.0, 0.976], [0.17, 0.05, 0.976],
+           [0.08, 0.035, 0.976], [0.0, 0.05, 0.976], [-0.09, 0.06, 0.976], [-0.17, 0.06, 0.976]]
+    count: 10
+    speed: 0.035
+    bob: 0.0012
+    jitter: 0.4
+    parts:
+      - { shape: sphere, size: [0.011, 0.008, 0.007], at: [-0.009, 0, 0.0055], color: "#7a3416", segs: 6 }   # abdomen
+      - { shape: sphere, size: [0.007, 0.0045, 0.0045], at: [-0.001, 0, 0.0055], color: "#8f4119", segs: 5 } # thorax
+      - { shape: sphere, size: [0.0075, 0.007, 0.006], at: [0.0055, 0, 0.0065], color: "#7a3416", segs: 6 }  # head
+      - { shape: box, size: [0.0012, 0.017, 0.001], at: [-0.004, 0, 0.0025], rot: [0, 0, 25], color: "#4a1f0c" }  # legs
+      - { shape: box, size: [0.0012, 0.017, 0.001], at: [-0.001, 0, 0.0025], color: "#4a1f0c" }
+      - { shape: box, size: [0.0012, 0.017, 0.001], at: [0.002, 0, 0.0025], rot: [0, 0, -25], color: "#4a1f0c" }
+      - { shape: box, size: [0.007, 0.0008, 0.0008], at: [0.011, 0.002, 0.0095], rot: [0, -35, 25], color: "#4a1f0c", mirror: y }
+      - { shape: box, size: [0.015, 0.0012, 0.013], at: [0.009, 0, 0.017], rot: [0, -12, 0], color: "#63b843" }   # leaf bit
+  # workers without load, in between
+  - path: [[-0.21, 0.03, 0.976], [-0.19, -0.07, 0.976], [-0.11, -0.12, 0.976], [-0.025, -0.125, 0.98], [0, -0.123, 0.999],
+           [0.025, -0.12, 0.98], [0.11, -0.11, 0.976], [0.19, -0.07, 0.976], [0.22, 0.0, 0.976], [0.17, 0.05, 0.976],
+           [0.08, 0.035, 0.976], [0.0, 0.05, 0.976], [-0.09, 0.06, 0.976], [-0.17, 0.06, 0.976]]
+    count: 5
+    speed: 0.035
+    bob: 0.0012
+    jitter: 0.4
+    phase: 0.05
+    parts:
+      - { shape: sphere, size: [0.011, 0.008, 0.007], at: [-0.009, 0, 0.0055], color: "#7a3416", segs: 6 }
+      - { shape: sphere, size: [0.007, 0.0045, 0.0045], at: [-0.001, 0, 0.0055], color: "#8f4119", segs: 5 }
+      - { shape: sphere, size: [0.0075, 0.007, 0.006], at: [0.0055, 0, 0.0065], color: "#7a3416", segs: 6 }
+      - { shape: box, size: [0.0012, 0.017, 0.001], at: [-0.004, 0, 0.0025], rot: [0, 0, 25], color: "#4a1f0c" }
+      - { shape: box, size: [0.0012, 0.017, 0.001], at: [-0.001, 0, 0.0025], color: "#4a1f0c" }
+      - { shape: box, size: [0.0012, 0.017, 0.001], at: [0.002, 0, 0.0025], rot: [0, 0, -25], color: "#4a1f0c" }
+      - { shape: box, size: [0.007, 0.0008, 0.0008], at: [0.011, 0.002, 0.0095], rot: [0, -35, 25], color: "#4a1f0c", mirror: y }

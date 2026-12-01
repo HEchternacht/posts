@@ -1,0 +1,20 @@
+# mini_plane — posts asset library
+name: "Mini Airplane"
+tags: [airplane, aviao, plane, jet, jato, flight]
+description: "Stylized low-poly white commercial passenger jet with blue tail and wings"
+parts:
+  # Fuselage (central cylinder along y)
+  - { shape: cylinder, size: [0.45, 2.2], at: [0, 0, 0.35], rot: [90, 0, 0], color: "#f8f9fa", rough: 0.3, segs: 10 }
+  # Nose (sphere slightly stretched)
+  - { shape: sphere, size: [0.44, 0.6, 0.44], at: [0, -1.2, 0.35], color: "#f8f9fa", rough: 0.3, segs: 8 }
+  # Cockpit windshield (dark glass)
+  - { shape: box, size: [0.28, 0.22, 0.1], at: [0, -1.05, 0.52], rot: [-15, 0, 0], color: "#1a252f", glow: 0.8 }
+  # Wings (spanning x, swept back slightly)
+  - { shape: box, size: [2.8, 0.5, 0.05], at: [0, 0.0, 0.35], color: "#2980b9", rough: 0.4 }
+  # Jet Engines under wings
+  - { shape: cylinder, size: [0.22, 0.55], at: [-0.75, 0.05, 0.18], rot: [90, 0, 0], color: "#7f8c8d", segs: 8 }
+  - { shape: cylinder, size: [0.22, 0.55], at: [0.75, 0.05, 0.18], rot: [90, 0, 0], color: "#7f8c8d", segs: 8 }
+  # Vertical Stabilizer / Tail fin
+  - { shape: wedge, size: [0.08, 0.5, 0.65], at: [0, 0.95, 0.72], rot: [0, 0, 180], color: "#2980b9" }
+  # Horizontal tail wings
+  - { shape: box, size: [1.0, 0.28, 0.04], at: [0, 1.05, 0.52], color: "#2980b9" }

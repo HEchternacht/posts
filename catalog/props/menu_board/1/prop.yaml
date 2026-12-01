@@ -1,0 +1,11 @@
+# menu_board — posts asset library. Docs: create_asset.md
+name: "Chalk menu board"
+tags: [menu, cardapio, chalkboard, sign, placa, cafe]
+description: "A-frame chalkboard sign on the floor, 1 m tall"
+parts:
+  - { shape: box, size: [0.6, 0.04, 0.95], at: [0, -0.12, 0.47], rot: [-12, 0, 0], color: darkwood }
+  - { shape: box, size: [0.5, 0.05, 0.75], at: [0, -0.135, 0.5], rot: [-12, 0, 0], color: "#2f4a3c" }
+  - { shape: box, size: [0.6, 0.04, 0.95], at: [0, 0.12, 0.47], rot: [12, 0, 0], color: darkwood }
+  - { shape: box, size: [0.3, 0.06, 0.03], at: [0, -0.15, 0.68], rot: [-12, 0, 0], color: "#f3efe4" }
+  - { shape: box, size: [0.35, 0.06, 0.03], at: [0, -0.16, 0.55], rot: [-12, 0, 0], color: "#f6d55c" }
+  - { shape: box, size: [0.25, 0.06, 0.03], at: [0, -0.17, 0.42], rot: [-12, 0, 0], color: "#f3efe4" }

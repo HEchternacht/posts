@@ -1,0 +1,10 @@
+name: whoosh
+description: "air swish: a fast move, a transition"
+tags:
+  - move
+  - transition
+  - swish
+file: sound.wav
+seconds: 0.55
+generated: true
+license: generated (ffmpeg lavfi), free

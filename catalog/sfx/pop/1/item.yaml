@@ -1,0 +1,10 @@
+name: pop
+description: "a short bubble pop: something appears"
+tags:
+  - appear
+  - pop
+  - bubble
+file: sound.wav
+seconds: 0.12
+generated: true
+license: generated (ffmpeg lavfi), free

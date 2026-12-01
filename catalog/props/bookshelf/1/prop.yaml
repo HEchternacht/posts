@@ -1,0 +1,12 @@
+# bookshelf — posts asset library. Docs: create_asset.md
+name: "Bookshelf"
+tags: [bookshelf, estante, books, livros, library, office]
+description: "Tall bookshelf full of books, 1.2 x 2 m; against a wall"
+parts:
+  - { shape: box, size: [1.2, 0.35, 0.04], array: { count: 5, step: [0, 0, 0.48] }, at: [0, 0, 0.02], color: darkwood }
+  - { shape: box, size: [0.04, 0.35, 1.98], at: [0.58, 0, 0.99], color: darkwood, mirror: x }
+  - { shape: box, size: [1.2, 0.02, 1.98], at: [0, 0.17, 0.99], color: "#4a3020" }
+  - { shape: box, size: [0.07, 0.25, 0.32], at: [-0.5, 0, 0.2], array: { count: 7, step: [0.09, 0, 0] }, color: "#b03a2e" }
+  - { shape: box, size: [0.07, 0.25, 0.36], at: [-0.45, 0, 0.7], array: { count: 9, step: [0.1, 0, 0] }, color: "#2e5e8c" }
+  - { shape: box, size: [0.07, 0.25, 0.3], at: [-0.5, 0, 1.17], array: { count: 6, step: [0.09, 0, 0] }, color: "#d4a017" }
+  - { shape: box, size: [0.07, 0.25, 0.34], at: [-0.2, 0, 1.66], array: { count: 7, step: [0.1, 0, 0] }, color: "#3f8f4f" }

@@ -1,0 +1,21 @@
+name: "Sandwich (ham and cheese)"
+tags: [sandwich, sanduiche, sanduíche, misto, misto quente, ham, presunto, cheese, queijo, bread, pao, pão, food, comida, lanche, snack, bitten, mordido, hand prop]
+description: "Hand-held half ham-and-cheese sandwich on white bread, cut diagonally, top corner bitten, lettuce peeking out (8 cm tall, stands on its cut edge)"
+parts:
+  - {"shape": "pie", "size": [0.1629, 0.1629, 0.012], "arc": 90, "start": 225, "segs": 1, "rot": [90, 0, 0], "at": [-0.0224, -0.0105, 0.0626], "color": "#f4ecd6", "mirror": "x"}
+  - {"shape": "pie", "size": [0.1312, 0.1312, 0.012], "arc": 90, "start": 225, "segs": 1, "rot": [90, 0, 0], "at": [0, -0.0105, 0.0514], "color": "#f4ecd6"}
+  - {"shape": "pie", "size": [0.1759, 0.1759, 0.003], "arc": 90, "start": 225, "segs": 1, "rot": [90, 0, 0], "at": [-0.0224, -0.003, 0.0657], "color": "#f5c02a", "mirror": "x"}
+  - {"shape": "pie", "size": [0.1417, 0.1417, 0.003], "arc": 90, "start": 225, "segs": 1, "rot": [90, 0, 0], "at": [0, -0.003, 0.0539], "color": "#f5c02a"}
+  - {"shape": "pie", "size": [0.1808, 0.1808, 0.004], "arc": 90, "start": 225, "segs": 1, "rot": [90, 0, 0], "at": [-0.0224, 0.0005, 0.0668], "color": "#e07f8c", "mirror": "x"}
+  - {"shape": "pie", "size": [0.1457, 0.1457, 0.004], "arc": 90, "start": 225, "segs": 1, "rot": [90, 0, 0], "at": [0, 0.0005, 0.0548], "color": "#e07f8c"}
+  - {"shape": "pie", "size": [0.1873, 0.1873, 0.002], "arc": 90, "start": 225, "segs": 1, "rot": [90, 0, 0], "at": [-0.0224, 0.0035, 0.0684], "color": "#7cbf4a", "mirror": "x"}
+  - {"shape": "pie", "size": [0.1509, 0.1509, 0.002], "arc": 90, "start": 225, "segs": 1, "rot": [90, 0, 0], "at": [0, 0.0035, 0.056], "color": "#7cbf4a"}
+  - {"shape": "pie", "size": [0.1629, 0.1629, 0.012], "arc": 90, "start": 225, "segs": 1, "rot": [90, 0, 0], "at": [-0.0224, 0.0105, 0.0626], "color": "#f4ecd6", "mirror": "x"}
+  - {"shape": "pie", "size": [0.1312, 0.1312, 0.012], "arc": 90, "start": 225, "segs": 1, "rot": [90, 0, 0], "at": [0, 0.0105, 0.0514], "color": "#f4ecd6"}
+  - {"shape": "box", "size": [0.0815, 0.0125, 0.004], "at": [-0.052, -0.0105, 0.0346], "rot": [0, -45, 0], "color": "#c8945a"}
+  - {"shape": "box", "size": [0.0815, 0.0125, 0.004], "at": [0.052, -0.0105, 0.0346], "rot": [0, 45, 0], "color": "#c8945a"}
+  - {"shape": "box", "size": [0.0815, 0.0125, 0.004], "at": [-0.052, 0.0105, 0.0346], "rot": [0, -45, 0], "color": "#c8945a"}
+  - {"shape": "box", "size": [0.0815, 0.0125, 0.004], "at": [0.052, 0.0105, 0.0346], "rot": [0, 45, 0], "color": "#c8945a"}
+  - {"shape": "sphere", "size": [0.022, 0.004, 0.014], "at": [-0.068, 0.0035, 0.001], "array": {"count": 8, "step": [0.0194, 0, 0]}, "color": "#6fb53f", "segs": 6}
+  - {"shape": "sphere", "size": [0.02, 0.004, 0.012], "at": [-0.0664, 0.0035, 0.025], "array": {"count": 3, "step": [0.016, 0, 0.016]}, "rot": [0, -45, 0], "color": "#6fb53f", "segs": 6}
+  - {"shape": "sphere", "size": [0.02, 0.004, 0.012], "at": [0.0664, 0.0035, 0.025], "array": {"count": 3, "step": [-0.016, 0, 0.016]}, "rot": [0, 45, 0], "color": "#6fb53f", "segs": 6}

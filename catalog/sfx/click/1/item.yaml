@@ -1,0 +1,10 @@
+name: click
+description: a small UI click
+tags:
+  - click
+  - tick
+  - button
+file: sound.wav
+seconds: 0.05
+generated: true
+license: generated (ffmpeg lavfi), free

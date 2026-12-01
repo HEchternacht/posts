@@ -1,0 +1,11 @@
+name: applause
+description: a short crowd applause
+tags:
+  - applause
+  - clap
+  - celebration
+  - crowd
+file: sound.wav
+seconds: 2.5
+generated: true
+license: generated (ffmpeg lavfi), free

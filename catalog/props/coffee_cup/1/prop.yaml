@@ -1,0 +1,9 @@
+# coffee_cup — posts asset library. Docs: create_asset.md
+name: "Coffee cup"
+tags: [cup, xicara, caneca, coffee, cafe, mug]
+description: "White coffee cup on a saucer, 10 cm"
+parts:
+  - { shape: cylinder, size: [0.15, 0.012], color: white, segs: 12 }
+  - { shape: cylinder, size: [0.08, 0.075], at: [0, 0, 0.05], top: 1.2, color: white, segs: 10 }
+  - { shape: torus, size: [0.045, 0.045, 0.012], at: [0.05, 0, 0.055], rot: [90, 0, 0], color: white }
+  - { shape: cylinder, size: [0.085, 0.004], at: [0, 0, 0.087], color: "#4a2c17", segs: 10 }

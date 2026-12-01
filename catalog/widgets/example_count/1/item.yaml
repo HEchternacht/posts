@@ -1,0 +1,8 @@
+name: example_count
+description: "example widget: a number counting up (copy it to start a new widget)"
+tags:
+  - example
+  - number
+  - counter
+props:
+  - label

@@ -1,0 +1,11 @@
+name: poof
+description: a soft puff of air
+tags:
+  - puff
+  - smoke
+  - poof
+  - disappear
+file: sound.wav
+seconds: 0.45
+generated: true
+license: generated (ffmpeg lavfi), free

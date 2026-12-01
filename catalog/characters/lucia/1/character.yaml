@@ -1,0 +1,15 @@
+# lucia — posts asset library. Docs: create_asset.md
+name: "Dona Lúcia"
+tags: [person, woman, mulher, old, idosa, grandma, avo, vizinha]
+description: "Older woman: grey bun, glasses, purple sweater, brown skirt, carries a book"
+look:
+  skin: "#e0b08f"
+  hair: { style: bun, color: "#bdbdbd" }
+  beard: none
+  glasses: true
+  top: sweater
+  bottom: skirt
+  hold: book
+  belly: 0.6
+  height: 0.9
+  colors: { top: "#7d3c98", pants: "#6b4423", shoes: "#2b1a12", accent: "#c0392b" }

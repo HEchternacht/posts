@@ -1,0 +1,11 @@
+name: crash
+description: "metal crash: a car accident"
+tags:
+  - crash
+  - car
+  - metal
+  - impact
+file: sound.wav
+seconds: 1.2
+generated: true
+license: generated (ffmpeg lavfi), free

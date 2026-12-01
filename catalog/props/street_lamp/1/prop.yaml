@@ -1,0 +1,12 @@
+# street_lamp — posts asset library. Docs: create_asset.md
+name: "Street lamp"
+tags: [street lamp, poste, lamp, light, luz, street, rua, park]
+description: "4 m street lamp; the head reaches +x; emits warm light (great at night)"
+parts:
+  - { shape: cylinder, size: [0.28, 0.3], color: "#2d3436" }
+  - { shape: cylinder, size: [0.12, 4.0], at: [0, 0, 2.0], color: "#2d3436" }
+  - { shape: box, size: [0.75, 0.08, 0.08], at: [0.32, 0, 3.96], color: "#2d3436" }
+  - { shape: box, size: [0.45, 0.28, 0.14], at: [0.62, 0, 3.92], color: "#2d3436" }
+  - { shape: box, size: [0.34, 0.2, 0.03], at: [0.62, 0, 3.84], color: "#ffe9a8", glow: 10 }
+lights:
+  - { at: [0.62, 0, 3.6], power: 400, color: "#ffcf8a", size: 0.3 }

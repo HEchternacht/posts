@@ -1,0 +1,17 @@
+# julia — copy of julia_dev. Docs: create_asset.md
+name: "julia"
+tags: [person, woman, mulher, engineer, engenheira, dev, tech, ia, curly, young, jovem]
+description: "Young AI engineer: curly dark hair, round glasses, grey sweater"
+look:
+  skin: "#a86b48"
+  hair: { style: curly, color: "#1f1410" }
+  beard: none
+  brows: friendly
+  glasses: true
+  hat: none
+  top: sweater
+  bottom: pants
+  hold: none
+  belly: 0.1
+  height: 0.95
+  colors: { top: "#8a8d91", pants: "#1f2937", shoes: "#e5e7eb" }

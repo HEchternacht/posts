@@ -1,0 +1,9 @@
+# counter — posts asset library. Docs: create_asset.md
+name: "Shop counter"
+tags: [counter, balcao, bar, cafe, shop, loja]
+description: "2.4 m long service counter, 1.05 m tall; things on it go at z 1.06"
+parts:
+  - { shape: box, size: [2.4, 0.7, 1.0], color: wood }
+  - { shape: box, size: [2.5, 0.8, 0.06], at: [0, 0, 1.03], color: "#3b2f2a" }
+  - { shape: box, size: [2.3, 0.02, 0.5], at: [0, -0.36, 0.55], color: "#b98552" }
+  - { shape: box, size: [2.4, 0.04, 0.1], at: [0, -0.34, 0.05], color: darkwood }

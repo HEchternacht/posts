@@ -1,0 +1,7 @@
+# crate — posts asset library. Docs: create_asset.md
+name: "Wooden crate"
+tags: [crate, caixa, box, storage, warehouse]
+description: "Wooden crate 0.6 m"
+parts:
+  - { shape: box, size: [0.6, 0.6, 0.6], color: "#b5834a" }
+  - { shape: box, size: [0.62, 0.62, 0.06], at: [0, 0, 0.1], array: { count: 2, step: [0, 0, 0.4] }, color: "#8b5a2b" }

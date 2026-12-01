@@ -1,0 +1,14 @@
+name: "Small dog"
+tags: [dog, cachorro, pet, animal, pet, brown dog, vira-lata]
+description: "Small brown street dog (vira-lata): standing, tail up, red collar; low poly"
+parts:
+  - { shape: sphere, size: [0.34, 0.58, 0.30], at: [0, 0, 0.42], color: "#8a5a32", segs: 8 }
+  - { shape: sphere, size: [0.26, 0.24, 0.26], at: [0, -0.32, 0.58], color: "#8a5a32", segs: 8 }
+  - { shape: box, size: [0.13, 0.18, 0.11], at: [0, -0.46, 0.52], color: "#6f4522" }
+  - { shape: sphere, size: [0.05], at: [0, -0.56, 0.55], color: "#241a12" }
+  - { shape: sphere, size: [0.04], at: [0.07, -0.42, 0.66], color: "#141010", glow: 1, mirror: x }
+  - { shape: cone, size: [0.08, 0.14], at: [0.09, -0.28, 0.68], rot: [-18, 0, 14], color: "#6f4522", segs: 6, mirror: x }
+  - { shape: cylinder, size: [0.07, 0.30], at: [0.11, -0.16, 0.15], color: "#7a4d28", segs: 6, mirror: xy }
+  - { shape: cylinder, size: [0.05, 0.26], at: [0, 0.32, 0.60], rot: [55, 0, 0], color: "#8a5a32", segs: 6 }
+  - { shape: torus, size: [0.20, 0.20, 0.04], at: [0, -0.24, 0.48], rot: [78, 0, 0], color: "#c1121f" }
+  - { shape: box, size: [0.12, 0.02, 0.06], at: [0, -0.24, 0.36], color: "#f4d35e", metal: 0.8 }

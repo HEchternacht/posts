@@ -1,0 +1,11 @@
+name: shimmer
+description: a magic sparkle shimmer
+tags:
+  - magic
+  - sparkle
+  - glow
+  - energy
+file: sound.wav
+seconds: 1.4
+generated: true
+license: generated (ffmpeg lavfi), free

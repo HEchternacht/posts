@@ -1,0 +1,23 @@
+# ceiling_fan — posts asset library. Docs: create_asset.md
+name: "Ceiling fan"
+tags: [ceiling fan, fan, ventilador, ventilador de teto, ceiling, teto, lab, laboratorio, office, escritorio, mover, animated, animado]
+description: "White/metal 4-blade ceiling fan (1.2 m span) on a short down-rod, mounted at a 3.2 m ceiling; spins 1 rev/s forever"
+pivots:
+  rotor: { at: [0, 0, 2.66], spin: 1.0 }     # spin = revs per second around z (driver on frame/fps: seamless, any length)
+parts:
+  # ceiling canopy + short down-rod (static)
+  - { shape: cylinder, size: [0.16, 0.06], at: [0, 0, 3.17], color: "#eef0f2", rough: 0.4, segs: 12 }
+  - { shape: cylinder, size: [0.035, 0.38], at: [0, 0, 2.95], color: metal, metal: 0.8, rough: 0.3, segs: 8 }
+  - { shape: cylinder, size: [0.07, 0.05], at: [0, 0, 2.77], color: metal, metal: 0.8, rough: 0.3, segs: 10 }
+  # motor housing (spins with the blades)
+  - { shape: cylinder, size: [0.26, 0.14], at: [0, 0, 2.68], top: 0.75, color: "#f4f5f6", rough: 0.35, segs: 14, group: rotor }
+  - { shape: cylinder, size: [0.27, 0.025], at: [0, 0, 2.62], color: metal, metal: 0.85, rough: 0.25, segs: 14, group: rotor }
+  - { shape: sphere, size: [0.16, 0.16, 0.09], at: [0, 0, 2.595], color: "#f4f5f6", rough: 0.35, segs: 12, group: rotor }
+  # blade irons (metal arms) — 4
+  - { shape: box, size: [0.22, 0.05, 0.015], at: [0.2, 0, 2.625], color: metal, metal: 0.85, rough: 0.3, mirror: x, group: rotor }
+  - { shape: box, size: [0.05, 0.22, 0.015], at: [0, 0.2, 2.625], color: metal, metal: 0.85, rough: 0.3, mirror: y, group: rotor }
+  # blades: 4 white paddles, slightly pitched, tips at 0.6 m (1.2 m span)
+  - { shape: box, size: [0.44, 0.13, 0.012], at: [0.38, 0, 2.63], rot: [9, 0, 0], color: "#fbfbfb", rough: 0.5, group: rotor }
+  - { shape: box, size: [0.44, 0.13, 0.012], at: [-0.38, 0, 2.63], rot: [-9, 0, 0], color: "#fbfbfb", rough: 0.5, group: rotor }
+  - { shape: box, size: [0.13, 0.44, 0.012], at: [0, 0.38, 2.63], rot: [0, -9, 0], color: "#fbfbfb", rough: 0.5, group: rotor }
+  - { shape: box, size: [0.13, 0.44, 0.012], at: [0, -0.38, 2.63], rot: [0, 9, 0], color: "#fbfbfb", rough: 0.5, group: rotor }

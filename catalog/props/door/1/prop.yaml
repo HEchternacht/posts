@@ -1,0 +1,8 @@
+# door — posts asset library. Docs: create_asset.md
+name: "Door"
+tags: [door, porta, entrance, entrada, wall]
+description: "Wooden door with frame, 1 x 2.1 m, for a wall"
+parts:
+  - { shape: box, size: [1.12, 0.1, 2.18], at: [0, 0, 1.09], color: "#f4f1ea" }
+  - { shape: box, size: [0.95, 0.12, 2.08], at: [0, 0, 1.04], color: "#8b5a2b" }
+  - { shape: sphere, size: [0.07], at: [0.38, -0.08, 1.0], color: "#d4af37", metal: 0.8, rough: 0.3 }

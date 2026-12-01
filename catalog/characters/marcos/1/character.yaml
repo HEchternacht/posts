@@ -1,0 +1,15 @@
+# marcos — posts asset library. Docs: create_asset.md
+name: "Marcos (office)"
+tags: [person, man, homem, office, escritorio, boss, chefe, adult, adulto]
+description: "Adult man in a navy suit: buzz cut, mustache, tie, laptop-worker look"
+look:
+  skin: "#f0c8a8"
+  hair: { style: buzz, color: "#6b4a2a" }
+  beard: mustache
+  glasses: false
+  top: jacket
+  bottom: pants
+  hold: none
+  belly: 0.7
+  height: 1.05
+  colors: { top: "#1f2d4d", shirt: "#ffffff", tie: "#2e86c1", patch: "#1f2d4d", pants: "#1f2d4d", shoes: "#111111" }

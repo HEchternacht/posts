@@ -1,0 +1,25 @@
+# office — posts asset library. Docs: create_asset.md
+name: "Office"
+tags: [office, escritorio, work, trabalho, startup, interior]
+description: "Modern office: desks with laptops, bookshelf, sofa, rug, plants, daylight windows"
+kind: interior
+size: [9, 6]
+floor: { color: "#9aa0a6" }
+walls: { color: "#eef1f4", height: 3.2, trim_color: "#5b6670" }
+lighting: day
+items:
+  - { asset: window, at: [-2.2, 5.95] }
+  - { asset: window, at: [0.2, 5.95] }
+  - { asset: window, at: [2.6, 5.95] }
+  - { asset: desk, at: [-2.4, 4.2] }
+  - { asset: laptop, at: [-2.4, 4.2, 0.76] }
+  - { asset: chair, at: [-2.4, 4.7] }
+  - { asset: desk, at: [1.6, 4.2] }
+  - { asset: laptop, at: [1.6, 4.2, 0.76] }
+  - { asset: chair, at: [1.6, 4.7] }
+  - { asset: bookshelf, at: [4.1, 5.7] }
+  - { asset: sofa, at: [-3.4, 2.4], rot: 90 }
+  - { asset: rug, at: [-3.0, 2.4] }
+  - { asset: plant, at: [-4.1, 5.4] }
+  - { asset: plant, at: [3.9, 2.6] }
+marks: { left: [-0.8, 1.6], right: [0.8, 1.6], center: [0, 1.6], desk: [1.6, 3.5] }

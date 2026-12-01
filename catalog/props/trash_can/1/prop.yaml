@@ -1,0 +1,7 @@
+# trash_can — posts asset library. Docs: create_asset.md
+name: "Trash can"
+tags: [trash, lixeira, lixo, bin, street, park]
+description: "Green street trash can, 0.9 m"
+parts:
+  - { shape: cylinder, size: [0.5, 0.85], top: 1.1, color: "#2e6b4f", segs: 10 }
+  - { shape: cylinder, size: [0.58, 0.06], at: [0, 0, 0.88], color: "#245a41", segs: 10 }
