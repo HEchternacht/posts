@@ -117,6 +117,17 @@ export async function runPipeline(p, job = {}, deps = {}) {
       if (!l.ok) throw new Error(`${task}: language versions failed:\n${l.out.slice(-3000)}`);
     }
   };
+  /** every picked take needs the checker's OK (verdict): up to `tries` requests to check + fix (same conversation), then fail */
+  const verified = async (task, tries = 2) => {
+    for (let t = 0; ; t++) {
+      const v = await posts(log, "verdict", p, "--open");
+      if (v.ok) return;
+      if (t >= tries) throw new Error(`${task}: picked takes still not OK by the checker after ${tries} request(s):\n${v.out.slice(-3000)}`);
+      await agent(task, phaseText(p, "build-verify", { open: v.out.slice(-3000) }));
+      await checked(task);
+      await takes(task);
+    }
+  };
   /** a change note on the takes (fix command, or a pre-final "change" answer): fresh build conversation → check → takes → qa/final again */
   const fix = async (note) => {
     setPhase("build"); pickModel();
@@ -124,6 +135,7 @@ export async function runPipeline(p, job = {}, deps = {}) {
     await agent("fix", phaseText(p, "fix", { note }), { fresh: true });
     await checked("fix");
     await takes("fix");
+    await verified("fix");
     updateState(p, (s) => { delete s.done.qa; delete s.done.final; delete s.approved; });
     log(`✓ fix done   [${el()}]\n`);
   };
@@ -160,10 +172,12 @@ export async function runPipeline(p, job = {}, deps = {}) {
         await agent("build", phaseText(p, "build"), { fresh: true });
         await checked("build");
         await takes("build");
+        await verified("build");
         mark(ph);
       } else if (ph === "qa") {
         if (!cfg("qa.enabled")) { log("QA is off (qa.enabled: false)\n"); mark(ph); }
         else for (let round = 1; ; round++) {
+          if (round === 1) await verified("build");     // QA starts from takes the checker passed (a fix may have left one unchecked)
           const r = await qa(p, versions(p), { log });
           if (r.passed) { mark(ph); break; }
           if (round > cfg("qa.max_rounds")) throw new Error(`qa: still failing after ${round} round(s) (qa.max_rounds ${cfg("qa.max_rounds")}):\n${report(r, spec(p).language)}\nChange it yourself: node posts.mjs fix ${p} "…", or look again: node posts.mjs redo ${p} qa`);
@@ -171,6 +185,7 @@ export async function runPipeline(p, job = {}, deps = {}) {
           await agent("qa", phaseText(p, "qa", { report: report(r, spec(p).language) }), { fresh: round === 1 });
           await checked("qa");     // v2: the retake after a QA fix is checked, then QA looks at it again (next round)
           await takes("qa");
+          await verified("qa");
         }
       } else if (ph === "final") {
         const needApproval = human || (job.approval !== false && cfg("ai.approval"));

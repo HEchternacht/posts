@@ -157,6 +157,27 @@ export function pick(p, id, n) {
   saveTakes(p.dir, T);
 }
 
+/** the checker's answer on one take ("OK" or the problems), kept on that take in takes.json */
+export function verdict(p, id, n, text) {
+  const T = loadTakes(p.dir), t = T.scenes[id]?.takes.find((x) => x.n === Number(n));
+  if (!t) throw new ScriptError(`scene "${id}" has takes: ${(T.scenes[id]?.takes ?? []).map((x) => x.n).join(", ") || "none"}`);
+  const s = String(text ?? "").trim();
+  if (!s) throw new ScriptError(`verdict ${id}/take-${n}: say OK or the problems`);
+  t.check = { ok: /^ok\b/i.test(s), text: s, at: new Date().toISOString() };
+  saveTakes(p.dir, T);
+  return t.check;
+}
+/** picked takes without a checker OK → [{scene, take, why}] (a phase cannot end while one is open) */
+export function unchecked(p, ids = loadScript(p.file).script.scenes.map((s) => s.id)) {
+  const T = loadTakes(p.dir);
+  return ids.flatMap((id) => {
+    const s = T.scenes[id], t = s?.takes.find((x) => x.n === s.pick);
+    if (!t) return [{ scene: id, take: null, why: "no take" }];
+    if (!t.check) return [{ scene: id, take: t.n, why: "never checked" }];
+    return t.check.ok ? [] : [{ scene: id, take: t.n, why: `checker: ${t.check.text}` }];
+  });
+}
+
 // ------------------------------------------------------------------ final + versions
 export async function stageFinal(p, { draft = false, log = console.log } = {}) {
   ensureLocal(p.dir, "build/shots");

@@ -184,3 +184,29 @@ test("one run per project", async () => {
   await assert.rejects(runPipeline(p, {}, { ai: async () => ({}), log: quiet }), /already running \(pid \d+, phase build\)/);
   updateState(p, (s) => { delete s.running; });
 });
+
+test("checker gate: a picked take without an OK verdict sends the director back (build-verify), then the run goes on", async () => {
+  const p = tempProject(`zz_test_verdict${process.pid}`, STYLE); setProject(p);
+  const { ai, calls } = fakeAI(p), base = fakePosts(p);
+  let open = 1;
+  const posts = async (log, ...a) => (a[0] === "verdict" ? (open-- > 0 ? { ok: false, out: "picked takes not OK by the checker:\n- s2/take-6: never checked" } : { ok: true, out: "" }) : base.posts(log, ...a));
+  const r = await runPipeline(p, { until: "build" }, { ai, posts, qa: fakeQA([true]), log: quiet });
+  assert.equal(r.ok, true, r.error);
+  const v = calls.filter((c) => /PHASE build-verify|have no OK from the checker/.test(c.prompt));
+  assert.equal(v.length, 1);
+  assert.match(v[0].prompt, /s2\/take-6: never checked/);
+});
+
+test("verdict + unchecked: only an OK on the picked take closes it", async () => {
+  const { verdict, unchecked, saveTakes } = await import("../../engine/render/takes.mjs");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "verdict-"));
+  saveTakes(dir, { scenes: { s1: { pick: 2, takes: [{ n: 1 }, { n: 2 }] }, s2: { pick: 1, takes: [{ n: 1 }] } } });
+  const p = { dir };
+  assert.deepEqual(unchecked(p, ["s1", "s2", "s3"]).map((x) => `${x.scene}:${x.why}`), ["s1:never checked", "s2:never checked", "s3:no take"]);
+  verdict(p, "s1", 2, "OK");
+  verdict(p, "s2", 1, "picture over Zeca's face (at 3s)");
+  assert.deepEqual(unchecked(p, ["s1", "s2"]).map((x) => `${x.scene}:${x.why}`), ["s2:checker: picture over Zeca's face (at 3s)"]);
+  verdict(p, "s2", 1, "OK — kept on purpose: the gag");
+  assert.deepEqual(unchecked(p, ["s1", "s2"]), []);
+  assert.throws(() => verdict(p, "s1", 9, "OK"), /has takes: 1, 2/);
+});

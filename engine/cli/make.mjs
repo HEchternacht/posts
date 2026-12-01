@@ -9,7 +9,7 @@ import { handle, loadVoiceFix, prepare, printTimeline, saveVoiceFix, screenNotes
 import { providers, spoken, voiceLines } from "../voice/index.mjs";
 import { PHONON_VOICES, customVoices } from "../voice/phonon.mjs";
 import { VOICES } from "../stage/langs.mjs";
-import { archiveFinal, langDirs, loadTakes, pick, renderTake, sheet, stageFinal, still, takeAll, takeStates } from "../render/takes.mjs";
+import { archiveFinal, langDirs, loadTakes, pick, renderTake, sheet, stageFinal, still, takeAll, takeStates, unchecked, verdict } from "../render/takes.mjs";
 import { makeVersions } from "../stage/translate.mjs";
 import { offload, pull, manifest } from "../core/storage.mjs";
 
@@ -191,6 +191,24 @@ export const commands = {
       console.log(`scene "${id}": take ${n} picked`);
     },
   },
+  verdict: {
+    projectArg: true,
+    help: `verdict <p> <scene>/take-<n> OK | "problem; problem (at Xs)"   the checker's answer on a take · verdict <p> --open: picked takes not OK yet (exit 1)`,
+    run(pos, f) {
+      const p = target(pos, f), [st, ...rest] = words(pos, f);
+      if (f.open) {
+        const o = unchecked(p);
+        if (!o.length) return console.log("every picked take is checked OK");
+        console.log(`picked takes not OK by the checker:\n${o.map((x) => `- ${x.scene}${x.take ? `/take-${x.take}` : ""}: ${x.why}`).join("\n")}`);
+        process.exitCode = 1;
+        return;
+      }
+      const m = String(st ?? "").match(/^([\w-]+)\/take-(\d+)$/);
+      if (!m || !rest.length) throw new Error(`usage: ${commands.verdict.help}`);
+      const c = verdict(p, m[1], m[2], rest.join(" "));
+      console.log(`${m[1]}/take-${m[2]}: ${c.ok ? "OK" : "problem"} recorded`);
+    },
+  },
   takes: {
     projectArg: true,
     help: "takes <p> [--json]   every scene's takes: ok / outdated / none, [picked]",
@@ -199,9 +217,9 @@ export const commands = {
       if (f.json) return console.log(JSON.stringify({ states, takes: T.scenes }));
       for (const [id, s] of Object.entries(states)) {
         const all = T.scenes[id]?.takes ?? [];
-        console.log(`${id.padEnd(12)} ${s.state === "ok" ? "✓ ok      " : s.state === "none" ? "· no take " : "! outdated"} ${all.map((t) => `${t.n === T.scenes[id].pick ? "[" : ""}${t.n}${t.draft ? "d" : ""}${t.n === T.scenes[id].pick ? "]" : ""}`).join(" ")}  ${s.take ? s.take.file : ""}`);
+        console.log(`${id.padEnd(12)} ${s.state === "ok" ? "✓ ok      " : s.state === "none" ? "· no take " : "! outdated"} ${all.map((t) => `${t.n === T.scenes[id].pick ? "[" : ""}${t.n}${t.draft ? "d" : ""}${t.check ? (t.check.ok ? "✓" : "✗") : ""}${t.n === T.scenes[id].pick ? "]" : ""}`).join(" ")}  ${s.take ? s.take.file : ""}`);
       }
-      console.log(`\n[n] = picked, d = draft. New take: retake ${p.name} <scene>. Pick: pick ${p.name} <scene> <n>`);
+      console.log(`\n[n] = picked, d = draft, ✓/✗ = checker verdict. New take: retake ${p.name} <scene>. Pick: pick ${p.name} <scene> <n>`);
     },
   },
   final: {

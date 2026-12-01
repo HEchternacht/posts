@@ -12,7 +12,9 @@ FAST PATH per take:
 1. Newest projects/<project>/takes/<scene>/take-N.mp4 → 3-6 small frames into projects/<project>/build/check/:
    ffmpeg -v error -ss <sec> -i <take.mp4> -frames:v 1 -vf scale=480:-1 projects/<project>/build/check/<scene>-<sec>.png
 2. Read them, compare with what the take must show.
-3. One line: <scene>/take-<N>: OK | problem; problem (at Xs).
+3. Record it (the run does not go on while a picked take has no OK):
+   node posts.mjs verdict <project> <scene>/take-<N> OK | "problem; problem (at Xs)"
+   and reply the same line: <scene>/take-<N>: OK | problem; problem (at Xs).
 
 RULES: report only real defects, never style.
 

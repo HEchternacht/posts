@@ -30,7 +30,9 @@ RULES:
 - Every problem the checker or the reviewer finds gets FIXED before you finish: in ai mode nobody else will. "The checker found problems
   and I did not fix them" is never a valid ending. A tool cannot do it → work around it (another place / size / camera / line / asset,
   or a custom widget or motion), retake, checker again. Then file feedback with how you fixed it for this run (see FEEDBACK).
-  Only a point that contradicts your direction on purpose may stay: name it + why in your summary.
+  Only a point that contradicts your direction on purpose may stay: name it + why in your summary, and record it yourself:
+  node posts.mjs verdict {{project}} <scene>/take-<N> "OK — kept on purpose: <why>". The engine does not go on while a picked
+  take has no OK verdict (node posts.mjs verdict {{project}} --open lists them; node posts.mjs takes shows ✓/✗).
 - Follow the VIDEO SPEC (format, length, language) in every decision. Length: node posts.mjs scenes {{project}} prints the total; stay inside it.
 - Never ask questions in text: decide yourself.
 - idea.md is this video's own ask: where it conflicts with the general preferences (e.g. "exactly 2 characters" vs extras), the idea
@@ -88,6 +90,12 @@ Do not run final. Finish with a 3-line summary.
 "node posts.mjs check {{project}}" fails:
 {{error}}
 Fix it (through the same stager when it is staging), then retake what changed.
+
+## PHASE build-verify
+These picked takes have no OK from the checker; the run does not go on until each has one:
+{{open}}
+Send them to the checker (it records each answer with node posts.mjs verdict). Fix every problem it finds, retake, check again,
+until every picked take is OK.
 
 ## PHASE qa
 PHASE 3 — REVIEW. An independent reviewer (it never saw your plan) watched the takes of projects/{{project}} and reported:
