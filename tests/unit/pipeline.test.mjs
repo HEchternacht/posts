@@ -153,6 +153,22 @@ test("human mode: approval tool everywhere; the pre-final always asks; a change 
   assert.equal(b.status, "pending");
 });
 
+test("a fix while the pre-final waits retires that request: the next run renders a NEW draft and asks again", async () => {
+  const p = tempProject(`zz_test_pre${process.pid}`, STYLE); setProject(p);
+  updateState(p, (s) => { s.done = { story: "x", build: "x", qa: "x" }; });
+  const { ai } = fakeAI(p), { posts, ran } = fakePosts(p);
+  await runPipeline(p, {}, { ai, posts, qa: fakeQA([true]), log: quiet });
+  const a = finalRequest(p);
+  assert.equal(a.status, "pending");
+  await runPipeline(p, { fix: "voices were missing: retake" }, { ai, posts, log: quiet });
+  assert.equal(ap.get(p, a.id).status, "superseded", "the old draft's request is out of the inbox");
+  const drafts = ran.filter((x) => x === `final ${p} --draft`).length;
+  const r = await runPipeline(p, {}, { ai, posts, qa: fakeQA([true]), log: quiet });
+  assert.equal(r.review, "approval");
+  assert.equal(ran.filter((x) => x === `final ${p} --draft`).length, drafts + 1, "a new draft was rendered");
+  assert.notEqual(finalRequest(p).id, a.id);
+});
+
 test("fix clears qa/final/approval; redo story: note = revision, none = rewrite; spec change after build = build again", async () => {
   const p = tempProject(`zz_test_fix${process.pid}`, STYLE); setProject(p);
   updateState(p, (s) => { s.done = { story: "x", build: "x", qa: "x", final: "x" }; s.approved = "x"; });

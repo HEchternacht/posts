@@ -139,6 +139,9 @@ export async function runPipeline(p, job = {}, deps = {}) {
     await verified("fix");
     // the fix re-staged and re-took under the current spec: the build stands (a spec change before it does not redo the whole build)
     updateState(p, (s) => { delete s.done.qa; delete s.done.final; delete s.approved; if (s.done.story) { s.done.build ??= new Date().toISOString(); s.spec = specSig(p); } });
+    // the takes changed: a pre-final request still open shows the OLD draft — retire it, the next run renders a new draft and asks again
+    const old = finalRequest(p);
+    if (old?.status === "pending") approvals.supersede(p, old.id, "the takes changed after this draft (fix); a new pre-final comes");
     log(`✓ fix done   [${el()}]\n`);
   };
 

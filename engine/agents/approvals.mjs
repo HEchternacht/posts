@@ -50,6 +50,8 @@ export function answer(p, id, text, by = "cli") {
 }
 
 export function consume(p, id) { const a = get(p, id); a.consumed = true; return save(p, a); }
+/** an open question that no longer applies (its result was replaced) → out of the inbox, never answered */
+export function supersede(p, id, why) { const a = get(p, id); Object.assign(a, { status: "superseded", note: why, consumed: true, answeredAt: new Date().toISOString(), by: "engine" }); return save(p, a); }
 
 /** the text the agent gets back */
 export const reply = (a) => (a.status === "approved" ? "APPROVED by the human. Go on with the next step."
