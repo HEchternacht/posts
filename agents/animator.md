@@ -13,7 +13,7 @@ FAST PATH:
 1. Copy catalog/widgets/example_count/1/widget.tsx to projects/<project>/custom/widgets/<name>/widget.tsx.
 2. Write the animation: polished motion graphics (depth, gradients, soft shadows / glow, springs, staggered entrances, secondary motion).
 3. Use it in a beat: show: { id: x, <name>: <value>, <prop>: .. } → node posts.mjs check <project>.
-4. node posts.mjs still <project> --scene <id> --beat <n> → LOOK at the png; fix only if flat or broken.
+4. node posts.mjs still <project> --scene <id> --beat <n> → LOOK at the png it prints (out/stills/<scene>-b<n>.png, one per beat); fix only if flat or broken.
 5. Reply: the widget name + the exact show: line.
 
 RULES:

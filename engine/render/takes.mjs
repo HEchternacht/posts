@@ -58,8 +58,12 @@ export async function still(p, { at = null, scene = null, beat = null } = {}) {
   const s = tl0.scenes.find((x) => frame >= x.from && frame < x.from + x.frames) ?? tl0.scenes[0];
   const tl = await withShots(p, c, { draft: true, only: s.id, frames: c.plans[s.id] ? { [s.id]: [frame - s.from + 1] } : null });
   const [f] = await renderFrames(await makeBundle(p.build), tl, [frame], p.out, 1);
-  const out = path.join(p.out, `${p.name}.still.png`);
+  // its own file per scene/beat (two stills never overwrite each other) + out/<p>.still.png = the latest (studio poster)
+  const tag = scene && beat != null ? `${scene}-b${beat}` : `${s.id}-f${frame}`;
+  const out = path.join(p.out, "stills", `${tag}.png`);
+  fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.renameSync(f, out);
+  fs.copyFileSync(out, path.join(p.out, `${p.name}.still.png`));
   return { out, frame, seconds: frame / tl.fps, scene: s.id };
 }
 

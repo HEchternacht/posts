@@ -77,7 +77,7 @@ export const commands = {
   },
   still: {
     projectArg: true,
-    help: "still <p> [--scene s] [--beat n] [--at seconds]   one frame → out/<p>.still.png (renders only that frame)",
+    help: "still <p> [--scene s] [--beat n] [--at seconds]   one frame → out/stills/<scene>-b<n>.png (or <scene>-f<frame>; each still its own file) + out/<p>.still.png = the latest (renders only that frame)",
     async run(pos, f) {
       const p = target(pos, f);
       const r = await still(p, { at: f.at ?? null, scene: f.scene ?? null, beat: f.beat ?? null });
