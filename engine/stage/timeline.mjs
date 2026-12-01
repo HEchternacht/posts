@@ -282,7 +282,7 @@ export function compile(script, speech) {
       const cy = sc.cast.length ? sc.cast.reduce((a, c, i) => a + markPos(c.mark, i)[1], 0) / sc.cast.length : 1.5;
       const tr = sc.traffic;
       plans[sc.id] = {
-        props: Object.values(sc.props).map((p) => ({ id: p.id, recipe: loadAsset("prop", p.asset).y, at: p.at, rot: p.rot, recolor: p.color ? { "#c0392b": p.color } : null })),
+        props: Object.values(sc.props).map((p) => ({ id: p.id, recipe: loadAsset("prop", p.asset).y, at: p.at, rot: p.rot, recolor: p.color ? recolorMain(loadAsset("prop", p.asset).y, p.color) : null })),
         moves, holds,
         clock: sc.clock || clockEvents.length ? { time: sc.clock ?? "10:10", events: clockEvents } : null,
         fx: fx.map((e) => ({ ...e, at: Array.isArray(e.at) ? e.at : sc.props[e.at] ? propAt(e.at, e.frame) : markPos(e.at) })),
@@ -313,6 +313,15 @@ export function compile(script, speech) {
   });
   tl.frames = g;
   return { timeline: tl, plans, assets: [...assets.entries()], warnings };
+}
+
+/** props: { car1: { asset: car, color: "#2e86de" } } paints the prop's MAIN colour (the one most of its parts use).
+ *  v1 only swapped "#c0392b", so most props ignored color:. */
+export function recolorMain(recipe, color) {
+  const n = {};
+  for (const part of recipe.parts ?? []) if (part.color && !part.glow) n[String(part.color).toLowerCase()] = (n[String(part.color).toLowerCase()] ?? 0) + 1;
+  const main = Object.entries(n).sort((a, b) => b[1] - a[1])[0]?.[0];
+  return main ? { [main]: String(color) } : null;
 }
 
 /** scene "screen:" -> the set items that have a screen part (wall_screen...) show that content (kit.screen_mat). */

@@ -109,3 +109,12 @@ test("check: length outside the spec, and media shown through any key counts as 
   write("script.yaml", SCRIPT().replace("example_count: 42", "example_count: 42, photo: foto"));
   assert.deepEqual(screenProblems(handle(dir), timeline), [], "photo: foto counts as shown");
 });
+
+test("props color: repaints the prop's main colour (v1 only swapped #c0392b)", async () => {
+  const { recolorMain } = await import("../../engine/stage/timeline.mjs");
+  const { loadAsset } = await import("../../engine/catalog/library.mjs");
+  assert.deepEqual(recolorMain(loadAsset("prop", "car").y, "#2e86de"), { "#c0392b": "#2e86de" });
+  const crate = recolorMain(loadAsset("prop", "crate").y, "#2e86de");
+  assert.ok(crate && Object.keys(crate)[0] !== "#c0392b", JSON.stringify(crate));
+  assert.equal(recolorMain({ parts: [] }, "#fff"), null);
+});

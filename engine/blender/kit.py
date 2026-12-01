@@ -16,7 +16,12 @@
 #     under an empty "<prop>.lid" at the pivot (the hinge). "poses": {"open": {"lid": {"rot": [deg, deg, deg],
 #     "at": [dx, dy, dz]}}} = named poses (offsets from the rest pose); "show_pose": "open" = pose used for the thumb.
 #     build_set.py keys them from the script: move: [{id: box, pose: open, in: 0.6}] / [{id: box, part: slice, hold: ana}].
-import bpy, bmesh, math
+import bpy, bmesh, math, json, os
+# posts.config.yaml render: (POSTS_CONFIG, set by engine/render/plates.mjs). v1 hashed these settings but never read them.
+RENDER = (json.loads(os.environ.get("POSTS_CONFIG") or "{}").get("render") or {})
+def _r(k, d):
+    v = RENDER.get(k)
+    return d if v is None else v
 from mathutils import Vector
 
 NAMED = {
@@ -835,28 +840,28 @@ def pretty(sc, center=(0, 2, 0), on=True, post=True):
     try:                                  # ambient occlusion + one bounce of light (EEVEE horizon scan)
         e.use_fast_gi = True
         e.fast_gi_method = "GLOBAL_ILLUMINATION"
-        e.fast_gi_distance, e.fast_gi_quality = 1.5, 0.5
+        e.fast_gi_distance, e.fast_gi_quality = _r("gi_distance", 1.5), _r("gi_quality", 0.5)
     except (AttributeError, TypeError):
         pass
     try:                                  # reflections (screen space: cheap, a "naive" mirror on floors and cars)
         e.use_raytracing = True
         e.ray_tracing_method = "SCREEN"
-        e.ray_tracing_options.trace_max_roughness = 0.62
-        e.ray_tracing_options.screen_trace_quality = 0.5
+        e.ray_tracing_options.trace_max_roughness = _r("reflections_roughness", 0.62)
+        e.ray_tracing_options.screen_trace_quality = _r("reflections_quality", 0.5)
     except (AttributeError, TypeError):
         pass
     for o in sc.objects:                  # softer shadow edges
         if o.type == "LIGHT" and o.data.type == "SUN":
-            o.data.angle = math.radians(6)
+            o.data.angle = math.radians(_r("sun_angle", 6))
     # rim light from behind + above: a bright edge on hair and shoulders
-    ld = bpy.data.lights.new("Rim", "AREA"); ld.energy = 260; ld.size = 3; ld.color = hex_lin("#fff1dc")
+    ld = bpy.data.lights.new("Rim", "AREA"); ld.energy = _r("rim_energy", 260); ld.size = 3; ld.color = hex_lin("#fff1dc")
     lo = bpy.data.objects.new("Rim", ld); lo.location = (center[0] + 1.5, center[1] + 4.5, 4.2)
     lo.rotation_euler = (Vector((center[0], center[1], 1.2)) - lo.location).to_track_quat("-Z", "Y").to_euler()
     sc.collection.objects.link(lo)
     if not post:
         return
     try:                                  # tone mapping: highlights roll off instead of clipping to flat white
-        sc.view_settings.view_transform = "Khronos PBR Neutral"    # keeps the designed colors (AgX greys them out)
+        sc.view_settings.view_transform = _r("view_transform", "Khronos PBR Neutral")    # Neutral keeps the designed colors (AgX greys them out)
         sc.view_settings.look = "None"
     except TypeError:
         pass
@@ -867,8 +872,8 @@ def pretty(sc, center=(0, 2, 0), on=True, post=True):
         gl = ng.nodes.new("CompositorNodeGlare")
         out = ng.nodes.new("NodeGroupOutput")
         gl.inputs["Type"].default_value = "Bloom"
-        gl.inputs["Threshold"].default_value = 0.9
-        gl.inputs["Strength"].default_value = 0.35
+        gl.inputs["Threshold"].default_value = _r("bloom_threshold", 0.9)
+        gl.inputs["Strength"].default_value = _r("bloom_strength", 0.35)
         gl.inputs["Size"].default_value = 0.6 if gl.inputs["Size"].type == "VALUE" else 7
         ng.links.new(rl.outputs["Image"], gl.inputs["Image"])
         ng.links.new(gl.outputs[0], out.inputs[0])

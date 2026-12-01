@@ -1664,8 +1664,8 @@
  },
  {
   "kind": "prop",
-  "id": "zz_test_cup504",
-  "name": "zz_test_cup504",
+  "id": "zz_test_cup22492",
+  "name": "zz_test_cup22492",
   "description": "v two",
   "tags": [
    "cup"
@@ -1677,7 +1677,7 @@
    2
   ],
   "thumb": null,
-  "file": "catalog/props/zz_test_cup504/2/prop.yaml"
+  "file": "catalog/props/zz_test_cup22492/2/prop.yaml"
  },
  {
   "kind": "set",

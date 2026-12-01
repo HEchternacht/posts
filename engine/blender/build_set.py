@@ -11,7 +11,7 @@
 # Insert shot: shots [{shot: insert, who: <set item / prop id>}] = a big close-up of that object (slow push).
 # Extras: props [{id, recipe, at, rot}] + moves [{id, frame, to, dur}] (props that drive/slide), traffic {lanes:[{y, dir,
 # speed, gap}], recipe, colors} (looping cars), fx [{frame, kind: explosion|sparks|flash|smoke|dust|glow|confetti, at, color?}], camera pullback (fast zoom-out).
-import bpy, sys, json, math, os
+import bpy, sys, json, math, os, zlib
 from pathlib import Path
 from mathutils import Vector
 
@@ -71,10 +71,39 @@ for i, c in enumerate(P["cast"]):
     else:
         ta.place(rig, (x, y), facing=home_facing(x, y), frame=1)
 
-for w in sorted(P.get("walks", []), key=lambda w: w["frame"]):
-    rig = rigs[w["who"]]
-    f = ta.walk_to(rig, tuple(w["to"]), start=max(1, w["frame"]), speed=1.0, turn_frames=8)
-    ta.turn_to(rig, home_facing(*w["to"]), f, 10)
+def _prop_xy(pid, f):
+    """a scene prop's floor position at frame f (plan: at + the moves that started before f)"""
+    pr = next((x for x in P.get("props", []) if x["id"] == pid), None)
+    if not pr:
+        return None
+    xy = list(pr["at"][:2])
+    for mv in sorted(P.get("moves", []), key=lambda m: m["frame"]):
+        if mv["id"] == pid and mv["frame"] <= f:
+            xy = list(mv["to"][:2])
+    return xy
+
+
+# hold: the holder first walks to the prop when it is out of reach (v1 only teleported it into the hand)
+HOLD_AT = {}          # index in P["holds"] -> the frame the hand really takes it
+_events = [("walk", w["frame"], w) for w in P.get("walks", [])]
+_events += [("hold", h["frame"], (i, h)) for i, h in enumerate(P.get("holds", [])) if h.get("who") in rigs]
+for kind, _f, ev in sorted(_events, key=lambda e: (e[1], e[0] == "hold")):
+    if kind == "walk":
+        rig = rigs[ev["who"]]
+        f = ta.walk_to(rig, tuple(ev["to"]), start=max(1, ev["frame"]), speed=1.0, turn_frames=8)
+        ta.turn_to(rig, home_facing(*ev["to"]), f, 10)
+        continue
+    i, h = ev
+    rig, f = rigs[h["who"]], max(2, h["frame"])
+    xy = _prop_xy(h["id"], f)
+    if xy is None:
+        continue
+    loc, _ = ta._state(rig, f)
+    d = Vector((xy[0] - loc.x, xy[1] - loc.y, 0))
+    if d.length > 0.9:
+        stop = Vector((xy[0], xy[1], 0)) - d.normalized() * 0.55      # an arm's length in front of it
+        f = ta.walk_to(rig, (stop.x, stop.y), start=f, speed=1.0, turn_frames=6) + 2
+    HOLD_AT[i] = f
 
 
 def pos(who, f):
@@ -319,13 +348,21 @@ for g in P.get("gestures", []):
     if g.get("who") in rigs:
         GEST[g["type"]](rigs[g["who"]], start=max(1, g["frame"]))
 # hold / drop: a prop follows an actor's left hand (Child Of on hand.L, keyed influence), and stays where it is dropped
+def _radius(ob):
+    """half the footprint (x/y) of a prop: its mesh parts in their own space, scaled"""
+    pts = [c.matrix_local @ Vector(v) for c in ob.children_recursive if c.type == "MESH" for v in c.bound_box]
+    if not pts:
+        return 0.2
+    return max(max(p.x for p in pts) - min(p.x for p in pts), max(p.y for p in pts) - min(p.y for p in pts)) / 2 * max(ob.scale)
+
+
 def _hand(who, f):
     sc.frame_set(f)
     rig = rigs[who]
     return (rig.matrix_world @ rig.pose.bones["hand.L"].matrix).translation.copy()
 _held, _who = {}, {}   # prop id -> constraint currently on; constraint -> who
-for h in sorted(P.get("holds", []), key=lambda m: m["frame"]):
-    ob, f = props.get(h["id"]), max(2, h["frame"])
+for _i, h in sorted(enumerate(P.get("holds", [])), key=lambda m: HOLD_AT.get(m[0], m[1]["frame"])):
+    ob, f = props.get(h["id"]), HOLD_AT.get(_i, max(2, h["frame"]))
     if not ob or (h["who"] and h["who"] not in rigs):
         continue
     prev = _held.pop(h["id"], None)
@@ -335,6 +372,19 @@ for h in sorted(P.get("holds", []), key=lambda m: m["frame"]):
         prev.influence = 0; prev.keyframe_insert("influence", frame=f)
         ob.keyframe_insert("location", frame=f - 1)
         ob.location = Vector((where.x, where.y, max(0.0, where.z - 0.05))); ob.keyframe_insert("location", frame=f)
+        # it falls to the floor (v1 left it hanging in the air): keys on a gravity curve, z = h·(1 - t²)
+        z0 = ob.location.z
+        body, _ = ta._state(rigs[_who[id(prev)]], f)               # land clear of the feet: body radius + the prop's own half size
+        clear = 0.3 + _radius(ob)
+        away = Vector((where.x - body.x, where.y - body.y, 0))
+        away.y = -abs(away.y)                                       # the camera looks +y: land on the side we see, not behind them
+        if away.length < clear:
+            away = (away.normalized() if away.length > 1e-3 else Vector((0, -1, 0))) * clear
+        land = Vector((body.x, body.y, 0)) + away
+        nfall = max(3, round(math.sqrt(2 * z0 / 9.81) * FPS)) if z0 > 0.02 else 0
+        for k in range(1, nfall + 1):
+            t = k / nfall
+            ob.location = Vector((where.x + (land.x - where.x) * t, where.y + (land.y - where.y) * t, z0 * (1 - t * t))); ob.keyframe_insert("location", frame=f + k)
     if not h["who"]:
         continue
     c = ob.constraints.new("CHILD_OF")
@@ -353,7 +403,7 @@ for k, rig in rigs.items():     # breathe while silent
     spans, f0 = sorted(talking[k]), 1
     for s, e in spans + [(N, N)]:
         if s - f0 > 30:
-            ta.idle(rig, f0, s, seed=SEED + hash(k) % 97)
+            ta.idle(rig, f0, s, seed=SEED + zlib.crc32(k.encode()) % 97)   # crc32: same every run (hash() is salted per process)
         f0 = max(f0, e)
 
 # ------------------------------------------------------------------ camera
