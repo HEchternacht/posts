@@ -108,3 +108,15 @@ test("claude errors: the readable line first (usage limit), also from an output 
   assert.equal(errorHead('cut":4},"is_error":true,"num_turns":1,"api_error_status":429,"result":"limit · resets 6:30am","type":"result"}'), "limit · resets 6:30am (HTTP 429)");
   assert.equal(errorHead("no json here"), null);
 });
+
+test("window mode: subagent manuals go to files, the inline --agents JSON stays under the 32k Windows command line", async () => {
+  const { manualPointers } = await import("../../engine/agents/claude.mjs");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "win-")), base = path.join(dir, "director-build");
+  const agents = { stager: { description: "s", prompt: "M".repeat(40000), tools: ["Bash", "Write"] }, checker: { description: "c", prompt: "C".repeat(40000), tools: ["Read"] } };
+  const out = manualPointers(agents, base);
+  assert.ok(JSON.stringify(out).length < 2000);
+  assert.equal(fs.readFileSync(`${base}.stager.manual.md`, "utf8"), agents.stager.prompt);
+  assert.deepEqual(out.stager.tools, ["Bash", "Write", "Read"]);
+  assert.deepEqual(out.checker.tools, ["Read"]);
+  assert.match(out.stager.prompt, /director-build\.stager\.manual\.md\. Read that whole file first/);
+});

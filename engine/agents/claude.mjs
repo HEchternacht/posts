@@ -166,12 +166,23 @@ const QUIET = 30000;     // done = Stop hook fired and nothing new for QUIET ms 
 let CLAUDE_EXE = null;
 const claudeExe = () => (CLAUDE_EXE ??= (() => { try { return execSync("where claude", { encoding: "utf8" }).split(/\r?\n/).find((l) => /\.exe$/i.test(l.trim()))?.trim() || "claude"; } catch { return "claude"; } })());
 
+/** window mode: each subagent's manual goes to <base>.<name>.manual.md and its inline prompt only points there (Read is added) */
+export function manualPointers(agents, base) {
+  return Object.fromEntries(Object.entries(agents).map(([name, d]) => {
+    const f = `${base}.${name}.manual.md`;
+    fs.writeFileSync(f, d.prompt ?? "");
+    const tools = d.tools && !d.tools.includes("Read") ? [...d.tools, "Read"] : d.tools;
+    return [name, { ...d, tools, prompt: `Your full instructions (your manual, the VIDEO SPEC, your rules) are in ${path.relative(ROOT, f).replace(/\\/g, "/")}. Read that whole file first, then follow it for every task you get.` }];
+  }));
+}
+
 async function windowed(args, prompt, env, tr, log, { p, task, ses, stopMark, both }) {
   const dir = build(p), base = path.join(dir, task), exit = `${base}.exit`, taskFile = `${base}.prompt.md`;
   fs.rmSync(exit, { force: true });
   const a = [...args];
-  const ag = a.indexOf("--agents");     // interactive claude takes --agents only as inline JSON
-  if (ag >= 0) a[ag + 1] = fs.readFileSync(a[ag + 1], "utf8");
+  // interactive claude takes --agents only as inline JSON; all manuals inline (~80k chars) overflow the 32k Windows command line
+  const ag = a.indexOf("--agents");
+  if (ag >= 0) a[ag + 1] = JSON.stringify(manualPointers(JSON.parse(fs.readFileSync(a[ag + 1], "utf8")), base));
   a.push("--no-chrome", `Do the task in ${path.relative(ROOT, taskFile).replace(/\\/g, "/")} (read it first).`);
   const spec = `${base}.window.json`;
   fs.writeFileSync(spec, JSON.stringify({ exe: claudeExe(), args: a, exit, env }));
