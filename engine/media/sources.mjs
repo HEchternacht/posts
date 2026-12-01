@@ -13,7 +13,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
-const LAST = path.join(ROOT, "assets", "user", ".last_find.json");
+import { currentProject } from "../catalog/catalog.mjs";
+// the last find, per project (agents of different projects search at the same time): grab <n> picks from it
+const lastFile = () => path.join(ROOT, "data", "finds", `${currentProject() ?? "_"}.json`);
 const UA = "posts-video-tool/1.0 (local video generator)";
 export const KINDS = ["sound", "music", "image", "video", "model", "voice"];
 const LOW_POLY = cfg("assets.max_faces");
@@ -258,17 +260,17 @@ export async function find(kind, q, { source = null, minSeconds = null, maxSecon
     if (before > items.length) errors.push(`${before - items.length} result(s) hidden by the length filter (${minSeconds ?? 0}–${maxSeconds ?? "∞"} s, or no length given)`);
   }
   items.forEach((it, i) => { it.n = i + 1; });
-  fs.mkdirSync(path.dirname(LAST), { recursive: true });
-  fs.writeFileSync(LAST, JSON.stringify({ kind, q, items }, null, 1));
+  fs.mkdirSync(path.dirname(lastFile()), { recursive: true });
+  fs.writeFileSync(lastFile(), JSON.stringify({ kind, q, items }, null, 1));
   return { items, errors, notes: srcs.map((s) => s.note) };
 }
 
-export const lastFind = () => { try { return JSON.parse(fs.readFileSync(LAST, "utf8")); } catch { return { items: [] }; } };
+export const lastFind = () => { try { return JSON.parse(fs.readFileSync(lastFile(), "utf8")); } catch { return { items: [] }; } };
 
 /** download item n of the last find to a temp file -> {file, item} */
 export async function download(n) {
   const it = lastFind().items.find((x) => x.n === Number(n));
-  if (!it) throw new Error(`no result #${n} — run: node posts.mjs find <kind> <words> first`);
+  if (!it) throw new Error(`no result #${n} — run: node posts.mjs media find <kind> <words> first`);
   const src = SOURCES.find((s) => s.name === it.source);
   const url = it.url ?? (await src.resolve(it));
   const r = await fetch(url, { headers: { "User-Agent": UA } });

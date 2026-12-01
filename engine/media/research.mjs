@@ -181,3 +181,51 @@ export function researchSheet(r, out) {
   fs.rmSync(tmp, { recursive: true, force: true });
   return r2.status === 0 ? out : null;
 }
+
+/** media every project already has: [{ref: "<project>:<id>", project, id, kind, note, credit, source}] matching all words of q */
+export function searchMedia(projectsDir, q = "") {
+  const words = String(q).toLowerCase().split(/\s+/).filter(Boolean), out = [];
+  for (const p of fs.existsSync(projectsDir) ? fs.readdirSync(projectsDir) : []) {
+    const dir = path.join(projectsDir, p);
+    if (!fs.existsSync(researchFile(dir))) continue;
+    let r;
+    try { r = loadResearch(dir); } catch { continue; }
+    for (const m of Object.values(r.media)) {
+      const e = { ref: `${p}:${m.id}`, project: p, id: m.id, kind: m.kind, note: m.note ?? "", credit: m.credit ?? "", source: m.source ?? "" };
+      const hay = `${e.ref} ${e.kind} ${e.note} ${e.credit} ${e.source}`.toLowerCase();
+      if (words.every((w) => hay.includes(w))) out.push(e);
+    }
+  }
+  return out;
+}
+
+/** add / replace one media: entry in research.yaml (comments kept, flow style) */
+export function setMediaEntry(dir, id, entry) {
+  const f = researchFile(dir);
+  if (!fs.existsSync(f)) fs.writeFileSync(f, RESEARCH_TEMPLATE(path.basename(dir)));
+  const doc = YAML.parseDocument(fs.readFileSync(f, "utf8"));
+  if (!doc.get("media") || !YAML.isMap(doc.get("media"))) doc.set("media", doc.createNode({}));
+  const node = doc.createNode(entry);
+  node.flow = true;
+  doc.get("media").set(id, node);
+  fs.writeFileSync(f, doc.toString());
+}
+
+/** copy <project>:<id> into this project's media/ + research.yaml */
+export function reuseMedia(projectsDir, dir, ref, newId) {
+  const [proj, id] = String(ref).split(":");
+  const srcDir = path.join(projectsDir, proj ?? "");
+  if (!proj || !id || !fs.existsSync(researchFile(srcDir))) throw new ResearchError(`reuse needs <project>:<id> (got "${ref}") — find one: node posts.mjs media list <words>`);
+  const m = loadResearch(srcDir).media[id];
+  if (!m) throw new ResearchError(`"${proj}" has no media "${id}" (it has: ${Object.keys(loadResearch(srcDir).media).join(", ") || "none"})`);
+  const nid = newId ?? id;
+  if (!/^[a-z0-9_]+$/i.test(nid)) throw new ResearchError(`--id: letters, digits and _ only`);
+  fs.mkdirSync(path.join(dir, "media"), { recursive: true });
+  const dest = path.join(dir, "media", nid + path.extname(m.file));
+  fs.copyFileSync(m.file, dest);
+  const entry = { file: `media/${path.basename(dest)}` };
+  for (const k of ["source", "credit", "note"]) if (m[k]) entry[k] = m[k];
+  if (m.kind !== "image" && (m.from || m.to < m.duration)) { entry.from = m.from; entry.to = m.to; }
+  setMediaEntry(dir, nid, entry);
+  return { id: nid, ...entry };
+}
