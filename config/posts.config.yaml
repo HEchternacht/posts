@@ -61,6 +61,7 @@ render:   # Rendering (read by Blender kit.py through POSTS_CONFIG)
   samples: 8                # EEVEE samples (final) [1..128]  (default 16)
   draft_samples: 4          # EEVEE samples (draft takes) [1..128]
   draft_scale: 0.5          # draft resolution [0.25..1]
+  draft_fps: 10             # draft takes + the pre-final draft: frames per second (fewer = faster; the final uses output.fps) [5..60]
   blender_parallel: 2       # Blender processes at the same time [1..8]
   view_transform: Khronos PBR Neutral # tone mapping (pretty) [Khronos PBR Neutral | AgX | Filmic | Standard]
   gi_distance: 1.5          # ambient occlusion distance (m) [0..10]

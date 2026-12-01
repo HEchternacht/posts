@@ -32,9 +32,10 @@ export function ffmpeg(args) {
 }
 
 /** voice + compile. overrides = {sceneId: {seed, voiceSeed}} (takes) */
-export async function prepare(p, { overrides = {}, quiet = false } = {}) {
+export async function prepare(p, { overrides = {}, quiet = false, fps = null } = {}) {
   if (!fs.existsSync(p.file)) throw new ScriptError(`no script.yaml yet in ${p.dir}`);
   const { script, warnings } = loadScript(p.file);
+  if (fps) script.fps = fps;     // drafts: a lower frame rate (render.draft_fps), everything else the same
   const lines = [], fixes = loadVoiceFix(p.dir);
   for (const s of script.scenes) {
     const ov = overrides[s.id];

@@ -90,6 +90,7 @@ export const SCHEMA = {
     samples: i(16, 1, 128, "EEVEE samples (final)"),
     draft_samples: i(4, 1, 128, "EEVEE samples (draft takes)"),
     draft_scale: n(0.5, 0.25, 1, "draft resolution", 0.05),
+    draft_fps: i(10, 5, 60, "draft takes + the pre-final draft: frames per second (fewer = faster; the final uses output.fps)"),
     blender_parallel: i(2, 1, 8, "Blender processes at the same time"),
     view_transform: e("Khronos PBR Neutral", ["Khronos PBR Neutral", "AgX", "Filmic", "Standard"], "tone mapping (pretty)"),
     gi_distance: n(1.5, 0, 10, "ambient occlusion distance (m)", 0.1),

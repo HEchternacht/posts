@@ -91,7 +91,7 @@ export async function renderTake(p, sceneId, { draft = false, voice = false, not
   const hash = sceneHash(c, sceneId);   // before withShots (it adds render-only fields)
   const same = !full && !voice && st.takes.find((t) => t.hash === hash && t.draft === draft && fs.existsSync(path.join(p.dir, t.file)));
   if (same) { st.pick = same.n; saveTakes(p.dir, T); log(`take ${same.n} of "${sceneId}" is already this exact take — picked, not rendered again`); return same; }
-  const tl = await withShots(p, c, { draft, only: sceneId });
+  const tl = await withShots(p, await atDraftFps(p, c, { overrides: { [sceneId]: ov }, draft }), { draft, only: sceneId });
   const range = sceneRange(tl, sceneId);
   const dir = path.join(p.dir, "takes", sceneId);
   fs.mkdirSync(dir, { recursive: true });
@@ -107,6 +107,12 @@ export async function renderTake(p, sceneId, { draft = false, voice = false, not
   saveTakes(p.dir, T);
   log(`take ${n} of "${sceneId}" -> ${rel(out)}  (picked; choose another: node posts.mjs pick <project> ${sceneId} <n>)`);
   return take;
+}
+
+/** a draft renders at render.draft_fps (the take hash stays the full-rate one, so a draft is never "outdated" for its fps) */
+async function atDraftFps(p, c, { overrides, draft }) {
+  const fps = cfg("render.draft_fps");
+  return draft && fps && fps !== c.timeline.fps ? prepare(p, { overrides, quiet: true, fps }) : c;
 }
 
 /** {sceneId: {state: "ok"|"none"|"outdated", take}} for the current script */
@@ -154,7 +160,7 @@ export async function stageFinal(p, { draft = false, log = console.log } = {}) {
   for (const [id, s] of Object.entries(T.scenes ?? {})) { const pk = s.takes.find((t) => t.n === s.pick); if (pk) overrides[id] = { seed: pk.seed, voiceSeed: pk.voiceSeed ?? null }; }
   diskCheck(p);
   const c = await prepare(p, { overrides });
-  const tl = await withShots(p, c, { draft });
+  const tl = await withShots(p, await atDraftFps(p, c, { overrides, draft }), { draft });
   const out = path.join(p.out, `${p.name}${draft ? ".draft" : ""}.mp4`);
   await renderVideo(await makeBundle(p.build), tl, out, { scale: draft ? cfg("render.draft_scale") : 1 });
   writeSrt(tl, out.replace(/\.mp4$/, ".srt"));
