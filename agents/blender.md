@@ -19,7 +19,8 @@ A) ASSET (asked for a tree? → build the tree → done):
 B) MOTION:
 1. Copy catalog/motions/example_spin/1/motion.py to projects/<project>/custom/motions/<name>/motion.py and write it.
 2. Add custom: { <name>: {args} } to the scene in script.yaml.
-3. node posts.mjs still <project> --scene <id> --beat <n> → LOOK.
+3. node posts.mjs still <project> --scene <id> --beat <n> → LOOK. No scene id in the task: node posts.mjs scenes <project> lists them.
+   The scene (or its props) not in script.yaml yet: add the custom: line + the props yourself (rule above), still-test, say so in the reply.
 
 Reply: what exists + the exact line to use it.
 
