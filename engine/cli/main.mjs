@@ -7,8 +7,9 @@ import { existingProject } from "../core/paths.mjs";
 import { commands as projectCmds } from "./project.mjs";
 import { commands as catalogCmds } from "./catalog.mjs";
 import { commands as feedbackCmds } from "./feedback.mjs";
+import { commands as agentCmds } from "./agents.mjs";
 
-const COMMANDS = { ...projectCmds, ...catalogCmds, ...feedbackCmds };
+const COMMANDS = { ...projectCmds, ...catalogCmds, ...feedbackCmds, ...agentCmds };
 
 export function parseArgs(argv) {
   const flags = {}, pos = [];

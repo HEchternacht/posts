@@ -2,7 +2,7 @@ import { test, after } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { cli, tempProject, cleanup, TMP } from "./helpers.mjs";
+import { cli, tempProject, cleanup, TMP, ownCatalog } from "./helpers.mjs";
 import { CATALOG, PROJECTS } from "../../engine/core/paths.mjs";
 import { setProject, resolve, readLock, upgrade, ids } from "../../engine/catalog/catalog.mjs";
 import { loadAsset, newAsset, validateAsset } from "../../engine/catalog/library.mjs";
@@ -10,7 +10,8 @@ import { search } from "../../engine/catalog/index.mjs";
 
 after(cleanup);
 const P = tempProject();
-const ITEM = `${TMP}_cup`;
+const ITEM = `${TMP}_cup${process.pid}`;
+ownCatalog(path.join(CATALOG, "props", ITEM));
 const putCatalog = (v, desc) => {
   const d = path.join(CATALOG, "props", ITEM, String(v));
   fs.mkdirSync(d, { recursive: true });
@@ -50,7 +51,7 @@ test("pin on first use, keep the pin when a newer version appears, upgrade on pu
 test("a missing pinned version is an error that says how to fix it", () => {
   setProject(P);
   fs.writeFileSync(path.join(PROJECTS, P, "catalog.lock.yaml"), `prop/${ITEM}: 9\n`);
-  assert.throws(() => resolve("prop", ITEM), /pins prop\/zz_test_cup to version 9.*catalog upgrade/s);
+  assert.throws(() => resolve("prop", ITEM), /pins prop\/zz_test_cup\d+ to version 9.*catalog upgrade/s);
   fs.rmSync(path.join(PROJECTS, P, "catalog.lock.yaml"));
 });
 
