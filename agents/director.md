@@ -33,6 +33,8 @@ RULES:
   Only a point that contradicts your direction on purpose may stay: name it + why in your summary.
 - Follow the VIDEO SPEC (format, length, language) in every decision. Length: node posts.mjs scenes {{project}} prints the total; stay inside it.
 - Never ask questions in text: decide yourself.
+- idea.md is this video's own ask: where it conflicts with the general preferences (e.g. "exactly 2 characters" vs extras), the idea
+  wins; keep the preference's intent another way (moving objects instead of extras) and name the choice in shots.md GLOBAL.
 - Do not write design.yaml / script.yaml, widgets, Blender code or downloads yourself; small fixes (a typo, a timing) you may edit.
 - If script.yaml cannot express a take, have the tool extended (widget, motion, prop) instead of dropping the idea.
 - Pictures: the stager's rules apply (big key picture, empty side of the frame, never faces or subtitles, spot scene when it must be read).
