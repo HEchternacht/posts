@@ -189,7 +189,7 @@ export function normalize(raw, dir, design = null, spec = null) {
     const isSet = kind === "set";
     // a teacher at a chalkboard is only for lesson-style videos; story/mix show charts, text and animations
     // on a full-screen slide (cut to it) or in the middle of a 3D place (show: … then hide:)
-    if (kind === "board" && SP.style !== "lesson") err(where, `board scenes are only for style: lesson — to show a chart / text / animation use a "- slide:" scene (a full-screen canvas: cut to it) or show: it in the 3D place (it appears in the middle of the screen; hide: it after)`);
+    if (kind === "board" && SP.style !== "lesson") warn(where, `board scenes are made for style: lesson (a teacher at a board); in this style it may look off — to show a chart / text / animation use a "- slide:" scene (a full-screen canvas: cut to it) or show: it in the 3D place (it appears in the middle of the screen; hide: it after)`);
     for (const k of ["enter", "exit"]) {
       if (isSet) continue;
       if (rs[k] != null && !SIDES.includes(String(rs[k]))) err(where, `${k} must be left | right | none`);

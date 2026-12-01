@@ -95,19 +95,19 @@ export function unusedMedia(p) {
 }
 export const unusedNote = (p, ids) => `downloaded but not shown: ${ids.join(", ")}. If you chose not to use them, that is fine (tidy up: node posts.mjs media drop ${p.name} <id>). If you forgot them, here is the reminder: show each only where it matches what is said (show: { image: <id> } in a beat, or a "- media: <id>" scene). Never put a picture on a line it has nothing to do with.`;
 
-/** what a viewer would miss, and the VIDEO SPEC length. A list of problems (check fails on any). */
+/** what a viewer may miss, and the VIDEO SPEC length: reminders (check prints them, never fails on them — the director decides). */
 export const BLANK_MAX_S = 3;
-export function screenProblems(p, tl) {
+export function screenNotes(p, tl) {
   const out = [];
   for (const s of tl.scenes.filter((x) => x.kind === "set")) {   // a 3D place with no picture / fact / chart on screen = an empty wall
     const on = s.items.map((i) => [i.from, i.to ?? s.frames]).sort((a, b) => a[0] - b[0]);
     let t = 0, gap = [0, 0];
     for (const [a, b] of [...on, [s.frames, s.frames]]) { if (a - t > gap[1] - gap[0]) gap = [t, a]; t = Math.max(t, b); }
     const len = (gap[1] - gap[0]) / tl.fps;
-    if (len > BLANK_MAX_S) out.push(`scene "${s.id}": ${len.toFixed(1)} s (from ${(gap[0] / tl.fps).toFixed(1)} s) with nothing on screen but the set — show something there (a research image, a fact or number card, a chart: show: in a beat), max ${BLANK_MAX_S} s empty`);
+    if (len > BLANK_MAX_S) out.push(`scene "${s.id}": ${len.toFixed(1)} s (from ${(gap[0] / tl.fps).toFixed(1)} s) with nothing on screen but the set — fine if the moment is meant to breathe; otherwise show something there (a research image, a fact or number card, a chart: show: in a beat)`);
   }
   const secs = tl.frames / tl.fps, { min_seconds: lo, max_seconds: hi } = p.spec;
-  if (secs < lo || secs > hi) out.push(`length ${secs.toFixed(1)} s is outside the VIDEO SPEC ${lo}–${hi} s — ${secs < lo ? "add beats / scenes" : "cut lines or scenes"} (node posts.mjs scenes <project> shows each scene's seconds)`);
+  if (secs < lo || secs > hi) out.push(`length ${secs.toFixed(1)} s is outside the VIDEO SPEC ${lo}–${hi} s — aim for the range: ${secs < lo ? "add beats / scenes" : "cut lines or scenes"} (node posts.mjs scenes <project> shows each scene's seconds)`);
   return out;
 }
 

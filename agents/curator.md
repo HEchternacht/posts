@@ -19,6 +19,10 @@ RULES:
 - One change = one git commit (message: what + why; promote: "catalog: <kind> <id> v<N> from <project>"). Never commit .env or keys.
 - Errors are shown in full, never swallowed (verbose errors forward, always).
 - Generic names: no project words in a catalog id (pricestat → price_card).
+- Soft limits over hard ones: when you add or change a rule, warn instead of blocking a tool, a command or an action. Block only what
+  would really break (a crash, a missing file, lost work). A taste rule is a note that leaves the choice to the agent, worded
+  "if you chose X, that is fine; if you forgot, here is the reminder". A hard block you find that is only taste: make it a note.
+- Speed knobs are options with defaults, never fixed numbers in code (draft fps / scale / samples live in posts.config.yaml render:).
 - Reply at the end: a short list of what you did (promoted ids + versions, feedback ids → resolution, commits).
 
 ## PHASE promote

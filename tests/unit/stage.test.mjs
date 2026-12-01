@@ -8,7 +8,7 @@ import { cli, tempProject, cleanup } from "./helpers.mjs";
 import { PROJECTS, ROOT } from "../../engine/core/paths.mjs";
 import { setProject } from "../../engine/catalog/catalog.mjs";
 import { setSpec } from "../../engine/pipeline/spec.mjs";
-import { handle, prepare, screenProblems, unusedMedia, unusedNote } from "../../engine/stage/prepare.mjs";
+import { handle, prepare, screenNotes, unusedMedia, unusedNote } from "../../engine/stage/prepare.mjs";
 import { dropMedia } from "../../engine/media/research.mjs";
 
 after(cleanup);
@@ -106,12 +106,12 @@ test("check: length outside the spec, and media shown through any key counts as 
   const p = handle(dir);
   setSpec(P, { min_seconds: 60, max_seconds: 90 });
   const { timeline } = await prepare(handle(dir), { quiet: true });
-  assert.match(screenProblems(handle(dir), timeline).join("\n"), /outside the VIDEO SPEC 60–90 s — add beats/);
+  assert.match(screenNotes(handle(dir), timeline).join("\n"), /outside the VIDEO SPEC 60–90 s — aim for the range: add beats/);
   setSpec(P, { min_seconds: 5, max_seconds: 90 });
   fs.mkdirSync(path.join(dir, "media"), { recursive: true });
   fs.copyFileSync(path.join(ROOT, "tests", "baselines", "_baseline_media", "media", fs.readdirSync(path.join(ROOT, "tests/baselines/_baseline_media/media")).find((f) => /\.(png|jpe?g)$/i.test(f))), path.join(dir, "media", "foto.jpg"));
   write("research.yaml", "notes: x\nmedia:\n  foto: { file: media/foto.jpg, credit: teste }\n");
-  assert.deepEqual(screenProblems(handle(dir), timeline), [], "an unused picture never fails check");
+  assert.deepEqual(screenNotes(handle(dir), timeline), [], "an unused picture is not a screen note (it has its own reminder)");
   assert.deepEqual(unusedMedia(p), ["foto"]);
   assert.match(unusedNote(p, ["foto"]), /If you chose not to use them, that is fine .*media drop .*If you forgot them, here is the reminder/);
   write("script.yaml", SCRIPT().replace("example_count: 42", "example_count: 42, photo: foto"));
