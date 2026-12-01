@@ -11,7 +11,7 @@ import { randomUUID } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { cfg } from "../core/config.mjs";
-import { ROOT, ENGINE, PROJECTS, fwd } from "../core/paths.mjs";
+import { ROOT, ENGINE, PROJECTS, DATA, fwd } from "../core/paths.mjs";
 import { aiTranscript } from "../core/logs.mjs";
 import { copySession, claudeDir } from "../feedback/sessions.mjs";
 
@@ -21,7 +21,7 @@ const HUMAN_TIMEOUT = String(7 * 24 * 3600 * 1000);     // a human may answer da
 /** "claude/opus" | "opus" | "claude-opus-4" → the --model value */
 export const modelOf = (s) => String(s || cfg("ai.model")).replace(/^claude\//, "");
 
-const build = (p) => path.join(PROJECTS, p, "build", "ai");
+const build = (p) => (p ? path.join(PROJECTS, p, "build", "ai") : path.join(DATA, "ai"));     // no project: dream
 const node = (f) => `"${fwd(process.execPath)}" "${fwd(path.join(ENGINE, f))}"`;
 
 /** the approval MCP server definition for one role */
@@ -68,7 +68,8 @@ const CLEAN_ENV = () => Object.fromEntries(Object.entries(process.env).filter(([
 /**
  * run one AI task.
  * opts: project, task (name), prompt (the user message), model, effort, tools (array), web, agents (object → --agents),
- *       human (bool: the director gets the approval tool), session {key, fresh}, view, log(fn), run (id), role
+ *       human (bool: the director gets the approval tool), session {key, fresh}, view, log(fn), run (id), role,
+ *       hooks (false = no feedback lookup hook: dream may read the engine), system
  */
 export async function run(o) {
   const p = o.project, log = o.log ?? ((s) => process.stdout.write(s));
@@ -84,7 +85,7 @@ export async function run(o) {
   fs.rmSync(stopMark, { force: true });
   const settings = path.join(dir, `${task}.settings.json`);
   fs.writeFileSync(settings, JSON.stringify({ skipDangerousModePermissionPrompt: true, hooks: {
-    PostToolUse: [{ matcher: "Read|Grep|Glob|Bash|PowerShell", hooks: [{ type: "command", command: `${node("feedback/hook.mjs")} --project ${p} --run ${o.run ?? ses.id}` }] }],
+    ...(o.hooks === false || !p ? {} : { PostToolUse: [{ matcher: "Read|Grep|Glob|Bash|PowerShell", hooks: [{ type: "command", command: `${node("feedback/hook.mjs")} --project ${p} --run ${o.run ?? ses.id}` }] }] }),
     Stop: [{ hooks: [{ type: "command", command: `${node("agents/stophook.mjs")} "${fwd(stopMark)}"` }] }] } }, null, 1));
   const mcp = path.join(dir, `${task}.mcp.json`);
   fs.writeFileSync(mcp, JSON.stringify({ mcpServers: o.human ? { posts: approvalServer(p)(o.role ?? "director") } : {} }, null, 1));
@@ -96,7 +97,7 @@ export async function run(o) {
     "--system-prompt", o.system ?? LEAN_SYSTEM, ...(effort ? ["--effort", effort] : []),
     "--permission-mode", "bypassPermissions", "--tools", [...new Set(tools)].join(","), "--allowedTools", [...new Set(tools)].join(","),
     ...(agentsFile ? ["--agents", agentsFile] : [])];
-  const env = { ...CLEAN_ENV(), POSTS_PROJECT: p, POSTS_RUN: o.run ?? ses.id, POSTS_ROLE: o.role ?? "director", PYTHONUTF8: "1", PYTHONIOENCODING: "utf-8",
+  const env = { ...CLEAN_ENV(), POSTS_PROJECT: p ?? "", POSTS_RUN: o.run ?? ses.id, POSTS_ROLE: o.role ?? "director", PYTHONUTF8: "1", PYTHONIOENCODING: "utf-8",
     MAX_MCP_OUTPUT_TOKENS: String(cfg("ai.max_mcp_output_tokens")), ...(o.human ? { MCP_TOOL_TIMEOUT: HUMAN_TIMEOUT } : {}) };
   fs.writeFileSync(path.join(dir, `${task}.prompt.md`), o.prompt);     // the exact task, kept for inspection
   const view = o.view ?? cfg("ai.view");
@@ -106,7 +107,7 @@ export async function run(o) {
   try {
     r = view === "ui" || process.platform !== "win32" ? await headless(args, o.prompt, env, tr, log) : await windowed(args, o.prompt, env, tr, log, { p, task, ses, stopMark, both: view === "both" });
   } finally {
-    try { const n = copySession(p, ses.id); if (n) log(`  transcripts kept: projects/${p}/logs/claude/${ses.id}/ (${n} file(s))\n`); } catch (er) { log(`  (could not copy the session transcripts: ${er.message})\n`); }
+    try { const n = copySession(p, ses.id); if (n) log(`  transcripts kept: ${p ? `projects/${p}` : "data"}/logs/claude/${ses.id}/ (${n} file(s))\n`); } catch (er) { log(`  (could not copy the session transcripts: ${er.message})\n`); }
   }
   if (!r.ok && ses.resume && /no conversation found|(session|conversation).{0,40}not found/i.test(r.out)) {     // the saved conversation is gone
     saveSession(p, o.session.key, null);
@@ -157,7 +158,7 @@ async function windowed(args, prompt, env, tr, log, { p, task, ses, stopMark, bo
   const spec = `${base}.window.json`;
   fs.writeFileSync(spec, JSON.stringify({ exe: claudeExe(), args: a, exit, env }));
   const launcher = `${base}.window.cmd`;
-  fs.writeFileSync(launcher, ["@echo off", "chcp 65001 >nul", `title posts · ${p} · ${task}`, `cd /d "${ROOT}"`, `"${process.execPath}" "${path.join(ENGINE, "agents", "winclaude.mjs")}" "${spec}"`, ""].join("\r\n"));
+  fs.writeFileSync(launcher, ["@echo off", "chcp 65001 >nul", `title posts · ${p ?? "dream"} · ${task}`, `cd /d "${ROOT}"`, `"${process.execPath}" "${path.join(ENGINE, "agents", "winclaude.mjs")}" "${spec}"`, ""].join("\r\n"));
   spawn(`start "posts" cmd /k call "${launcher}"`, { cwd: ROOT, shell: true, detached: true, stdio: "ignore", env }).unref();
   log(`  Claude opened in its own window (session ${ses.id}). posts waits for it; the window stays open.\n`);
   const m = mirror(ses.id, tr, both ? log : null);

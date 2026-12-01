@@ -6,7 +6,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { ROOT, PROJECTS } from "../core/paths.mjs";
+import { ROOT, PROJECTS, LOGS } from "../core/paths.mjs";
 
 export const claudeDir = (cwd = ROOT) => path.join(os.homedir(), ".claude", "projects", path.resolve(cwd).replace(/[^a-zA-Z0-9]/g, "-"));
 
@@ -14,7 +14,7 @@ function copyFile(src, dst) { fs.mkdirSync(path.dirname(dst), { recursive: true 
 
 /** copy one session (and its subagents) into projects/<p>/logs/claude/<session>/ → number of files */
 export function copySession(p, sessionId, cwd = ROOT) {
-  const base = claudeDir(cwd), out = path.join(PROJECTS, p, "logs", "claude", sessionId);
+  const base = claudeDir(cwd), out = p ? path.join(PROJECTS, p, "logs", "claude", sessionId) : path.join(LOGS, "claude", sessionId);     // no project: dream
   let n = 0;
   const main = path.join(base, `${sessionId}.jsonl`);
   if (fs.existsSync(main)) { copyFile(main, path.join(out, "director.jsonl")); n++; }

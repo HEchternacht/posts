@@ -5,6 +5,7 @@ import { rel } from "../core/paths.mjs";
 import { KINDS, setProject, upgrade, readLock, resolve, currentProject } from "../catalog/catalog.mjs";
 import { search, buildIndex } from "../catalog/index.mjs";
 import { newAsset, buildAsset, loadAsset, listAssets, TYPES3D } from "../catalog/library.mjs";
+import { promote } from "../catalog/dream.mjs";
 
 export const commands = {
   lib: {
@@ -39,8 +40,8 @@ export const commands = {
     },
   },
   catalog: {
-    help: "catalog index | pins <p> | upgrade <p> [kind/id]   rebuild catalog/INDEX.md, show / re-pin a project's catalog versions",
-    run(pos) {
+    help: "catalog index | pins <p> | upgrade <p> [kind/id] | promote <p> <kind>/<id> [--as id] [--golden png] [--same id@N]   index, pins, re-pin; promote = dream writes the next catalog version",
+    run(pos, f) {
       const [sub, p, key] = pos;
       if (sub === "index" || !sub) return console.log(`catalog/INDEX.md: ${buildIndex()} items`);
       if (sub === "pins") {
@@ -49,6 +50,12 @@ export const commands = {
         if (!Object.keys(lock).length) return console.log(`${p} pins nothing yet (pins are written when an item is first used)`);
         for (const [k, v] of Object.entries(lock)) { const [kind, id] = k.split("/"); const latest = resolve(kind, id, { project: null })?.version; console.log(`${k.padEnd(30)} v${v}${latest !== v ? `  (catalog has v${latest})` : ""}`); }
         return;
+      }
+      if (sub === "promote") {
+        const [kind, id] = String(key ?? "").split("/");
+        if (!p || !kind || !id) throw new Error("catalog promote <p> <kind>/<id> [--as <generic id>] [--golden <still.png>] [--same <id>@<N>]");
+        const r = promote(p, kind, id, { as: typeof f.as === "string" ? f.as : null, golden: typeof f.golden === "string" ? f.golden : null, same: typeof f.same === "string" ? f.same : null });
+        return console.log(r.same ? `marked projects/${p}/custom ${kind} ${id} as promoted: ${r.id}@${r.version}` : `✓ ${kind} ${r.id} v${r.version} -> ${rel(r.dir)}${r.golden ? `  golden: ${rel(r.golden)}` : ""}  (origin marked promoted; index rebuilt)`);
       }
       if (sub === "upgrade") { setProject(p); const ch = upgrade(p, key ?? null); return console.log(ch.length ? ch.join("\n") : "already on the latest versions"); }
       throw new Error(commands.catalog.help);

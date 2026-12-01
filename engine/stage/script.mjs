@@ -91,15 +91,17 @@ export function normalize(raw, dir, design = null, spec = null) {
   };
   // sound effects: sfx: boom | { file: boom, volume: 0.3 } — library id (assets/sfx), user-added id, research id, or a path
   const resolveSfx = (where, v) => {
+    if (Array.isArray(v)) { err(where, `sfx: one sound per beat (got a list: ${JSON.stringify(v)}) — split it over beats, or use when: on a beat with the other sound`); return { src: null, volume: 0 }; }
     const o = typeof v === "object" && v ? v : { file: v };
     const id = String(o.file ?? "");
+    if (!id) { err(where, `sfx: needs a sound id (sfx: boom | sfx: { file: boom, volume: 0.3 })`); return { src: null, volume: 0 }; }
     const volume = Number(o.volume ?? sfxVolume());
     if (sfxIds().includes(id)) return { src: sfxFile(id), volume };
     const u = userMedia(id);
     if (u && u.kind === "audio") return { src: u.path, volume };
     if (R.media[id]) return { src: R.media[id].file, volume };
     const p = path.resolve(dir, id);
-    if (!fs.existsSync(p)) err(where, `sfx "${id}" not found — library: ${sfxIds().join(", ")} (or a research.yaml id, a user-added id, a file path)`);
+    if (!fs.existsSync(p) || !fs.statSync(p).isFile()) err(where, `sfx "${id}" not found — library: ${sfxIds().join(", ")} (or a research.yaml id, a user-added id, a file path)`);
     return { src: p, volume };
   };
   // real media (research.yaml ids, or paths): -> {src, kind, from, to, len, audio, credit, width, height}

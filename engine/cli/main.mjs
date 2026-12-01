@@ -11,8 +11,10 @@ import { commands as agentCmds } from "./agents.mjs";
 import { commands as makeCmds } from "./make.mjs";
 import { commands as mediaCmds } from "./media.mjs";
 import { commands as pipelineCmds } from "./pipeline.mjs";
+import { commands as dreamCmds } from "./dream.mjs";
+import { commands as uiCmds } from "./ui.mjs";
 
-const COMMANDS = { ...projectCmds, ...catalogCmds, ...feedbackCmds, ...agentCmds, ...makeCmds, ...mediaCmds, ...pipelineCmds };
+const COMMANDS = { ...projectCmds, ...catalogCmds, ...feedbackCmds, ...agentCmds, ...makeCmds, ...mediaCmds, ...pipelineCmds, ...dreamCmds, ...uiCmds };
 
 export function parseArgs(argv) {
   const flags = {}, pos = [];

@@ -5,7 +5,7 @@ import path from "node:path";
 import { cli, tempProject, cleanup, TMP, ownCatalog } from "./helpers.mjs";
 import { CATALOG, PROJECTS } from "../../engine/core/paths.mjs";
 import { setProject, resolve, readLock, upgrade, ids } from "../../engine/catalog/catalog.mjs";
-import { loadAsset, newAsset, validateAsset } from "../../engine/catalog/library.mjs";
+import { loadAsset, newAsset, validateAsset, needsBuild } from "../../engine/catalog/library.mjs";
 import { search } from "../../engine/catalog/index.mjs";
 
 after(cleanup);
@@ -81,4 +81,13 @@ test("CLI: lib, asset show, catalog pins/index", () => {
   assert.equal(r.code, 0, r.all); assert.ok(fs.existsSync(path.join(CATALOG, "INDEX.md")));
   r = cli("asset", "new", "prop", "x_y", "--project", "nope_nope");
   assert.notEqual(r.code, 0); assert.match(r.err, /no project "nope_nope"/);
+});
+
+test("a built catalog version is frozen: a changed builder (stale .hash) does not rebuild it", () => {
+  setProject(null);
+  const d = resolve("prop", "bench").dir, hf = path.join(d, ".hash"), old = fs.readFileSync(hf, "utf8");
+  try {
+    fs.writeFileSync(hf, "0000000000000000");     // as if kit.py changed since it was built
+    assert.equal(needsBuild("prop", "bench"), false);
+  } finally { fs.writeFileSync(hf, old); }
 });

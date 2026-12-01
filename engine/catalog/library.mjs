@@ -28,7 +28,7 @@ export const LOOK_VALUES = {
   hold: ["pointer", "cup", "book", "phone", "none"], brows: ["friendly", "flat", "angry"],
 };
 const COLOR_KEYS = ["top", "shirt", "tie", "pants", "shoes", "patch", "apron", "accent", "hat"];
-const META_KEYS = ["name", "tags", "description", "source", "credit", "license", "promoted", "origin"];
+const META_KEYS = ["name", "tags", "description", "source", "credit", "license", "promoted", "origin", "version", "promoted_at"];
 
 export class AssetError extends Error {}
 
@@ -151,6 +151,9 @@ function isBuilt(r, y) {
 export function needsBuild(type, id) {
   const a = loadAsset(type, id);
   if (a.y.blend && fs.existsSync(path.join(a.dir, a.y.blend)) && fs.existsSync(path.join(a.dir, "thumb.png"))) return false;
+  // a catalog version is frozen (pinned by old projects): built once when its files are missing, never rebuilt because the builder
+  // code changed (only `asset build --force` does that, on purpose)
+  if (a.source === "catalog") return !(fs.existsSync(path.join(a.dir, "thumb.png")) && fs.existsSync(path.join(a.dir, `${id}.blend`)));
   const hf = path.join(a.dir, ".hash");
   return !(fs.existsSync(hf) && fs.readFileSync(hf, "utf8") === hashOf(type, id, a.y) && fs.existsSync(path.join(a.dir, "thumb.png")));
 }

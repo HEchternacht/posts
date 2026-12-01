@@ -93,6 +93,11 @@ test("sfx come from the catalog (pinned)", async () => {
   const { timeline } = await prepare(handle(dir), { quiet: true });
   assert.equal(timeline.sfx.length, 1);
   assert.ok(fs.existsSync(path.join(dir, "build", timeline.sfx[0].src)));
+  // feedback #29: a list (or nothing) used to resolve to the project folder itself and crash prepare with EPERM
+  write("script.yaml", SCRIPT().replace("        who: ana\n", "        who: ana\n        sfx: [boom, whoosh]\n"));
+  await assert.rejects(prepare(handle(dir), { quiet: true }), /sfx: one sound per beat \(got a list: \["boom","whoosh"\]\)/);
+  write("script.yaml", SCRIPT().replace("        who: ana\n", "        who: ana\n        sfx: { volume: 0.3 }\n"));
+  await assert.rejects(prepare(handle(dir), { quiet: true }), /sfx: needs a sound id/);
 });
 
 test("check: length outside the spec, and media shown through any key counts as shown", async () => {
