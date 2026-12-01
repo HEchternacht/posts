@@ -44,6 +44,12 @@ test("lines tab data: one row per spoken line, in order, with who and text", () 
   assert.equal(typeof L.stale, "boolean");
 });
 
+test("no voice: key → the configured TTS provider, not a silent 'none' (every AI video came out mute)", async () => {
+  const { loadScript } = await import("../../engine/stage/script.mjs");
+  const { cfg } = await import("../../engine/core/config.mjs");
+  assert.equal(loadScript(file).script.voice.provider, cfg("tts.provider"));
+});
+
 test("enhance prompt: keeps the brief verbatim, the spec context and the language", () => {
   const brief = "piada da mosca na sopa, 2 atores, 5 props";
   const p = enhancePrompt({ theme: brief, lang: "pt", seconds: "45", format: "portrait" });

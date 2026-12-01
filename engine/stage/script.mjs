@@ -81,7 +81,8 @@ export function normalize(raw, dir, design = null, spec = null) {
     err("design.yaml", `${k}: ${D[k]} — ${k} comes from the VIDEO SPEC (${SP[k]}). Remove it from design.yaml; to change it: node posts.mjs spec <project> ${k}=${D[k]}`);
   const [width, height] = FORMATS[format] ?? FORMATS.portrait;
   const rv = raw.voice ?? D.voice;
-  const voice = typeof rv === "object" && rv ? rv : { provider: rv ?? "none" };
+  // no voice: key → the configured TTS (tts.provider). v2 defaulted to "none" here: every AI-made video came out silent
+  const voice = typeof rv === "object" && rv ? { provider: cfg("tts.provider"), ...rv } : { provider: rv ?? cfg("tts.provider") };
   const subtitles = raw.subtitles ?? SP.subtitles;
   if (!["karaoke", "plain", "none"].includes(subtitles)) err("top", `subtitles must be karaoke | plain | none`);
   const resolveFile = (where, f) => {

@@ -73,6 +73,7 @@ export async function voiceLines(lines, cfg, audioDir) {
     if (name === "phonon" && conf("tts.provider") === "gradium" && !custom) name = "gradium";
     const file = path.join(HERE, `${name}.mjs`);
     if (!fs.existsSync(file)) throw new Error(`voice provider "${name}" not found — available: ${providers().join(", ")} (add one: engine/voice/TEMPLATE.mjs)`);
+    if (name === "none" && !process.env.POSTS_TTS) console.log(`warning: voice provider "none": ${items.length} line(s) get NO audio (silent, estimated timing). Real voices: remove voice: none from script.yaml / design.yaml (tts.provider = ${conf("tts.provider")})`);
     if (name === "none") { for (const i of items) results[i] = estimate(lines[i].text, lines[i].pace); continue; }
     const provider = (await import(pathToFileURL(file).href)).default;
     const todo = [];
