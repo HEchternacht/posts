@@ -56,7 +56,7 @@ export const commands = {
             const dest = path.join(dir, "media", `${id}${item.ext || path.extname(file)}`);
             fs.copyFileSync(file, dest);
             setMediaEntry(dir, id, { file: `media/${path.basename(dest)}`, source: item.landing ?? item.url, credit: item.credit, note: typeof f.desc === "string" ? f.desc : item.title });
-            console.log(`✓ ${id} -> ${rel(dest)} (research.yaml, credit: ${item.credit}, ${item.license})`);
+            console.log(`✓ ${id} -> ${rel(dest)} (research.yaml, credit: ${item.credit}${item.license && !String(item.credit).includes(item.license) ? `, ${item.license}` : ""})`);
           } finally { fs.rmSync(file, { force: true }); }
           return;
         }
